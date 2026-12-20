@@ -1,16 +1,18 @@
 # Itinerip
 
-Site vitrine statique de plans de voyage : 42 destinations, recherche et filtres, favoris, préparation de voyage en quatre étapes, thème clair/sombre, interface français/anglais et consultation hors ligne.
+Site vitrine statique de plans de voyage : 42 destinations, fiches avec itinéraire jour par jour, recherche avec filtre de budget par personne et nombre de voyageurs, favoris « Mes envies », préparation de voyage en quatre étapes avec lien de partage, FAQ, guides, thème clair/sombre, interface français/anglais et consultation hors ligne.
 
 > Itinerip est une maquette statique. Le site n'a pas de backend, ne traite aucun paiement et n'envoie aucun e-mail. Les plans sont gratuits ; les billets, les hôtels et les transports restent à la charge du voyageur.
 
 ## Fonctionnalités
 
-- **Destinations** : 42 villes réparties sur plusieurs continents, avec pays, continent et prix indicatif pour trois nuits (vol non inclus).
-- **Recherche, filtres et tri** : recherche par ville, pays ou continent ; filtres par continent, budget, durée et type de voyage ; tri par prix ou popularité.
-- **URL partageable** : les filtres et la recherche sont synchronisés avec les paramètres de l'URL (`q`, `continent`, `budget`, `duree`, `type`).
-- **Favoris** : ajout et retrait de destinations, conservés dans `localStorage`.
-- **Préparation de voyage** : assistant en quatre étapes (hôtel, restaurants, activités, récapitulatif) avec étapes débloquées dans l'ordre. La confirmation permet de télécharger le plan, de copier un lien, de partager ou d'imprimer.
+- **Destinations** : 42 villes réparties sur plusieurs continents, avec pays, continent et prix indicatif par personne pour trois nuits (vol non inclus). Chaque carte ouvre une fiche avec un exemple d'itinéraire jour par jour (3 jours, 3 activités par jour).
+- **Recherche, filtres et tri** : recherche par ville, pays ou continent ; filtres par continent, durée et type de voyage ; curseur de budget maximum par personne ; nombre de voyageurs de 1 à 6 avec boutons + et − ; tri par prix ou popularité. Seules les destinations dans le budget sont affichées.
+- **URL partageable** : les filtres, la recherche, le budget et la vue « Mes envies » sont synchronisés avec les paramètres de l'URL (`q`, `continent`, `duree`, `type`, `max`, `envies`).
+- **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
+- **Préparation de voyage** : assistant en quatre étapes (hôtel, restaurants, activités, récapitulatif) avec étapes débloquées dans l'ordre et nombre de voyageurs. Le budget estimé se recalcule selon les dates, l'hôtel, les restaurants, les activités et les voyageurs. La confirmation permet de télécharger le plan, de copier un lien unique (`#plan=...`), de partager ou d'imprimer. Le lien encode le plan (destination, dates, hôtel, restaurants, activités, voyageurs) dans le fragment de l'URL ; l'ouvrir reconstruit le récapitulatif sans serveur.
+- **FAQ et guides** : six questions/réponses en accordéon avec données structurées JSON-LD `FAQPage`, et trois guides courts dépliables.
+- **Logo** : logo vectoriel Itinerip dans l'en-tête et le pied de page (`logo-itinerip/logo.svg`), icône Itinerip comme favicon et dans le JSON-LD (`logo-itinerip/icon.svg`).
 - **Apparence** : thème clair ou sombre mémorisé, palette Vanille, Sable Chaud, Horizon Blue, Terre Cuite Douce et Ebony Ink, polices Fraunces et Epilogue.
 - **Langues** : bascule français/anglais des textes statiques de l'interface (navigation, hero, sections, pied de page). Les cartes, les filtres et l'assistant restent en français.
 - **Accessibilité** : structure sémantique, libellés ARIA, piège de focus dans la fenêtre de préparation, cibles tactiles adaptées et respect des préférences de mouvement réduit.
@@ -34,9 +36,11 @@ Le service worker ne s'active que sur `localhost` ou en HTTPS. Sans serveur HTTP
 | --- | --- |
 | `index.html` | Page unique : en-tête, hero, destinations, assistant, sections de contenu, contact, mentions légales et pied de page. Contient aussi le sprite SVG des icônes. |
 | `styles.css` | Feuille de style complète : jetons de couleurs, mise en page responsive, thèmes clair/sombre, styles d'impression et de mouvement réduit. |
-| `script.js` | Données des destinations, recherche, filtres, tri, favoris, assistant, partage/téléchargement/impression, traductions et enregistrement du service worker. |
+| `script.js` | Données des destinations et des itinéraires, recherche, filtres, budget, voyageurs, tri, favoris « Mes envies », assistant, lien de partage `#plan=`, fiches destination, traductions et enregistrement du service worker. |
 | `sw.js` | Service worker hors ligne : précache des fichiers du site et stratégie cache d'abord. |
-| `favicon.svg` | Favicon vectoriel Itinerip. |
+| `logo-itinerip/logo.svg` | Logo Itinerip sans texte, utilisé dans l'en-tête et le pied de page. |
+| `logo-itinerip/icon.svg` | Icône Itinerip, utilisée comme favicon et dans le JSON-LD. |
+| `favicon.svg` | Copie de l'icône Itinerip au format favicon. |
 | `og-image.jpg` | Image de partage social référencée dans les balises Open Graph et Twitter. |
 | `README.md` | Présentation, fonctionnement et consignes de développement. |
 | `.gitignore` | Exclut les captures de test locales, les journaux et les fichiers système ou d'éditeur. |
@@ -50,7 +54,8 @@ Tout est stocké dans le navigateur, sans serveur :
 | Clé `localStorage` | Contenu |
 | --- | --- |
 | `itinerip_favorites` | Liste des villes favorites. |
-| `itinerip_state` | Derniers choix de l'assistant : dates, hôtel, restaurants et activités. |
+| `itinerip_state` | Derniers choix de l'assistant : destination, dates, hôtel, restaurants, activités et voyageurs. |
+| `itinerip_travelers` | Nombre de voyageurs (1 à 6). |
 | `itinerip_lang` | Langue de l'interface (`fr` ou `en`). |
 | `theme` | Thème actif (`light` ou `dark`). |
 
@@ -61,15 +66,15 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 - Les photos des destinations sont chargées à la demande depuis l'API Wikipédia (`fr.wikipedia.org`), avec quelques images de secours Wikimedia et un visuel de remplacement généré en SVG si aucune image n'est disponible.
 - Les photos Wikipédia et Wikimedia ont des licences variables : vérifier chaque licence avant une réutilisation commerciale.
 - Les polices Fraunces et Epilogue sont chargées depuis Google Fonts sous licence SIL Open Font License.
-- Le formulaire de contact ouvre le client de messagerie du visiteur avec l'adresse `contact@itinerip.fr` ; aucun message n'est envoyé par le site.
+- Le formulaire de contact ouvre le client de messagerie du visiteur avec l'adresse `itinerip@louis.xyz` ; aucun message n'est envoyé par le site.
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js` et `/favicon.svg` dans le cache `itinerip-v35`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/favicon.svg`, `/logo-itinerip/logo.svg` et `/logo-itinerip/icon.svg` dans le cache `itinerip-v36`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v36`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v37`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 

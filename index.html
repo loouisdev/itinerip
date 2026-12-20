@@ -30,8 +30,8 @@
     "@type": "Organization",
     "name": "Itinerip",
     "url": "https://itinerip.fr/",
-    "email": "contact@itinerip.fr",
-    "logo": "https://itinerip.fr/favicon.svg"
+    "email": "itinerip@louis.xyz",
+    "logo": "https://itinerip.fr/logo-itinerip/icon.svg"
   }
   </script>
   <script type="application/ld+json">
@@ -43,10 +43,48 @@
     "inLanguage": "fr-FR"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qu'est-ce qu'Itinerip ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Itinerip est un site de plans de voyage jour par jour. Vous choisissez une destination, puis un hôtel, des restaurants et des activités. Le site prépare un récapitulatif prêt à partir." }
+      },
+      {
+        "@type": "Question",
+        "name": "Les plans de voyage sont-ils gratuits ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les plans sont gratuits. Les billets, les hôtels et les transports restent à votre charge. Aucun paiement n'est demandé sur le site." }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment recevoir mon itinéraire ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Après avoir validé vos choix, vous pouvez télécharger le plan, l'imprimer ou copier un lien. Le lien contient tout votre plan et se rouvre dans le navigateur." }
+      },
+      {
+        "@type": "Question",
+        "name": "Puis-je partager mon plan avec mes compagnons de voyage ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le bouton Partager envoie le lien du plan. Le lien contient la destination, les dates, l'hôtel, les restaurants, les activités et le nombre de voyageurs." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mes favoris sont-ils conservés ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Vos envies sont enregistrées dans votre navigateur. Elles restent disponibles après un rechargement de la page, sans compte." }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment contacter Itinerip ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Écrivez à itinerip@louis.xyz. Nous répondons sous 24 heures ouvrées." }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="logo-itinerip/icon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -60,10 +98,12 @@
   </svg>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#" class="logo">Itinerip</a>
+      <a href="#" class="logo" aria-label="Itinerip"><img src="logo-itinerip/logo.svg" alt="Itinerip" width="38" height="38" /></a>
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
         <a href="#destinations" data-i18n="navDest">Destinations</a>
+        <a href="#destinations" id="navFav" data-i18n="navFav">Mes envies</a>
         <a href="#how" data-i18n="navHow">Comment ça marche</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -72,7 +112,7 @@
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
         </button>
         <button class="lang-toggle" aria-label="Langue" title="Langue">FR</button>
-        <a href="#destinations" class="mobile-cta">Voir les plans</a>
+        <a href="#destinations" class="mobile-cta" data-i18n="heroCta1">Réserver un voyage</a>
         <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">
           <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
           <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
@@ -90,9 +130,9 @@
         <a href="#how" class="btn btn-ghost" data-i18n="heroCta2">Comment ça marche</a>
       </div>
       <div class="hero-stats">
-        <div><strong id="destCount">0</strong><span>destinations</span></div>
-        <div><strong>4.9/5</strong><span>note voyageurs</span></div>
-        <div><strong>3 min</strong><span>pour réserver</span></div>
+        <div><strong id="destCount">0</strong><span data-i18n="statDest">destinations</span></div>
+        <div><strong>4.9/5</strong><span data-i18n="statNote">note voyageurs</span></div>
+        <div><strong>3 min</strong><span data-i18n="statTime">pour réserver</span></div>
       </div>
     </div>
   </section>
@@ -106,15 +146,29 @@
       <div class="dest-browser" id="destBrowser">
         <div class="db-search-row">
           <svg class="icon db-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-          <input type="search" id="dbSearch" class="db-search" placeholder="Rechercher une destination, un pays..." />
+          <input type="search" id="dbSearch" class="db-search" placeholder="Rechercher une destination, un pays..." data-i18n-placeholder="searchPlaceholder" />
         </div>
         <div class="db-filters" id="dbFilters"></div>
         <select id="dbSort" class="db-sort" aria-label="Trier les destinations">
-          <option value="default">Tri : par défaut</option>
-          <option value="price-asc">Prix croissant</option>
-          <option value="price-desc">Prix décroissant</option>
-          <option value="popular">Popularité</option>
+          <option value="default" data-i18n="sortDefault">Tri : par défaut</option>
+          <option value="price-asc" data-i18n="sortAsc">Prix croissant</option>
+          <option value="price-desc" data-i18n="sortDesc">Prix décroissant</option>
+          <option value="popular" data-i18n="sortPopular">Popularité</option>
         </select>
+        <div class="db-tools">
+          <label class="db-budget" for="dbBudget">
+            <span data-i18n="budgetLabel">Budget max par personne</span>
+            <input type="range" id="dbBudget" min="390" max="750" step="10" value="750" />
+            <output id="dbBudgetOut" for="dbBudget">750 €</output>
+          </label>
+          <div class="db-travelers" role="group" aria-label="Nombre de voyageurs">
+            <span data-i18n="travelersLabel">Voyageurs</span>
+            <button type="button" id="dbTravMinus" class="stepper-btn" aria-label="Retirer un voyageur">−</button>
+            <output id="dbTravOut" aria-live="polite">2</output>
+            <button type="button" id="dbTravPlus" class="stepper-btn" aria-label="Ajouter un voyageur">+</button>
+          </div>
+          <button type="button" id="dbFavToggle" class="db-fav-toggle" aria-pressed="false" data-i18n="favToggle">Mes envies (0)</button>
+        </div>
         <div class="db-list" id="dbList"></div>
       </div>
     </div>
@@ -140,6 +194,12 @@
         <div class="date-row">
           <label>Arrivée <input type="date" id="dateIn" /></label>
           <label>Départ <input type="date" id="dateOut" /></label>
+        </div>
+        <div class="trav-row">
+          <span>Voyageurs</span>
+          <button type="button" id="modalTravMinus" class="stepper-btn" aria-label="Retirer un voyageur">−</button>
+          <output id="modalTravOut" aria-live="polite">2</output>
+          <button type="button" id="modalTravPlus" class="stepper-btn" aria-label="Ajouter un voyageur">+</button>
         </div>
         <p class="budget-estimate" id="budgetEstimate"></p>
         <h3>Choisissez un hôtel</h3>
@@ -189,6 +249,23 @@
     </div>
   </div>
 
+  <div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-detail-close></div>
+    <div class="modal-panel" tabindex="-1">
+      <button class="modal-close" data-detail-close aria-label="Fermer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      </button>
+      <p class="step-progress" id="detailMeta"></p>
+      <h2 id="detailTitle"></h2>
+      <p class="detail-intro" id="detailIntro"></p>
+      <div class="itinerary" id="detailItinerary"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary" id="detailBook">Préparer ce voyage</button>
+        <button type="button" class="btn btn-ghost" id="detailFav" aria-pressed="false">Ajouter à mes envies</button>
+      </div>
+    </div>
+  </div>
+
   <section id="how" class="section">
     <div class="container">
       <div class="section-head">
@@ -198,18 +275,18 @@
       <div class="steps">
         <div class="step">
           <div class="step-num">01</div>
-          <h3>Choisissez</h3>
-          <p>Sélectionnez une destination.</p>
+          <h3 data-i18n="how1Title">Choisissez</h3>
+          <p data-i18n="how1Text">Sélectionnez une destination.</p>
         </div>
         <div class="step">
           <div class="step-num">02</div>
-          <h3>Recevez</h3>
-          <p>Recevez votre itinéraire complet par email sous 24 heures.</p>
+          <h3 data-i18n="how2Title">Recevez</h3>
+          <p data-i18n="how2Text">Recevez votre itinéraire complet par email sous 24 heures.</p>
         </div>
         <div class="step">
           <div class="step-num">03</div>
-          <h3>Voyagez</h3>
-          <p>Profitez de votre voyage, le plan est entre vos mains.</p>
+          <h3 data-i18n="how3Title">Voyagez</h3>
+          <p data-i18n="how3Text">Profitez de votre voyage, le plan est entre vos mains.</p>
         </div>
       </div>
     </div>
@@ -218,22 +295,22 @@
   <section class="section section-alt">
     <div class="container">
       <div class="section-head">
-        <h2>Ce que disent nos voyageurs</h2>
+        <h2 data-i18n="testiTitle">Ce que disent nos voyageurs</h2>
       </div>
       <div class="testimonials">
         <blockquote>
           <div class="stars" aria-label="5 sur 5">★★★★★</div>
-          <p>« Un plan clair et précis. On a gagné un temps fou. »</p>
+          <p data-i18n="testi1">« Un plan clair et précis. On a gagné un temps fou. »</p>
           <cite>— Camille, Paris</cite>
         </blockquote>
         <blockquote>
           <div class="stars" aria-label="5 sur 5">★★★★★</div>
-          <p>« Les bonnes adresses valent à elles seules le détour. »</p>
+          <p data-i18n="testi2">« Les bonnes adresses valent à elles seules le détour. »</p>
           <cite>— Julien, Lyon</cite>
         </blockquote>
         <blockquote>
           <div class="stars" aria-label="5 sur 5">★★★★★</div>
-          <p>« Simple, rapide, efficace. Je recommande. »</p>
+          <p data-i18n="testi3">« Simple, rapide, efficace. Je recommande. »</p>
           <cite>— Sarah, Bruxelles</cite>
         </blockquote>
       </div>
@@ -244,9 +321,9 @@
     <div class="container cta-inner">
       <h2 data-i18n="contactTitle">Prêt à partir ?</h2>
       <p data-i18n="contactSub">Recevez votre premier plan de voyage dès aujourd'hui.</p>
-      <form class="cta-form" onsubmit="event.preventDefault(); const e=this.querySelector('input').value; window.location.href='mailto:contact@itinerip.fr?subject=Demande%20de%20plan&body=Email%20:'+encodeURIComponent(e);">
+      <form class="cta-form" onsubmit="event.preventDefault(); const e=this.querySelector('input').value; window.location.href='mailto:itinerip@louis.xyz?subject=Demande%20de%20plan&body=Email%20:'+encodeURIComponent(e);">
         <input type="email" placeholder="Votre email" required />
-        <button type="submit" class="btn btn-primary">Commencer</button>
+        <button type="submit" class="btn btn-primary" data-i18n="contactBtn">Commencer</button>
       </form>
     </div>
   </section>
@@ -260,18 +337,88 @@
     </div>
   </section>
 
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="faqTitle">Questions fréquentes</h2>
+        <p data-i18n="faqSub">Tout ce qu'il faut savoir avant de préparer votre voyage avec Itinerip.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="faqQ1">Qu'est-ce qu'Itinerip ?</summary>
+          <p data-i18n="faqA1">Itinerip est un site de plans de voyage jour par jour. Vous choisissez une destination, puis un hôtel, des restaurants et des activités. Le site prépare un récapitulatif prêt à partir.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqQ2">Les plans de voyage sont-ils gratuits ?</summary>
+          <p data-i18n="faqA2">Oui. Les plans sont gratuits. Les billets, les hôtels et les transports restent à votre charge. Aucun paiement n'est demandé sur le site.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqQ3">Comment recevoir mon itinéraire ?</summary>
+          <p data-i18n="faqA3">Après avoir validé vos choix, vous pouvez télécharger le plan, l'imprimer ou copier un lien. Le lien contient tout votre plan et se rouvre dans le navigateur.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqQ4">Puis-je partager mon plan avec mes compagnons de voyage ?</summary>
+          <p data-i18n="faqA4">Oui. Le bouton Partager envoie le lien du plan. Le lien contient la destination, les dates, l'hôtel, les restaurants, les activités et le nombre de voyageurs.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqQ5">Mes favoris sont-ils conservés ?</summary>
+          <p data-i18n="faqA5">Oui. Vos envies sont enregistrées dans votre navigateur. Elles restent disponibles après un rechargement de la page, sans compte.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqQ6">Comment contacter Itinerip ?</summary>
+          <p data-i18n="faqA6">Écrivez à itinerip@louis.xyz. Nous répondons sous 24 heures ouvrées.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="guidesTitle">Guides de voyage</h2>
+        <p data-i18n="guidesSub">Nos conseils pour préparer un itinéraire réussi, sans stress.</p>
+      </div>
+      <div class="guides-grid">
+        <article class="guide-card">
+          <h3 data-i18n="guide1Title">Comment préparer un itinéraire de 3 jours</h3>
+          <p data-i18n="guide1Excerpt">Trois jours suffisent pour découvrir une ville. Voici une méthode simple pour équilibrer visites, repas et temps libre.</p>
+          <details>
+            <summary data-i18n="guideMore">Lire le guide</summary>
+            <p data-i18n="guide1Body">Commencez par choisir un quartier par jour pour limiter les trajets. Réservez les visites incontournables le matin, quand les files d'attente sont plus courtes. Gardez une demi-journée libre pour flâner et suivre vos envies. Le soir, réservez une table près de votre hôtel pour finir la journée sans stress.</p>
+          </details>
+        </article>
+        <article class="guide-card">
+          <h3 data-i18n="guide2Title">Quel budget prévoir pour un city-trip</h3>
+          <p data-i18n="guide2Excerpt">Vol, hôtel, repas et activités : les postes à compter avant de partir.</p>
+          <details>
+            <summary data-i18n="guideMore">Lire le guide</summary>
+            <p data-i18n="guide2Body">Comptez d'abord le vol et l'hôtel, qui pèsent le plus dans le budget. Ajoutez ensuite les repas, les transports sur place et les activités. Prévoyez une marge d'environ 15 % pour les imprévus. Utilisez le filtre de budget d'Itinerip pour ne voir que les destinations qui tiennent dans votre enveloppe par personne.</p>
+          </details>
+        </article>
+        <article class="guide-card">
+          <h3 data-i18n="guide3Title">Voyager léger et bien organisé</h3>
+          <p data-i18n="guide3Excerpt">Une liste courte, un sac adapté et quelques réflexes suffisent pour partir serein.</p>
+          <details>
+            <summary data-i18n="guideMore">Lire le guide</summary>
+            <p data-i18n="guide3Body">Emportez une tenue par jour, une veste polyvalente et des chaussures déjà portées. Gardez vos documents importants en copie numérique et hors ligne. Téléchargez votre plan Itinerip ou imprimez-le avant le départ. Enfin, laissez un peu de place dans le sac pour les souvenirs.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="legal" class="section">
     <div class="container">
       <div class="section-head">
         <h2 data-i18n="legalTitle">Mentions légales</h2>
-        <p data-i18n="legalSub">Éditeur : Itinerip. Contact : contact@itinerip.fr. Hébergement : statique.</p>
+        <p data-i18n="legalSub">Éditeur : Itinerip. Contact : itinerip@louis.xyz. Hébergement : statique.</p>
       </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="logo">Itinerip</span>
+      <span class="logo" aria-label="Itinerip"><img src="logo-itinerip/logo.svg" alt="Itinerip" width="32" height="32" /></span>
       <p data-i18n="footerText">© 2026 Itinerip. Tous droits réservés.</p>
     </div>
   </footer>

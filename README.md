@@ -12,8 +12,8 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 - **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
 - **Préparation de voyage** : assistant en quatre étapes (hôtel, restaurants, activités, récapitulatif) avec étapes débloquées dans l'ordre et nombre de voyageurs. Le budget estimé se recalcule selon les dates, l'hôtel, les restaurants, les activités et les voyageurs. La confirmation permet de télécharger le plan, de copier un lien unique (`#plan=...`), de partager ou d'imprimer. Le lien encode le plan (destination, dates, hôtel, restaurants, activités, voyageurs) dans le fragment de l'URL ; l'ouvrir reconstruit le récapitulatif sans serveur.
 - **FAQ et guides** : six questions/réponses en accordéon avec données structurées JSON-LD `FAQPage`, et trois guides courts dépliables.
-- **Mentions légales** : section complète en français et en anglais (éditeur, directeur de la publication, hébergeur Vercel Inc., propriété intellectuelle, données personnelles, cookies, responsabilités, retour/annulation, droit belge) avec lien dans le pied de page. Le site n'utilise aucun manifest : icône et image de partage restent référencées relativement dans la page.
-- **Logo** : logo vectoriel Itinerip dans l'en-tête et le pied de page (`logo-itinerip/logo.svg`), icône Itinerip comme favicon et dans le JSON-LD (`logo-itinerip/icon.svg`).
+- **Mentions légales** : section complète en français et en anglais (éditeur, directeur de la publication, hébergeur Vercel Inc., propriété intellectuelle, données personnelles, cookies, responsabilités, retour/annulation, droit belge) avec lien dans le pied de page. Le site n'utilise ni logo image, ni favicon, ni manifest : seule l'image de partage `og-image.jpg` est référencée.
+- **Nom du site** : le nom « Itinerip » est affiché en texte dans l'en-tête et le pied de page, sans image de logo ni favicon.
 - **Apparence** : thème clair ou sombre mémorisé, palette Vanille, Sable Chaud, Horizon Blue, Terre Cuite Douce et Ebony Ink, polices Fraunces et Epilogue.
 - **Langues** : bascule français/anglais des textes statiques de l'interface (navigation, hero, sections, pied de page). Les cartes, les filtres et l'assistant restent en français.
 - **Accessibilité** : structure sémantique, libellés ARIA, piège de focus dans la fenêtre de préparation, cibles tactiles adaptées et respect des préférences de mouvement réduit.
@@ -39,9 +39,6 @@ Le service worker ne s'active que sur `localhost` ou en HTTPS. Sans serveur HTTP
 | `styles.css` | Feuille de style complète : jetons de couleurs, mise en page responsive, thèmes clair/sombre, styles d'impression et de mouvement réduit. |
 | `script.js` | Données des destinations et des itinéraires, recherche, filtres, budget, voyageurs, tri, favoris « Mes envies », assistant, lien de partage `#plan=`, fiches destination, traductions et enregistrement du service worker. |
 | `sw.js` | Service worker hors ligne : précache des fichiers du site et stratégie cache d'abord. |
-| `logo-itinerip/logo.svg` | Logo Itinerip sans texte, utilisé dans l'en-tête et le pied de page. |
-| `logo-itinerip/icon.svg` | Icône Itinerip, utilisée comme favicon et dans le JSON-LD. |
-| `favicon.svg` | Copie de l'icône Itinerip au format favicon. |
 | `og-image.jpg` | Image de partage social référencée dans les balises Open Graph et Twitter. |
 | `README.md` | Présentation, fonctionnement et consignes de développement. |
 | `.gitignore` | Exclut les captures de test locales, les journaux et les fichiers système ou d'éditeur. |
@@ -71,11 +68,11 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/favicon.svg`, `/logo-itinerip/logo.svg` et `/logo-itinerip/icon.svg` dans le cache `itinerip-v37`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css` et `/script.js` dans le cache `itinerip-v38`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v38`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v39`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 

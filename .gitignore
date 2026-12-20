@@ -1,0 +1,14 @@
+# Captures de test locales (PNG à la racine)
+/*.png
+
+# Journaux
+*.log
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.idea/
+.vscode/
+*.swp

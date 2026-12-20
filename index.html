@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itinerip — Plans de voyage</title>
+  <meta name="description" content="Itinerip propose des plans de voyage clés en main. Choisissez une destination, recevez un itinéraire jour par jour." />
+  <link rel="canonical" href="https://itinerip.fr/" />
+  <meta name="keywords" content="plan de voyage, itinéraire, voyage sur mesure, destination, voyage" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Itinerip" />
+  <meta name="theme-color" content="#F8F4E6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Itinerip" />
+  <meta property="og:title" content="Itinerip — Plans de voyage" />
+  <meta property="og:description" content="Itinerip propose des plans de voyage clés en main. Choisissez une destination, recevez un itinéraire jour par jour." />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:image" content="https://itinerip.fr/og-image.jpg" />
+  <meta property="og:image:width" content="1392" />
+  <meta property="og:image:height" content="752" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Itinerip — Plans de voyage" />
+  <meta name="twitter:description" content="Itinerip propose des plans de voyage clés en main. Choisissez une destination, recevez un itinéraire jour par jour." />
+  <meta name="twitter:image" content="https://itinerip.fr/og-image.jpg" />
+  <meta property="og:url" content="https://itinerip.fr/" />
+  <meta property="og:image:alt" content="Itinerip — plans de voyage" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Itinerip",
+    "url": "https://itinerip.fr/",
+    "email": "contact@itinerip.fr",
+    "logo": "https://itinerip.fr/favicon.svg"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Itinerip",
+    "url": "https://itinerip.fr/",
+    "inLanguage": "fr-FR"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  </svg>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Itinerip</a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#destinations" data-i18n="navDest">Destinations</a>
+        <a href="#how" data-i18n="navHow">Comment ça marche</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Mode sombre" title="Mode sombre">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+        </button>
+        <button class="lang-toggle" aria-label="Langue" title="Langue">FR</button>
+        <a href="#destinations" class="mobile-cta">Voir les plans</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1 data-i18n="heroTitle">Voyagez sans planifier.<br/>Nous préparons l'itinéraire.</h1>
+      <p class="hero-sub" data-i18n="heroSub">Itinerip crée des plans de voyage jour par jour : logements, visites, transports et bonnes adresses. Vous n'avez qu'à partir.</p>
+      <div class="hero-actions">
+        <a href="#destinations" class="btn btn-primary" data-i18n="heroCta1">Réserver un voyage</a>
+        <a href="#how" class="btn btn-ghost" data-i18n="heroCta2">Comment ça marche</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="destCount">0</strong><span>destinations</span></div>
+        <div><strong>4.9/5</strong><span>note voyageurs</span></div>
+        <div><strong>3 min</strong><span>pour réserver</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="destTitle">Destinations populaires</h2>
+        <p data-i18n="destSub">Des itinéraires testés et approuvés par nos voyageurs.</p>
+      </div>
+      <div class="dest-browser" id="destBrowser">
+        <div class="db-search-row">
+          <svg class="icon db-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+          <input type="search" id="dbSearch" class="db-search" placeholder="Rechercher une destination, un pays..." />
+        </div>
+        <div class="db-filters" id="dbFilters"></div>
+        <select id="dbSort" class="db-sort" aria-label="Trier les destinations">
+          <option value="default">Tri : par défaut</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="popular">Popularité</option>
+        </select>
+        <div class="db-list" id="dbList"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="destModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" tabindex="-1">
+      <button class="modal-close" data-close aria-label="Fermer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      </button>
+      <h2 id="modalTitle">Préparer votre voyage à Paris</h2>
+      <p class="step-progress" id="stepProgress">Étape 1 sur 4</p>
+
+      <div class="steps-bar">
+        <button class="step-tab active" data-step="0">1. Hôtel</button>
+        <button class="step-tab" data-step="1">2. Restaurants</button>
+        <button class="step-tab" data-step="2">3. Activités</button>
+        <button class="step-tab" data-step="3">4. Récapitulatif</button>
+      </div>
+
+      <div class="step-panel" data-step="0">
+        <div class="date-row">
+          <label>Arrivée <input type="date" id="dateIn" /></label>
+          <label>Départ <input type="date" id="dateOut" /></label>
+        </div>
+        <p class="budget-estimate" id="budgetEstimate"></p>
+        <h3>Choisissez un hôtel</h3>
+        <label class="opt"><input type="radio" name="hotel" checked /><span>Hôtel Lumière — Centre · dès 180 €/nuit</span></label>
+        <label class="opt"><input type="radio" name="hotel" /><span>Maison Rivoli — Marais · dès 120 €/nuit</span></label>
+        <label class="opt"><input type="radio" name="hotel" /><span>Grand Palais — Opéra · dès 320 €/nuit</span></label>
+      </div>
+
+      <div class="step-panel" data-step="1" hidden>
+        <h3>Choisissez des restaurants</h3>
+        <label class="opt"><input type="checkbox" checked /><span>Le Petit Bistrot — cuisine française</span></label>
+        <label class="opt"><input type="checkbox" /><span>Marché des Enfants — food court</span></label>
+        <label class="opt"><input type="checkbox" /><span>Café de Flore — brunch</span></label>
+      </div>
+
+      <div class="step-panel" data-step="2" hidden>
+        <h3>Choisissez des activités</h3>
+        <label class="opt"><input type="checkbox" checked /><span>Tour Eiffel &amp; Seine</span></label>
+        <label class="opt"><input type="checkbox" checked /><span>Louvre &amp; Tuileries</span></label>
+        <label class="opt"><input type="checkbox" /><span>Montmartre &amp; Sacré-Cœur</span></label>
+      </div>
+
+      <div class="step-panel" data-step="3" hidden>
+        <h3>Récapitulatif</h3>
+        <p>Vérifiez vos choix avant de valider.</p>
+        <div class="recap" id="recap"></div>
+      </div>
+
+      <div class="confirm-view" id="confirmView" hidden>
+        <h3>Voyage confirmé</h3>
+        <p>Votre plan est prêt. Téléchargez-le ou partagez-le.</p>
+        <div class="recap" id="confirmRecap"></div>
+        <p class="budget-line" id="budgetLine"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="downloadBtn">Télécharger le plan</button>
+          <button type="button" class="btn btn-outline" id="copyBtn">Copier le lien</button>
+          <button type="button" class="btn btn-ghost" id="shareBtn">Partager</button>
+          <button type="button" class="btn btn-ghost" id="printBtn">Imprimer</button>
+        </div>
+      </div>
+
+      <p class="step-error" id="stepError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="prevBtn" hidden>Précédent</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Suivant</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="howTitle">Comment ça marche</h2>
+        <p data-i18n="howSub">En trois étapes simples.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Choisissez</h3>
+          <p>Sélectionnez une destination.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Recevez</h3>
+          <p>Recevez votre itinéraire complet par email sous 24 heures.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Voyagez</h3>
+          <p>Profitez de votre voyage, le plan est entre vos mains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Ce que disent nos voyageurs</h2>
+      </div>
+      <div class="testimonials">
+        <blockquote>
+          <div class="stars" aria-label="5 sur 5">★★★★★</div>
+          <p>« Un plan clair et précis. On a gagné un temps fou. »</p>
+          <cite>— Camille, Paris</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 sur 5">★★★★★</div>
+          <p>« Les bonnes adresses valent à elles seules le détour. »</p>
+          <cite>— Julien, Lyon</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 sur 5">★★★★★</div>
+          <p>« Simple, rapide, efficace. Je recommande. »</p>
+          <cite>— Sarah, Bruxelles</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="container cta-inner">
+      <h2 data-i18n="contactTitle">Prêt à partir ?</h2>
+      <p data-i18n="contactSub">Recevez votre premier plan de voyage dès aujourd'hui.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); const e=this.querySelector('input').value; window.location.href='mailto:contact@itinerip.fr?subject=Demande%20de%20plan&body=Email%20:'+encodeURIComponent(e);">
+        <input type="email" placeholder="Votre email" required />
+        <button type="submit" class="btn btn-primary">Commencer</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="aboutTitle">À propos</h2>
+        <p data-i18n="aboutSub">Itinerip crée des plans de voyage jour par jour. Billets, hôtels et transports restent à la charge du voyageur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="legal" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="legalTitle">Mentions légales</h2>
+        <p data-i18n="legalSub">Éditeur : Itinerip. Contact : contact@itinerip.fr. Hébergement : statique.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo">Itinerip</span>
+      <p data-i18n="footerText">© 2026 Itinerip. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

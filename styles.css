@@ -1537,6 +1537,75 @@ button, input, select {
   line-height: 1.7;
 }
 
+/* ---------- Mentions légales ---------- */
+
+.legal-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  max-width: 940px;
+}
+
+.legal-block {
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-block h3 {
+  margin: 0 0 8px;
+  font-family: "Fraunces", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.legal-block p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.legal-block p:last-child { margin-bottom: 0; }
+
+.legal-block a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-block code {
+  padding: 1px 6px;
+  background: var(--bg-alt);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.legal-updated {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink) !important;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+}
+
+.footer-links a {
+  color: rgba(248, 244, 230, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover { color: var(--cta-text); }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 840px) {

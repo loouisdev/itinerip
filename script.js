@@ -46,7 +46,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener("click", (e) => {
     const id = a.getAttribute("href");
     if (id && id.length > 1) {
-      const el = document.querySelector(id);
+      let el = document.querySelector(id);
+      if (!el) el = document.querySelector('[data-lang-block]:not([hidden]) [data-anchor="' + id.slice(1) + '"]');
       if (el) {
         e.preventDefault();
         el.scrollIntoView({ behavior: "smooth" });
@@ -1210,7 +1211,7 @@ const translations = {
     faqQ5: "Mes favoris sont-ils conservés ?",
     faqA5: "Oui. Vos envies sont enregistrées dans votre navigateur. Elles restent disponibles après un rechargement de la page, sans compte.",
     faqQ6: "Comment contacter Itinerip ?",
-    faqA6: "Écrivez à itinerip@louis.xyz. Nous répondons sous 24 heures ouvrées.",
+    faqA6: "Écrivez à itinerip@loouis.xyz. Nous répondons sous 24 heures ouvrées.",
     guidesTitle: "Guides de voyage",
     guidesSub: "Nos conseils pour préparer un itinéraire réussi, sans stress.",
     guide1Title: "Comment préparer un itinéraire de 3 jours",
@@ -1224,8 +1225,10 @@ const translations = {
     guide3Body: "Emportez une tenue par jour, une veste polyvalente et des chaussures déjà portées. Gardez vos documents importants en copie numérique et hors ligne. Téléchargez votre plan Itinerip ou imprimez-le avant le départ. Enfin, laissez un peu de place dans le sac pour les souvenirs.",
     guideMore: "Lire le guide",
     legalTitle: "Mentions légales",
-    legalSub: "Éditeur : Itinerip. Contact : itinerip@louis.xyz. Hébergement : statique.",
-    footerText: "© 2026 Itinerip. Tous droits réservés."
+    legalSub: "Informations sur l'éditeur, l'hébergement, les données personnelles et les conditions d'utilisation du site Itinerip.",
+    footerText: "© 2026 Itinerip. Tous droits réservés.",
+    footerLegal: "Mentions légales",
+    footerPrivacy: "Confidentialité"
   },
   en: {
     heroTitle: "Travel without planning.<br/>We prepare the itinerary.",
@@ -1280,7 +1283,7 @@ const translations = {
     faqQ5: "Are my favorites saved?",
     faqA5: "Yes. Your wishlist is saved in your browser. It stays available after reloading the page, with no account.",
     faqQ6: "How do I contact Itinerip?",
-    faqA6: "Write to itinerip@louis.xyz. We reply within 24 business hours.",
+    faqA6: "Write to itinerip@loouis.xyz. We reply within 24 business hours.",
     guidesTitle: "Travel guides",
     guidesSub: "Our tips to prepare a successful itinerary, stress-free.",
     guide1Title: "How to prepare a 3-day itinerary",
@@ -1294,8 +1297,10 @@ const translations = {
     guide3Body: "Pack one outfit per day, a versatile jacket and shoes you have already worn. Keep copies of important documents, digital and offline. Download your Itinerip plan or print it before leaving. Finally, leave some room in your bag for souvenirs.",
     guideMore: "Read the guide",
     legalTitle: "Legal notice",
-    legalSub: "Publisher: Itinerip. Contact: itinerip@louis.xyz. Hosting: static.",
-    footerText: "© 2026 Itinerip. All rights reserved."
+    legalSub: "Information about the publisher, hosting, personal data and terms of use of the Itinerip website.",
+    footerText: "© 2026 Itinerip. All rights reserved.",
+    footerLegal: "Legal notice",
+    footerPrivacy: "Privacy"
   }
 };
 const applyLang = (lang) => {
@@ -1307,6 +1312,9 @@ const applyLang = (lang) => {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const text = dict[el.dataset.i18nPlaceholder];
     if (text !== undefined) el.setAttribute("placeholder", text);
+  });
+  document.querySelectorAll("[data-lang-block]").forEach((el) => {
+    el.hidden = el.getAttribute("lang") !== lang;
   });
   document.documentElement.lang = lang;
   if (langToggle) langToggle.textContent = lang.toUpperCase();

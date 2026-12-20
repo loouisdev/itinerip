@@ -1,6 +1,6 @@
 # Itinerip
 
-Site vitrine statique de plans de voyage : 42 destinations, fiches avec itinéraire jour par jour, recherche avec filtre de budget par personne et nombre de voyageurs, favoris « Mes envies », préparation de voyage en quatre étapes avec lien de partage, FAQ, guides, thème clair/sombre, interface français/anglais et consultation hors ligne.
+Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.xyz/> : 42 destinations, fiches avec itinéraire jour par jour, recherche avec filtre de budget par personne et nombre de voyageurs, favoris « Mes envies », préparation de voyage en quatre étapes avec lien de partage, FAQ, guides, thème clair/sombre, interface français/anglais et consultation hors ligne.
 
 > Itinerip est une maquette statique. Le site n'a pas de backend, ne traite aucun paiement et n'envoie aucun e-mail. Les plans sont gratuits ; les billets, les hôtels et les transports restent à la charge du voyageur.
 
@@ -12,6 +12,7 @@ Site vitrine statique de plans de voyage : 42 destinations, fiches avec itinéra
 - **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
 - **Préparation de voyage** : assistant en quatre étapes (hôtel, restaurants, activités, récapitulatif) avec étapes débloquées dans l'ordre et nombre de voyageurs. Le budget estimé se recalcule selon les dates, l'hôtel, les restaurants, les activités et les voyageurs. La confirmation permet de télécharger le plan, de copier un lien unique (`#plan=...`), de partager ou d'imprimer. Le lien encode le plan (destination, dates, hôtel, restaurants, activités, voyageurs) dans le fragment de l'URL ; l'ouvrir reconstruit le récapitulatif sans serveur.
 - **FAQ et guides** : six questions/réponses en accordéon avec données structurées JSON-LD `FAQPage`, et trois guides courts dépliables.
+- **Mentions légales** : section complète en français et en anglais (éditeur, directeur de la publication, hébergeur Vercel Inc., propriété intellectuelle, données personnelles, cookies, responsabilités, retour/annulation, droit belge) avec lien dans le pied de page. Le site n'utilise aucun manifest : icône et image de partage restent référencées relativement dans la page.
 - **Logo** : logo vectoriel Itinerip dans l'en-tête et le pied de page (`logo-itinerip/logo.svg`), icône Itinerip comme favicon et dans le JSON-LD (`logo-itinerip/icon.svg`).
 - **Apparence** : thème clair ou sombre mémorisé, palette Vanille, Sable Chaud, Horizon Blue, Terre Cuite Douce et Ebony Ink, polices Fraunces et Epilogue.
 - **Langues** : bascule français/anglais des textes statiques de l'interface (navigation, hero, sections, pied de page). Les cartes, les filtres et l'assistant restent en français.
@@ -66,15 +67,15 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 - Les photos des destinations sont chargées à la demande depuis l'API Wikipédia (`fr.wikipedia.org`), avec quelques images de secours Wikimedia et un visuel de remplacement généré en SVG si aucune image n'est disponible.
 - Les photos Wikipédia et Wikimedia ont des licences variables : vérifier chaque licence avant une réutilisation commerciale.
 - Les polices Fraunces et Epilogue sont chargées depuis Google Fonts sous licence SIL Open Font License.
-- Le formulaire de contact ouvre le client de messagerie du visiteur avec l'adresse `itinerip@louis.xyz` ; aucun message n'est envoyé par le site.
+- Le formulaire de contact ouvre le client de messagerie du visiteur avec l'adresse `itinerip@loouis.xyz` ; aucun message n'est envoyé par le site.
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/favicon.svg`, `/logo-itinerip/logo.svg` et `/logo-itinerip/icon.svg` dans le cache `itinerip-v36`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/favicon.svg`, `/logo-itinerip/logo.svg` et `/logo-itinerip/icon.svg` dans le cache `itinerip-v37`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v37`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v38`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 

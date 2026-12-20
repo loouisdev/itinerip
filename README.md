@@ -12,6 +12,15 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 - **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
 - **Préparation de voyage** : assistant en quatre étapes (hôtel, restaurants, activités, récapitulatif) avec étapes débloquées dans l'ordre et nombre de voyageurs. Le budget estimé se recalcule selon les dates, l'hôtel, les restaurants, les activités et les voyageurs. La confirmation permet de télécharger le plan, de copier un lien unique (`#plan=...`), de partager ou d'imprimer. Le lien encode le plan (destination, dates, hôtel, restaurants, activités, voyageurs) dans le fragment de l'URL ; l'ouvrir reconstruit le récapitulatif sans serveur.
 - **FAQ et guides** : six questions/réponses en accordéon avec données structurées JSON-LD `FAQPage`, et trois guides courts dépliables.
+- **Quiz « Quelle destination pour toi ? »** : bouton dans le hero, 4 questions (envie, budget, durée, saison) et destination recommandée avec accès direct à sa fiche.
+- **Checklist bagages et compte à rebours** : liste d'objets générée selon les tags de la destination et la durée du séjour, cochable et sauvegardée par destination ; compte à rebours J-X basé sur la date de départ.
+- **Répartition du budget** : barres CSS par poste (hôtel, restaurants, activités) avec montant total et montant par jour, mises à jour avec les choix.
+- **Exports** : image PNG du récapitulatif dessinée sur un canvas, fichier calendrier `.ics` avec une étape par jour (sans librairie externe).
+- **Carte SVG** : carte stylisée dessinée en SVG inline, un point cliquable par destination qui ouvre sa fiche.
+- **Comparateur** : 2 destinations ou plus comparées côte à côte (prix, durée, activités, catégories).
+- **Tirage au sort** : destination choisie au hasard parmi les destinations qui correspondent aux filtres actifs, avec animation CSS.
+- **Notes de voyage** : note personnelle enregistrée par destination dans le navigateur.
+- **Filtres par envie** : chips Plage, Montagne, Ville, Gastro, Culture à côté du budget, chaque destination ayant ses tags.
 - **Mentions légales** : section complète en français et en anglais (éditeur, directeur de la publication, hébergeur Vercel Inc., propriété intellectuelle, données personnelles, cookies, responsabilités, retour/annulation, droit belge) avec lien dans le pied de page. Le site n'utilise ni logo image, ni favicon, ni manifest : seule l'image de partage `og-image.jpg` est référencée.
 - **Nom du site** : le nom « Itinerip » est affiché en texte dans l'en-tête et le pied de page, sans image de logo ni favicon.
 - **Apparence** : thème clair ou sombre mémorisé, palette Vanille, Sable Chaud, Horizon Blue, Terre Cuite Douce et Ebony Ink, polices Fraunces et Epilogue.
@@ -54,6 +63,10 @@ Tout est stocké dans le navigateur, sans serveur :
 | `itinerip_favorites` | Liste des villes favorites. |
 | `itinerip_state` | Derniers choix de l'assistant : destination, dates, hôtel, restaurants, activités et voyageurs. |
 | `itinerip_travelers` | Nombre de voyageurs (1 à 6). |
+| `itinerip_compare` | Destinations choisies pour le comparateur. |
+| `itinerip_packing` | Objets cochés dans la checklist bagages, par destination. |
+| `itinerip_notes` | Notes personnelles de voyage, par destination. |
+| `itinerip_state` (champ `dateIn`) | Date de départ utilisée par le compte à rebours. |
 | `itinerip_lang` | Langue de l'interface (`fr` ou `en`). |
 | `theme` | Thème actif (`light` ou `dark`). |
 
@@ -68,15 +81,17 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css` et `/script.js` dans le cache `itinerip-v38`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css` et `/script.js` dans le cache `itinerip-v39`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v39`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v40`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 
 - Les hôtels, restaurants et activités proposés dans l'assistant sont des exemples de démonstration ; aucune disponibilité ni aucun tarif réel n'est vérifié.
+- Le quiz et le tirage au sort utilisent une formule de score simple sur les tags, le prix, la durée et la saison ; les coordonnées de la carte sont approximatives et les points sont légèrement espacés pour rester cliquables.
+- Le fichier `.ics` crée des événements d'une journée à partir de la date d'arrivée choisie ; si aucune date n'est saisie, il part de la date du jour.
 - Le bouton de réservation du hero fait défiler la page jusqu'aux destinations.
 - La traduction anglaise ne couvre pas encore les cartes de destination, les filtres ni l'assistant.
 - Aucun paiement, compte utilisateur ou suivi de commande n'est géré.

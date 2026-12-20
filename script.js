@@ -332,6 +332,174 @@ const ITINERAIRES = {
   ]
 };
 
+/* ===== Envies, coordonnées et données des nouvelles fonctions ===== */
+const ENVIES = ["plage", "montagne", "ville", "gastro", "culture"];
+const ENVIE_LABELS = {
+  fr: { plage: "Plage", montagne: "Montagne", ville: "Ville", gastro: "Gastro", culture: "Culture" },
+  en: { plage: "Beach", montagne: "Mountain", ville: "City", gastro: "Food", culture: "Culture" }
+};
+const TAG_DATA = {
+  "Paris": ["ville", "culture", "gastro"],
+  "Lyon": ["ville", "gastro", "culture"],
+  "Nice": ["plage", "ville", "gastro"],
+  "Rome": ["ville", "culture", "gastro"],
+  "Venise": ["culture", "ville"],
+  "Florence": ["culture", "ville", "gastro"],
+  "Barcelone": ["plage", "ville", "gastro", "culture"],
+  "Madrid": ["ville", "culture", "gastro"],
+  "Séville": ["culture", "ville", "gastro"],
+  "Tokyo": ["ville", "gastro", "culture"],
+  "Kyoto": ["culture", "ville", "gastro"],
+  "Osaka": ["ville", "gastro"],
+  "Bangkok": ["ville", "gastro", "culture"],
+  "Chiang Mai": ["montagne", "culture", "gastro"],
+  "Phuket": ["plage", "gastro"],
+  "Hanoï": ["ville", "culture", "gastro"],
+  "Ho Chi Minh": ["ville", "culture", "gastro"],
+  "Hoi An": ["plage", "culture", "gastro"],
+  "Mexico": ["ville", "culture", "gastro"],
+  "Cancún": ["plage"],
+  "Oaxaca": ["culture", "gastro"],
+  "Montréal": ["ville", "culture", "gastro"],
+  "Toronto": ["ville", "culture"],
+  "Vancouver": ["montagne", "ville", "plage"],
+  "Rio de Janeiro": ["plage", "ville", "culture"],
+  "São Paulo": ["ville", "gastro", "culture"],
+  "Salvador": ["plage", "culture", "gastro"],
+  "Marrakech": ["ville", "culture", "gastro"],
+  "Fès": ["culture", "ville", "gastro"],
+  "Casablanca": ["ville", "plage", "culture"],
+  "Le Caire": ["culture", "ville"],
+  "Louxor": ["culture"],
+  "Assouan": ["culture", "montagne"],
+  "Le Cap": ["montagne", "plage", "gastro"],
+  "Johannesburg": ["ville", "culture"],
+  "Durban": ["plage", "ville"],
+  "Sydney": ["plage", "ville", "culture"],
+  "Melbourne": ["ville", "culture", "gastro"],
+  "Brisbane": ["plage", "ville"],
+  "Auckland": ["ville", "plage", "montagne"],
+  "Wellington": ["ville", "culture", "gastro"],
+  "Queenstown": ["montagne", "plage"]
+};
+const tagsOf = (city) => TAG_DATA[city] || [];
+const CITY_COORDS = {
+  "Paris": [48.86, 2.35], "Lyon": [45.76, 4.84], "Nice": [43.70, 7.27],
+  "Rome": [41.90, 12.50], "Venise": [45.44, 12.32], "Florence": [43.77, 11.25],
+  "Barcelone": [41.39, 2.17], "Madrid": [40.42, -3.70], "Séville": [37.39, -5.98],
+  "Tokyo": [35.68, 139.69], "Kyoto": [35.01, 135.77], "Osaka": [34.69, 135.50],
+  "Bangkok": [13.76, 100.50], "Chiang Mai": [18.79, 98.98], "Phuket": [7.88, 98.39],
+  "Hanoï": [21.03, 105.85], "Ho Chi Minh": [10.82, 106.63], "Hoi An": [15.88, 108.34],
+  "Mexico": [19.43, -99.13], "Cancún": [21.16, -86.85], "Oaxaca": [17.07, -96.72],
+  "Montréal": [45.50, -73.57], "Toronto": [43.65, -79.38], "Vancouver": [49.28, -123.12],
+  "Rio de Janeiro": [-22.91, -43.17], "São Paulo": [-23.55, -46.63], "Salvador": [-12.97, -38.50],
+  "Marrakech": [31.63, -8.00], "Fès": [34.03, -5.00], "Casablanca": [33.57, -7.59],
+  "Le Caire": [30.04, 31.24], "Louxor": [25.69, 32.64], "Assouan": [24.09, 32.90],
+  "Le Cap": [-33.92, 18.42], "Johannesburg": [-26.20, 28.05], "Durban": [-29.86, 31.02],
+  "Sydney": [-33.87, 151.21], "Melbourne": [-37.81, 144.96], "Brisbane": [-27.47, 153.03],
+  "Auckland": [-36.85, 174.76], "Wellington": [-41.29, 174.78], "Queenstown": [-45.03, 168.66]
+};
+const SEASON_CONTINENTS = {
+  hiver: ["Afrique", "Océanie", "Amérique du Sud", "Asie"],
+  printemps: ["Europe", "Asie"],
+  ete: ["Europe", "Amérique du Nord"],
+  automne: ["Amérique du Nord", "Amérique du Sud", "Afrique"]
+};
+const readLS = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+};
+const writeLS = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+};
+
+/* ===== Checklist bagages, compte à rebours et notes ===== */
+const PACKING_BASE = [
+  ["passeport", "Passeport ou carte d'identité"],
+  ["billets", "Billets et réservations"],
+  ["chargeur", "Chargeur et batterie externe"],
+  ["trousse", "Trousse de toilette"],
+  ["medicaments", "Médicaments personnels"],
+  ["gourde", "Gourde réutilisable"],
+  ["parapluie", "Petit parapluie ou coupe-vent"]
+];
+const PACKING_TAGS = {
+  plage: [["maillot", "Maillot de bain"], ["serviette", "Serviette de plage"], ["creme", "Crème solaire"], ["lunettes", "Lunettes de soleil et chapeau"], ["sandales", "Sandales"]],
+  montagne: [["chaussures-rando", "Chaussures de randonnée"], ["veste", "Veste chaude et imperméable"], ["gourde-thermos", "Gourde isotherme"], ["frontale", "Lampe frontale"]],
+  ville: [["chaussures-marche", "Chaussures de marche confortables"], ["sac-jour", "Petit sac de journée"], ["tenue-soir", "Une tenue pour le soir"]],
+  gastro: [["tenue-chic", "Tenue un peu habillée pour les restaurants"], ["carnet-adresses", "Carnet pour noter les adresses"]],
+  culture: [["appareil-photo", "Appareil photo ou téléphone chargé"], ["carnet", "Carnet et stylo"], ["adaptateur", "Adaptateur de prise si besoin"]]
+};
+const packingItems = (city, days) => {
+  const d = Math.max(1, days || 3);
+  const items = [];
+  const tags = tagsOf(city);
+  tags.forEach((t) => (PACKING_TAGS[t] || []).forEach(([id, label]) => items.push({ id: "tag:" + t + ":" + id, label })));
+  items.push({ id: "q:tenues", label: "T-shirts / hauts x " + d });
+  items.push({ id: "q:bas", label: "Bas et sous-vêtements x " + d });
+  items.push({ id: "q:chaussettes", label: "Chaussettes x " + d });
+  PACKING_BASE.forEach(([id, label]) => items.push({ id: "base:" + id, label }));
+  return items;
+};
+const formatDateFR = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+};
+const daysFromSavedState = () => {
+  const s = readLS("itinerip_state", null);
+  if (s && s.dateIn && s.dateOut) {
+    const diff = (new Date(s.dateOut) - new Date(s.dateIn)) / 86400000;
+    if (diff > 0) return Math.round(diff) + 1;
+  }
+  if (s && s.dateIn) return 4;
+  return 3;
+};
+const updateCountdown = () => {
+  const inp = document.getElementById("detailDate");
+  const el = document.getElementById("detailCountdown");
+  if (!inp || !el) return;
+  if (!inp.value) { el.textContent = ""; el.className = "countdown"; return; }
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dep = new Date(inp.value + "T00:00:00");
+  const diff = Math.round((dep - today) / 86400000);
+  const en = document.documentElement.lang === "en";
+  if (isNaN(diff)) { el.textContent = ""; return; }
+  if (diff > 1) { el.textContent = (en ? "J-" : "J-") + diff + (en ? " days to go" : " avant le départ"); el.className = "countdown"; }
+  else if (diff === 1) { el.textContent = en ? "Tomorrow! J-1" : "Demain ! J-1"; el.className = "countdown soon"; }
+  else if (diff === 0) { el.textContent = en ? "Today! J-0" : "C'est aujourd'hui ! J-0"; el.className = "countdown today"; }
+  else { el.textContent = en ? "Departure passed" : "Date de départ passée"; el.className = "countdown past"; }
+};
+const renderPacking = (city) => {
+  const list = document.getElementById("packingList");
+  if (!list) return;
+  const days = daysFromSavedState();
+  const checked = new Set(readLS("itinerip_packing", {})[city] || []);
+  const items = packingItems(city, days);
+  list.innerHTML = items.map((it) =>
+    '<li><label class="pack-item"><input type="checkbox" data-pack="' + it.id + '"' + (checked.has(it.id) ? " checked" : "") + ' /><span>' + it.label + '</span></label></li>'
+  ).join("");
+  list.querySelectorAll("input[data-pack]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const all = readLS("itinerip_packing", {});
+      const set = new Set(all[city] || []);
+      if (cb.checked) set.add(cb.dataset.pack); else set.delete(cb.dataset.pack);
+      all[city] = [...set];
+      writeLS("itinerip_packing", all);
+    });
+  });
+};
+const saveNote = (city, text) => {
+  const all = readLS("itinerip_notes", {});
+  if (text && text.trim()) all[city] = text;
+  else delete all[city];
+  writeLS("itinerip_notes", all);
+};
+
 const destCountEl = document.getElementById("destCount");
 if (destCountEl) destCountEl.textContent = ALL_DESTS.length + "+";
 
@@ -372,6 +540,17 @@ const openDetail = (city, trigger) => {
     ).join("");
   }
   updateDetailFav();
+  const dateEl = document.getElementById("detailDate");
+  if (dateEl) {
+    const st = readLS("itinerip_state", null);
+    dateEl.value = (st && st.dateIn) || dateEl.value || "";
+  }
+  renderPacking(city);
+  updateCountdown();
+  const noteEl = document.getElementById("detailNote");
+  const savedEl = document.getElementById("noteSaved");
+  if (noteEl) noteEl.value = readLS("itinerip_notes", {})[city] || "";
+  if (savedEl) savedEl.textContent = "";
   detailModal.classList.add("open");
   detailModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -405,6 +584,23 @@ if (detailModal) {
     const city = currentDetailCity || "Paris";
     closeDetail();
     window.openModalFn?.({ currentTarget: null }, city);
+  });
+  detailModal.querySelector("#detailDate")?.addEventListener("change", (e) => {
+    const s = readLS("itinerip_state", {}) || {};
+    s.dateIn = e.target.value;
+    if (currentDetailCity) s.dest = currentDetailCity;
+    writeLS("itinerip_state", s);
+    if (currentDetailCity) renderPacking(currentDetailCity);
+    updateCountdown();
+  });
+  let noteTimer = null;
+  detailModal.querySelector("#detailNote")?.addEventListener("input", (e) => {
+    if (!currentDetailCity) return;
+    saveNote(currentDetailCity, e.target.value);
+    const savedEl = document.getElementById("noteSaved");
+    if (savedEl) savedEl.textContent = "Note enregistrée";
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { if (savedEl) savedEl.textContent = ""; }, 1600);
   });
 }
 
@@ -470,9 +666,143 @@ if (modal) {
     const m = sel.hotel?.parentElement?.textContent?.match(/(\d+)\s*€/);
     const hotelNight = m ? parseInt(m[1], 10) : 0;
     const nights = getNights();
-    const perPerson = hotelNight * nights + sel.acts.length * 35 + sel.restos.length * 20;
+    const restoDay = sel.restos.length * 20;
+    const actDay = sel.acts.length * 35;
+    const hotelTotal = hotelNight * nights;
+    const restoTotal = restoDay * nights;
+    const actTotal = actDay * nights;
+    const perPerson = hotelTotal + restoTotal + actTotal;
     const total = perPerson * travelers;
-    return { nights, perPerson, total };
+    return { nights, perPerson, total, hotelNight, restoDay, actDay, hotelTotal, restoTotal, actTotal };
+  };
+
+  const renderBudgetBars = () => {
+    const est = getEstimate();
+    const en = document.documentElement.lang === "en";
+    const rows = [
+      [en ? "Hotel" : "Hôtel", est.hotelTotal, est.hotelNight, "hotel"],
+      [en ? "Restaurants" : "Restaurants", est.restoTotal, est.restoDay, "resto"],
+      [en ? "Activities" : "Activités", est.actTotal, est.actDay, "act"]
+    ];
+    const totalRow = rows.reduce((a, r) => a + r[1], 0) || 1;
+    const html = '<h4 class="bars-title">' + (en ? "Budget per category (per person)" : "Répartition du budget (par personne)") + '</h4>' +
+      rows.map(([label, amount, perDay, cls]) =>
+        '<div class="bar-row">' +
+        '<span class="bar-label">' + label + '</span>' +
+        '<div class="bar-track"><span class="bar-fill bar-' + cls + '" style="width:' + Math.round((amount / totalRow) * 100) + '%"></span></div>' +
+        '<span class="bar-value">' + amount + ' € <small>(' + Math.round(perDay) + ' €/' + (en ? "day" : "jour") + ')</small></span>' +
+        '</div>'
+      ).join("");
+    ["recapBars", "confirmBars"].forEach((id) => {
+      const el = modal.querySelector("#" + id);
+      if (el) el.innerHTML = html;
+    });
+  };
+
+  const downloadBlob = (blob, filename) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const exportPng = () => {
+    const sel = getSelection();
+    const est = getEstimate();
+    const di = modal.querySelector("#dateIn")?.value || "";
+    const do_ = modal.querySelector("#dateOut")?.value || "";
+    const cv = document.createElement("canvas");
+    cv.width = 900; cv.height = 1200;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#F8F4E6";
+    ctx.fillRect(0, 0, 900, 1200);
+    ctx.fillStyle = "#2C2A29";
+    ctx.fillRect(0, 0, 900, 150);
+    ctx.fillStyle = "#F8F4E6";
+    ctx.font = "700 46px Georgia, serif";
+    ctx.fillText("Itinerip", 50, 74);
+    ctx.font = "400 24px Arial, sans-serif";
+    ctx.fillStyle = "rgba(248,244,230,0.8)";
+    ctx.fillText("Plan de voyage", 50, 112);
+    ctx.fillStyle = "#C87D55";
+    ctx.fillRect(50, 168, 800, 4);
+    ctx.fillStyle = "#2C2A29";
+    ctx.font = "700 54px Georgia, serif";
+    ctx.fillText(currentDest, 50, 248);
+    ctx.font = "400 24px Arial, sans-serif";
+    ctx.fillStyle = "#5a524a";
+    const dates = di || do_ ? (di || "?") + " au " + (do_ || "?") : "Dates non précisées";
+    ctx.fillText(dates + "  ·  " + travelers + (travelers > 1 ? " voyageurs" : " voyageur"), 50, 292);
+    let y = 360;
+    const section = (title, lines) => {
+      ctx.fillStyle = "#8F4E2D";
+      ctx.font = "700 20px Arial, sans-serif";
+      ctx.fillText(title.toUpperCase(), 50, y);
+      y += 34;
+      ctx.fillStyle = "#2C2A29";
+      ctx.font = "400 22px Arial, sans-serif";
+      lines.forEach((line) => {
+        const words = line.split(" ");
+        let cur = "";
+        words.forEach((w) => {
+          const test = cur ? cur + " " + w : w;
+          if (ctx.measureText(test).width > 790 && cur) { ctx.fillText(cur, 50, y); y += 30; cur = w; }
+          else cur = test;
+        });
+        if (cur) { ctx.fillText(cur, 50, y); y += 30; }
+        y += 4;
+      });
+      y += 16;
+    };
+    section("Hôtel", [sel.hotel ? sel.hotel.parentElement.textContent.trim() : "—"]);
+    section("Restaurants", [sel.restos.length ? sel.restos.map((c) => c.parentElement.textContent.trim()).join(", ") : "—"]);
+    section("Activités", [sel.acts.length ? sel.acts.map((c) => c.parentElement.textContent.trim()).join(", ") : "—"]);
+    const plan = ITINERAIRES[currentDest] || [];
+    if (plan.length && y < 860) {
+      const itin = [];
+      plan.forEach((day, i) => itin.push("Jour " + (i + 1) + " — " + day[0] + " : " + day[1].join(", ")));
+      section("Itinéraire conseillé", itin);
+    }
+    ctx.fillStyle = "#2C2A29";
+    ctx.fillRect(50, 1020, 800, 2);
+    ctx.font = "700 30px Georgia, serif";
+    ctx.fillText("Budget estimé : ~" + est.total + " €", 50, 1074);
+    ctx.font = "400 20px Arial, sans-serif";
+    ctx.fillStyle = "#5a524a";
+    ctx.fillText(est.nights + " nuits · " + travelers + (travelers > 1 ? " voyageurs" : " voyageur") + " · ~" + est.perPerson + " €/personne · hors vol", 50, 1112);
+    ctx.fillStyle = "#C87D55";
+    ctx.font = "600 16px Arial, sans-serif";
+    ctx.fillText("itinerip.loouis.xyz", 50, 1160);
+    cv.toBlob((blob) => {
+      if (blob) downloadBlob(blob, "plan-itinerip-" + currentDest.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png");
+    }, "image/png");
+  };
+
+  const icsEscape = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const icsDate = (d) => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  const exportIcs = () => {
+    const di = modal.querySelector("#dateIn")?.value;
+    const start = di ? new Date(di + "T00:00:00") : new Date();
+    if (isNaN(start)) start.setTime(Date.now());
+    const plan = ITINERAIRES[currentDest] || [["Découverte de " + currentDest, ["Journée libre pour explorer " + currentDest]]];
+    const est = getEstimate();
+    const now = new Date();
+    const stamp = now.getUTCFullYear() + String(now.getUTCMonth() + 1).padStart(2, "0") + String(now.getUTCDate()).padStart(2, "0") + "T" + String(now.getUTCHours()).padStart(2, "0") + String(now.getUTCMinutes()).padStart(2, "0") + String(now.getUTCSeconds()).padStart(2, "0") + "Z";
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Itinerip//Plan de voyage//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "X-WR-CALNAME:" + icsEscape("Voyage à " + currentDest + " (Itinerip)")
+    ];
+    plan.forEach((day, i) => {
+      const d1 = new Date(start.getTime() + i * 86400000);
+      const d2 = new Date(d1.getTime() + 86400000);
+      const title = "Jour " + (i + 1) + " — " + day[0] + " (" + currentDest + ")";
+      const desc = day[1].join("\n") + "\n\nBudget estimé : ~" + est.total + " € (hors vol).";
+      lines.push("BEGIN:VEVENT", "UID:itinerip-" + i + "-" + icsDate(d1) + "-" + currentDest.replace(/[^a-zA-Z0-9]/g, "") + "@itinerip.loouis.xyz", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + icsDate(d1), "DTEND;VALUE=DATE:" + icsDate(d2), "SUMMARY:" + icsEscape(title), "DESCRIPTION:" + icsEscape(desc), "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    downloadBlob(blob, "sejour-" + currentDest.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics");
   };
 
   const recapHtml = () => {
@@ -501,6 +831,7 @@ if (modal) {
     } else {
       el.textContent = "";
     }
+    renderBudgetBars();
   };
 
   const syncTravelerOutputs = () => {
@@ -603,6 +934,7 @@ if (modal) {
       bl.textContent = "Estimation : ~" + est.total + " € pour " + travelers + (travelers > 1 ? " voyageurs" : " voyageur") +
         " et " + est.nights + " nuits (soit ~" + est.perPerson + " €/personne, hors vol).";
     }
+    renderBudgetBars();
   };
 
   const encodePlan = () => {
@@ -788,6 +1120,8 @@ if (modal) {
   });
 
   modal.querySelector("#printBtn")?.addEventListener("click", () => window.print());
+  modal.querySelector("#pngBtn")?.addEventListener("click", exportPng);
+  modal.querySelector("#icsBtn")?.addEventListener("click", exportIcs);
 
   document.addEventListener("keydown", (e) => {
     if (!modal.classList.contains("open")) return;
@@ -864,6 +1198,8 @@ if (db) {
   let activeType = "Tous";
   let maxBudget = 750;
   let showFavorites = false;
+  const activeTags = new Set();
+  const compareSet = new Set(readLS("itinerip_compare", []).filter((c) => findDest(c)));
   try {
     const p = new URLSearchParams(location.search);
     if (p.get("continent")) activeFilter = p.get("continent");
@@ -875,6 +1211,7 @@ if (db) {
       if (Number.isFinite(v)) maxBudget = Math.min(750, Math.max(390, v));
     }
     if (p.get("envies") === "1") showFavorites = true;
+    if (p.get("envie")) p.get("envie").split(",").forEach((t) => { if (ENVIES.includes(t)) activeTags.add(t); });
   } catch (e) {}
   const typeFor = (continent) => (continent === "Europe" ? "Culture" : continent === "Amérique du Nord" || continent === "Amérique du Sud" || continent === "Océanie" ? "Plage" : "Aventure");
   const cityImages = {};
@@ -900,6 +1237,46 @@ if (db) {
     if (navFav) navFav.textContent = (lang === "en" ? "My wishlist (" : "Mes envies (") + favorites.size + ")";
   };
   window.__updateFavToggle = updateFavToggle;
+
+  const tagsEl = db.querySelector("#dbTags");
+  const compareBtn = db.querySelector("#dbCompareBtn");
+  const langCode = () => (document.documentElement.lang === "en" ? "en" : "fr");
+  const renderTags = () => {
+    if (!tagsEl) return;
+    const labels = ENVIE_LABELS[langCode()];
+    tagsEl.innerHTML = "";
+    ENVIES.forEach((tag) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tag-chip";
+      b.dataset.tag = tag;
+      b.textContent = labels[tag];
+      b.setAttribute("aria-pressed", activeTags.has(tag) ? "true" : "false");
+      b.addEventListener("click", () => {
+        if (activeTags.has(tag)) activeTags.delete(tag); else activeTags.add(tag);
+        b.setAttribute("aria-pressed", activeTags.has(tag) ? "true" : "false");
+        renderList();
+      });
+      tagsEl.appendChild(b);
+    });
+  };
+  window.__renderTags = renderTags;
+
+  const updateCompareBtn = () => {
+    if (!compareBtn) return;
+    const n = compareSet.size;
+    compareBtn.textContent = (langCode() === "en" ? "Compare (" : "Comparer (") + n + ")";
+    compareBtn.setAttribute("aria-pressed", n >= 2 ? "true" : "false");
+    compareBtn.disabled = n < 2;
+    compareBtn.title = n < 2 ? "Sélectionnez au moins 2 destinations" : "";
+  };
+  window.__updateCompareBtn = updateCompareBtn;
+  const toggleCompare = (city) => {
+    if (compareSet.has(city)) compareSet.delete(city); else compareSet.add(city);
+    writeLS("itinerip_compare", [...compareSet]);
+    updateCompareBtn();
+    if (window.__renderCompare) window.__renderCompare();
+  };
 
   const renderFilters = () => {
     if (!filtersEl) return;
@@ -956,9 +1333,11 @@ if (db) {
       activeType = "Tous";
       maxBudget = 750;
       showFavorites = false;
+      activeTags.clear();
       if (searchEl) searchEl.value = "";
       updateBudgetLabel();
       updateFavToggle();
+      renderTags();
       renderList();
       renderFilters();
     });
@@ -981,6 +1360,7 @@ if (db) {
       if (activeType !== "Tous") params.set("type", activeType);
       if (maxBudget < 750) params.set("max", maxBudget);
       if (showFavorites) params.set("envies", "1");
+      if (activeTags.size) params.set("envie", [...activeTags].join(","));
       const q = (searchEl?.value || "").trim();
       if (q) params.set("q", q);
       const qs = params.toString();
@@ -1008,9 +1388,11 @@ if (db) {
       if (price > maxBudget) return false;
       if (activeDuration !== "Tous" && durationTier(price) !== activeDuration) return false;
       if (activeType !== "Tous" && typeFor(d.continent) !== activeType) return false;
+      if (activeTags.size && ![...activeTags].every((t) => tagsOf(d.city).includes(t))) return false;
       if (!q) return true;
       return (d.city + " " + d.country + " " + d.continent).toLowerCase().includes(q);
     });
+    window.__filteredDests = filtered.slice();
     const popularSet = new Set(["Paris", "Tokyo", "Rio de Janeiro", "Marrakech"]);
     const nouveauSet = new Set(["Hoi An", "Queenstown", "Oaxaca", "Assouan"]);
     const mode = sortEl ? sortEl.value : "default";
@@ -1052,6 +1434,7 @@ if (db) {
         '<p class="price-detail">par personne · 3 nuits · vol non inclus</p>' +
         '<button type="button" class="fav-btn" data-city="' + d.city + '" aria-label="' + (isFav ? 'Retirer ' + d.city + ' des favoris' : 'Ajouter ' + d.city + ' aux favoris') + '" aria-pressed="' + (isFav ? 'true' : 'false') + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>' +
         '<div class="dest-actions">' +
+        '<button type="button" class="btn btn-ghost btn-small compare-btn" data-city="' + d.city + '" aria-pressed="' + (compareSet.has(d.city) ? 'true' : 'false') + '">' + (compareSet.has(d.city) ? '✓ Comparer' : 'Comparer') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-small dest-detail" data-dest="' + d.city + '" aria-label="Voir l\'exemple d\'itinéraire à ' + d.city + '">Voir l\'itinéraire</button>' +
         '<button type="button" class="btn btn-primary dest-open" data-dest="' + d.city + '" aria-label="Préparer ce voyage à ' + d.city + '">Préparer ce voyage</button>' +
         '</div>' +
@@ -1065,6 +1448,13 @@ if (db) {
     });
     listEl.querySelectorAll(".dest-detail").forEach((b) => {
       b.addEventListener("click", () => openDetail(b.dataset.dest, b));
+    });
+    listEl.querySelectorAll(".compare-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        toggleCompare(b.dataset.city);
+        b.setAttribute("aria-pressed", compareSet.has(b.dataset.city) ? "true" : "false");
+        b.textContent = compareSet.has(b.dataset.city) ? "✓ Comparer" : "Comparer";
+      });
     });
     listEl.querySelectorAll(".fav-btn").forEach((b) => {
       b.addEventListener("click", () => {
@@ -1142,18 +1532,335 @@ if (db) {
     showFavorites = true;
     renderList();
   });
+  compareBtn?.addEventListener("click", () => {
+    if (compareSet.size >= 2) window.__openCompare?.();
+  });
+  db.querySelector("#dbRoulette")?.addEventListener("click", () => window.__rollDestination?.());
 
   window.__refreshFavorites = () => {
     favorites = favRef.set;
     renderList();
   };
+  window.__renderCompare = () => {
+    listEl.querySelectorAll(".compare-btn").forEach((b) => {
+      const on = compareSet.has(b.dataset.city);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "✓ Comparer" : "Comparer";
+    });
+    updateCompareBtn();
+  };
+  window.__getCompare = () => [...compareSet];
+  window.__toggleCompare = toggleCompare;
 
   updateBudgetLabel();
   updateFavToggle();
+  updateCompareBtn();
+  renderTags();
   renderFilters();
   renderList();
   window.__syncTravelerOutputs?.();
 }
+
+/* ===== Carte SVG stylisée ===== */
+(function initMap() {
+  const svg = document.getElementById("worldMap");
+  if (!svg) return;
+  const conts = [
+    "M 40,70 C 90,40 190,45 230,70 L 235,120 C 220,150 190,170 170,200 L 120,175 C 90,150 60,120 40,70 Z",
+    "M 210,215 C 240,205 275,225 280,260 C 285,300 260,350 235,375 C 220,340 205,300 205,260 C 205,240 200,225 210,215 Z",
+    "M 390,60 C 420,50 460,55 470,75 C 480,100 460,120 440,130 L 420,145 C 400,140 385,120 380,100 C 378,80 380,68 390,60 Z",
+    "M 400,150 C 440,135 490,150 505,180 C 520,220 510,270 480,320 C 460,350 440,345 425,310 C 405,270 390,220 392,185 Z",
+    "M 480,50 C 560,35 680,45 735,75 C 760,100 740,140 700,150 C 660,165 600,160 560,175 C 530,175 510,155 500,130 C 480,110 465,80 480,50 Z",
+    "M 650,270 C 690,260 730,275 735,305 C 735,335 705,350 675,345 C 650,335 635,305 650,270 Z",
+    "M 738,352 C 746,346 754,352 752,364 C 750,374 740,374 736,364 Z"
+  ];
+  const proj = (lat, lon) => [((lon + 180) / 360) * 800, ((90 - lat) / 180) * 400];
+  // Place the points, then spread close neighbours so that every point stays clickable.
+  const placed = ALL_DESTS.map((d) => {
+    const c = CITY_COORDS[d.city] || [0, 0];
+    const [x, y] = proj(c[0], c[1]);
+    return { d, x, y };
+  });
+  const MIN_DIST = 14;
+  for (let iter = 0; iter < 80; iter++) {
+    for (let i = 0; i < placed.length; i++) {
+      for (let j = i + 1; j < placed.length; j++) {
+        const a = placed[i], b = placed[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let dist = Math.hypot(dx, dy);
+        if (dist >= MIN_DIST) continue;
+        if (dist < 0.01) { dx = 1; dy = 0; dist = 1; }
+        const push = (MIN_DIST - dist) / 2;
+        const ux = dx / dist, uy = dy / dist;
+        a.x -= ux * push; a.y -= uy * push;
+        b.x += ux * push; b.y += uy * push;
+      }
+    }
+  }
+  placed.forEach((p) => { p.x = Math.max(14, Math.min(786, p.x)); p.y = Math.max(14, Math.min(386, p.y)); });
+  let html = '<rect x="0" y="0" width="800" height="400" rx="24" class="map-sea"/>';
+  html += conts.map((d) => '<path d="' + d + '" class="map-land"/>').join("");
+  html += '<g class="map-pins">';
+  placed.forEach((p) => {
+    const d = p.d;
+    const x = p.x, y = p.y;
+    html += '<g class="map-pin" data-city="' + d.city + '" tabindex="0" role="button" aria-label="' + d.city + ' — ' + d.country + '">' +
+      '<circle class="map-hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8"/>' +
+      '<circle class="map-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"/>' +
+      '<text class="map-label" x="' + (x + 8).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '">' + d.city + '</text>' +
+      '</g>';
+  });
+  html += "</g>";
+  svg.innerHTML = html;
+  svg.querySelectorAll(".map-pin").forEach((pin) => {
+    pin.addEventListener("click", () => openDetail(pin.dataset.city, pin));
+    pin.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(pin.dataset.city, pin); }
+    });
+  });
+})();
+
+/* ===== Quiz : quelle destination pour toi ? ===== */
+(function initQuiz() {
+  const qm = document.getElementById("quizModal");
+  if (!qm) return;
+  const body = qm.querySelector("#quizBody");
+  const resultEl = qm.querySelector("#quizResult");
+  const actions = qm.querySelector("#quizActions");
+  const stepEl = qm.querySelector("#quizStep");
+  const introEl = qm.querySelector("#quizIntro");
+  const ficheBtn = qm.querySelector("#quizFiche");
+  const restartBtn = qm.querySelector("#quizRestart");
+  let qIndex = 0;
+  let answers = {};
+  let recommended = null;
+
+  const quizData = () => {
+    const en = document.documentElement.lang === "en";
+    return en ? [
+      { key: "envie", question: "What mood are you dreaming of?", options: [["plage", "Beach & relaxation"], ["montagne", "Mountains & fresh air"], ["ville", "City & energy"], ["gastro", "Food & gastronomy"], ["culture", "Culture & history"]] },
+      { key: "budget", question: "Max budget per person (3 nights, flights excluded)?", options: [["450", "Up to €450"], ["550", "Up to €550"], ["650", "Up to €650"], ["750", "Up to €750"]] },
+      { key: "duree", question: "How long do you want to go?", options: [["Court", "A long weekend (3 days)"], ["Moyen", "One week"], ["Long", "Two weeks or more"]] },
+      { key: "saison", question: "When do you want to travel?", options: [["printemps", "Spring"], ["ete", "Summer"], ["automne", "Autumn"], ["hiver", "Winter"]] }
+    ] : [
+      { key: "envie", question: "Quelle ambiance te fait rêver ?", options: [["plage", "Plage & farniente"], ["montagne", "Montagne & grand air"], ["ville", "Ville & énergie"], ["gastro", "Gastronomie"], ["culture", "Culture & histoire"]] },
+      { key: "budget", question: "Quel budget max par personne (3 nuits, hors vol) ?", options: [["450", "Jusqu'à 450 €"], ["550", "Jusqu'à 550 €"], ["650", "Jusqu'à 650 €"], ["750", "Jusqu'à 750 €"]] },
+      { key: "duree", question: "Combien de temps veux-tu partir ?", options: [["Court", "Un long week-end (3 jours)"], ["Moyen", "Une semaine"], ["Long", "Deux semaines et plus"]] },
+      { key: "saison", question: "Quand veux-tu partir ?", options: [["printemps", "Printemps"], ["ete", "Été"], ["automne", "Automne"], ["hiver", "Hiver"]] }
+    ];
+  };
+
+  const durationTierOf = (price) => (price < 500 ? "Court" : price < 650 ? "Moyen" : "Long");
+  const scoreDest = (d) => {
+    const price = priceOf(d.city);
+    let score = 0;
+    if (tagsOf(d.city).includes(answers.envie)) score += 4;
+    if (price <= parseInt(answers.budget, 10)) score += 3; else score -= 3;
+    if (durationTierOf(price) === answers.duree) score += 2;
+    if ((SEASON_CONTINENTS[answers.saison] || []).includes(d.continent)) score += 2;
+    return score;
+  };
+
+  const renderQuestion = () => {
+    const data = quizData();
+    qIndex = Math.min(qIndex, data.length - 1);
+    const q = data[qIndex];
+    const en = document.documentElement.lang === "en";
+    stepEl.textContent = (en ? "Question " : "Question ") + (qIndex + 1) + " / " + data.length;
+    body.innerHTML = '<h3 class="quiz-q">' + q.question + '</h3><div class="quiz-options">' +
+      q.options.map(([val, label]) => '<button type="button" class="quiz-opt" data-val="' + val + '">' + label + '</button>').join("") +
+      '</div>';
+    body.hidden = false;
+    resultEl.hidden = true;
+    actions.hidden = true;
+    if (introEl) introEl.hidden = false;
+    body.querySelectorAll(".quiz-opt").forEach((b) => {
+      b.addEventListener("click", () => {
+        answers[q.key] = b.dataset.val;
+        qIndex += 1;
+        if (qIndex < quizData().length) renderQuestion(); else renderResult();
+      });
+    });
+  };
+
+  const renderResult = () => {
+    const en = document.documentElement.lang === "en";
+    const ranked = ALL_DESTS.map((d) => ({ d, s: scoreDest(d) })).sort((a, b) => b.s - a.s || priceOf(a.d.city) - priceOf(b.d.city));
+    const best = ranked[0].d;
+    recommended = best.city;
+    const price = priceOf(best.city);
+    const day1 = (ITINERAIRES[best.city] || [])[0];
+    const labels = ENVIE_LABELS[en ? "en" : "fr"];
+    stepEl.textContent = en ? "Result" : "Résultat";
+    if (introEl) introEl.hidden = true;
+    body.hidden = true;
+    resultEl.hidden = false;
+    resultEl.innerHTML =
+      '<p class="quiz-kicker">' + (en ? "We recommend" : "On te recommande") + '</p>' +
+      '<p class="quiz-city">' + best.city + '</p>' +
+      '<p class="quiz-meta">' + best.country + ' · ' + best.continent + ' · dès ' + price + ' € / ' + (en ? "person" : "personne") + '</p>' +
+      '<div class="quiz-tags">' + tagsOf(best.city).map((t) => '<span class="tag-badge">' + labels[t] + '</span>').join("") + '</div>' +
+      (day1 ? '<p class="quiz-day"><strong>' + (en ? "Day 1" : "Jour 1") + ' — ' + day1[0] + '</strong><br/>' + day1[1].join(" · ") + '</p>' : '');
+    actions.hidden = false;
+  };
+
+  window.openQuiz = () => {
+    qIndex = 0;
+    answers = {};
+    recommended = null;
+    qm.classList.add("open");
+    qm.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    renderQuestion();
+    qm.querySelector(".modal-close")?.focus();
+  };
+  const closeQuiz = () => {
+    qm.classList.remove("open");
+    qm.setAttribute("aria-hidden", "true");
+    if (!document.getElementById("destModal")?.classList.contains("open") && !detailModal?.classList.contains("open")) document.body.style.overflow = "";
+  };
+  document.getElementById("quizOpen")?.addEventListener("click", window.openQuiz);
+  qm.querySelectorAll("[data-quiz-close]").forEach((el) => el.addEventListener("click", closeQuiz));
+  qm.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); closeQuiz(); } });
+  restartBtn?.addEventListener("click", () => { qIndex = 0; answers = {}; recommended = null; renderQuestion(); });
+  ficheBtn?.addEventListener("click", () => {
+    if (!recommended) return;
+    const city = recommended;
+    closeQuiz();
+    openDetail(city, null);
+  });
+  window.restartQuizIfOpen = () => { if (qm.classList.contains("open") && resultEl.hidden) renderQuestion(); };
+})();
+
+/* ===== Comparateur ===== */
+(function initCompare() {
+  const cm = document.getElementById("compareModal");
+  if (!cm) return;
+  const body = cm.querySelector("#compareBody");
+  const close = () => {
+    cm.classList.remove("open");
+    cm.setAttribute("aria-hidden", "true");
+    if (!document.getElementById("destModal")?.classList.contains("open") && !detailModal?.classList.contains("open")) document.body.style.overflow = "";
+  };
+  const render = () => {
+    if (!body) return;
+    const cities = window.__getCompare ? window.__getCompare() : [];
+    const en = document.documentElement.lang === "en";
+    const labels = ENVIE_LABELS[en ? "en" : "fr"];
+    if (!cities.length) {
+      body.innerHTML = '<p class="db-empty">' + (en ? "No destination selected." : "Aucune destination sélectionnée.") + '</p>';
+      return;
+    }
+    body.innerHTML = '<div class="compare-grid" style="grid-template-columns:repeat(' + cities.length + ',minmax(190px,1fr))">' +
+      cities.map((city) => {
+        const d = findDest(city);
+        const price = priceOf(city);
+        const plan = ITINERAIRES[city] || [];
+        const acts = plan.reduce((a, day) => a + day[1].length, 0);
+        return '<article class="compare-card">' +
+          '<button type="button" class="compare-remove" data-city="' + city + '" aria-label="Retirer ' + city + '">×</button>' +
+          '<h3>' + city + '</h3>' +
+          '<p class="compare-country">' + (d ? d.country + ' · ' + d.continent : '') + '</p>' +
+          '<dl>' +
+          '<dt>' + (en ? "Price" : "Prix") + '</dt><dd><strong>' + price + ' €</strong> / ' + (en ? "person, 3 nights" : "pers., 3 nuits") + '</dd>' +
+          '<dt>' + (en ? "Duration" : "Durée") + '</dt><dd>' + (en ? "3 days / 3 nights" : "3 jours / 3 nuits") + '</dd>' +
+          '<dt>' + (en ? "Activities" : "Activités") + '</dt><dd>' + acts + (en ? " activities: " : " activités : ") + plan.map((p) => p[0]).join(", ") + '</dd>' +
+          '<dt>' + (en ? "Categories" : "Catégories") + '</dt><dd>' + tagsOf(city).map((t) => '<span class="tag-badge">' + labels[t] + '</span>').join(" ") + '</dd>' +
+          '</dl>' +
+          '<div class="compare-actions">' +
+          '<button type="button" class="btn btn-ghost btn-small compare-fiche" data-city="' + city + '">' + (en ? "View sheet" : "Voir la fiche") + '</button>' +
+          '<button type="button" class="btn btn-primary btn-small compare-book" data-city="' + city + '">' + (en ? "Prepare" : "Préparer") + '</button>' +
+          '</div></article>';
+      }).join("") + '</div>';
+    body.querySelectorAll(".compare-remove").forEach((b) => b.addEventListener("click", () => {
+      window.__toggleCompare?.(b.dataset.city);
+      render();
+    }));
+    body.querySelectorAll(".compare-fiche").forEach((b) => b.addEventListener("click", () => {
+      close();
+      openDetail(b.dataset.city, null);
+    }));
+    body.querySelectorAll(".compare-book").forEach((b) => b.addEventListener("click", () => {
+      close();
+      window.openModalFn?.({ currentTarget: null }, b.dataset.city);
+    }));
+  };
+  window.__openCompare = () => {
+    cm.classList.add("open");
+    cm.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    render();
+    cm.querySelector(".modal-close")?.focus();
+  };
+  cm.querySelectorAll("[data-compare-close]").forEach((el) => el.addEventListener("click", close));
+  cm.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
+  cm.querySelector("#compareClear")?.addEventListener("click", () => {
+    (window.__getCompare ? window.__getCompare() : []).forEach((c) => window.__toggleCompare?.(c));
+    render();
+  });
+})();
+
+/* ===== Roulette / tirage au sort ===== */
+(function initRoulette() {
+  const rm = document.getElementById("rouletteModal");
+  if (!rm) return;
+  const nameEl = rm.querySelector("#rouletteName");
+  const actions = rm.querySelector("#rouletteActions");
+  const detailBtn = rm.querySelector("#rouletteDetail");
+  const spinBtn = rm.querySelector("#rouletteSpin");
+  let pick = null;
+  let timer = null;
+  let stopTimer = null;
+  const close = () => {
+    clearInterval(timer); clearTimeout(stopTimer);
+    rm.classList.remove("open");
+    rm.setAttribute("aria-hidden", "true");
+    if (!document.getElementById("destModal")?.classList.contains("open") && !detailModal?.classList.contains("open")) document.body.style.overflow = "";
+  };
+  const spin = () => {
+    clearInterval(timer); clearTimeout(stopTimer);
+    const pool = window.__filteredDests || ALL_DESTS;
+    const en = document.documentElement.lang === "en";
+    actions.hidden = true;
+    if (!pool.length) {
+      pick = null;
+      nameEl.className = "roulette-name result";
+      nameEl.textContent = en ? "No destination with these filters." : "Aucune destination avec ces filtres.";
+      return;
+    }
+    const final = pool[Math.floor(Math.random() * pool.length)];
+    pick = final;
+    nameEl.className = "roulette-name spinning";
+    let i = 0;
+    timer = setInterval(() => {
+      const c = pool[(i * 3 + Math.floor(Math.random() * pool.length)) % pool.length];
+      nameEl.textContent = c.city;
+      i++;
+    }, 70);
+    stopTimer = setTimeout(() => {
+      clearInterval(timer);
+      nameEl.className = "roulette-name result";
+      nameEl.textContent = final.city + " — " + final.country;
+      actions.hidden = false;
+    }, 1500);
+  };
+  window.__rollDestination = () => {
+    rm.classList.add("open");
+    rm.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    spin();
+    rm.querySelector(".modal-close")?.focus();
+  };
+  rm.querySelectorAll("[data-roulette-close]").forEach((el) => el.addEventListener("click", close));
+  rm.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
+  spinBtn?.addEventListener("click", spin);
+  detailBtn?.addEventListener("click", () => {
+    if (!pick) return;
+    const city = pick.city;
+    close();
+    openDetail(city, null);
+  });
+})();
 
 /* ===== i18n ===== */
 const langToggle = document.querySelector(".lang-toggle");
@@ -1228,7 +1935,22 @@ const translations = {
     legalSub: "Informations sur l'éditeur, l'hébergement, les données personnelles et les conditions d'utilisation du site Itinerip.",
     footerText: "© 2026 Itinerip. Tous droits réservés.",
     footerLegal: "Mentions légales",
-    footerPrivacy: "Confidentialité"
+    footerPrivacy: "Confidentialité",
+    quizCta: "Quelle destination pour toi ?",
+    quizTitle: "Quelle destination pour toi ?",
+    quizIntro: "Quatre questions, une destination recommandée selon vos envies.",
+    compareBtn: "Comparer (0)",
+    compareTitle: "Comparateur de destinations",
+    compareIntro: "Prix, durée, activités et catégories côte à côte.",
+    rouletteBtn: "Tirage au sort",
+    rouletteTitle: "Tirage au sort",
+    rouletteHint: "Une destination au hasard parmi celles qui correspondent à vos filtres.",
+    mapTitle: "Carte des destinations",
+    mapSub: "Un point par destination : cliquez pour ouvrir sa fiche et son itinéraire.",
+    packingTitle: "Checklist bagages",
+    departureLabel: "Date de départ",
+    notesTitle: "Ma note de voyage",
+    notesPlaceholder: "Vos idées, adresses, souvenirs..."
   },
   en: {
     heroTitle: "Travel without planning.<br/>We prepare the itinerary.",
@@ -1300,7 +2022,22 @@ const translations = {
     legalSub: "Information about the publisher, hosting, personal data and terms of use of the Itinerip website.",
     footerText: "© 2026 Itinerip. All rights reserved.",
     footerLegal: "Legal notice",
-    footerPrivacy: "Privacy"
+    footerPrivacy: "Privacy",
+    quizCta: "Which destination is for you?",
+    quizTitle: "Which destination is for you?",
+    quizIntro: "Four questions, one destination recommended for your mood.",
+    compareBtn: "Compare (0)",
+    compareTitle: "Destination comparator",
+    compareIntro: "Price, duration, activities and categories side by side.",
+    rouletteBtn: "Random pick",
+    rouletteTitle: "Random pick",
+    rouletteHint: "A random destination among those that match your filters.",
+    mapTitle: "Destinations map",
+    mapSub: "One dot per destination: click to open its sheet and itinerary.",
+    packingTitle: "Packing checklist",
+    departureLabel: "Departure date",
+    notesTitle: "My travel note",
+    notesPlaceholder: "Your ideas, addresses, memories..."
   }
 };
 const applyLang = (lang) => {
@@ -1319,6 +2056,10 @@ const applyLang = (lang) => {
   document.documentElement.lang = lang;
   if (langToggle) langToggle.textContent = lang.toUpperCase();
   window.__updateFavToggle?.();
+  window.__renderTags?.();
+  window.__updateCompareBtn?.();
+  window.restartQuizIfOpen?.();
+  updateCountdown();
   try { localStorage.setItem("itinerip_lang", lang); } catch (e) {}
 };
 applyLang(localStorage.getItem("itinerip_lang") || "fr");

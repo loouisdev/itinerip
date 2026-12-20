@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de confidentialité — Itinerip</title>
+  <meta name="description" content="Politique de confidentialité d'Itinerip : aucune donnée envoyée à un serveur, tout reste dans le navigateur (favoris, comparateur, bagages, date de départ, notes, langue, thème) et comment vider ces données." />
+  <link rel="canonical" href="https://itinerip.loouis.xyz/confidentialite.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Itinerip" />
+  <meta name="theme-color" content="#F8F4E6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Itinerip" />
+  <meta property="og:title" content="Politique de confidentialité — Itinerip" />
+  <meta property="og:description" content="Aucune donnée ne part vers un serveur : tout reste dans le navigateur du visiteur." />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://itinerip.loouis.xyz/confidentialite.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  </svg>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Itinerip</a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html#destinations" data-i18n="navDest">Destinations</a>
+        <a href="index.html#destinations" id="navFav" data-i18n="navFav">Mes envies (0)</a>
+        <a href="index.html#how" data-i18n="navHow">Comment ça marche</a>
+        <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+        <a href="index.html#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Mode sombre" title="Mode sombre">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+        </button>
+        <button class="lang-toggle" aria-label="Langue" title="Langue">FR</button>
+        <a href="index.html#destinations" class="mobile-cta" data-i18n="heroCta1">Réserver un voyage</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="back-link"><a href="index.html" data-i18n="backHome">← Retour à l'accueil</a></p>
+      <div class="section-head">
+        <h2 data-i18n="privacyTitle">Politique de confidentialité</h2>
+        <p data-i18n="privacySub">Ce que le site enregistre dans votre navigateur, pourquoi, et comment tout effacer.</p>
+      </div>
+
+      <div class="legal-content" lang="fr" data-lang-block>
+        <div class="legal-block">
+          <h3>Principe : tout reste dans votre navigateur</h3>
+          <p>Itinerip est un site statique. Il n'y a ni compte, ni base de données, ni serveur qui reçoit vos informations. Aucune donnée ne part vers un serveur : ce que vous cochez, notez ou choisissez est enregistré uniquement dans le stockage local de votre navigateur (<code>localStorage</code>), sur votre appareil.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Données enregistrées localement</h3>
+          <ul class="legal-list">
+            <li><strong>Mes envies (favoris)</strong> : les destinations que vous marquez d'un cœur (<code>itinerip_favorites</code>).</li>
+            <li><strong>Comparateur</strong> : les destinations choisies pour être comparées (<code>itinerip_compare</code>).</li>
+            <li><strong>Checklist bagages</strong> : les objets cochés, par destination (<code>itinerip_packing</code>).</li>
+            <li><strong>Date de départ et compte à rebours</strong> : la date d'arrivée choisie dans l'assistant (<code>itinerip_state</code>).</li>
+            <li><strong>Notes de voyage</strong> : vos notes personnelles, par destination (<code>itinerip_notes</code>).</li>
+            <li><strong>Langue et thème</strong> : la langue de l'interface et le mode clair ou sombre (<code>itinerip_lang</code>, <code>theme</code>).</li>
+            <li><strong>Voyageurs et derniers choix</strong> : le nombre de voyageurs et vos derniers choix d'hôtel, de restaurants et d'activités (<code>itinerip_travelers</code>, <code>itinerip_state</code>).</li>
+          </ul>
+          <p>Un lien de plan contient aussi vos choix dans son fragment (<code>#plan=...</code>). Il reste dans l'adresse de la page que vous copiez ou partagez : il n'est jamais envoyé à un serveur par le site.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Pourquoi ces données</h3>
+          <p>Uniquement pour le confort d'utilisation : retrouver vos envies après un rechargement, garder votre checklist et vos notes, afficher le bon thème et la bonne langue. Aucune publicité, aucun profilage, aucune revente.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Aucun partage, aucun cookie de suivi</h3>
+          <p>Le site n'utilise aucun cookie de suivi, aucun outil de mesure d'audience et aucun service externe d'analyse. Les polices sont chargées depuis Google Fonts et les photos éventuelles depuis Wikipédia, sans transmettre vos données locales.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Email et formulaire de contact</h3>
+          <p>Le formulaire de contact n'envoie rien à un serveur. Il ouvre votre propre client mail avec un message prérempli vers <a href="mailto:itinerip@loouis.xyz">itinerip@loouis.xyz</a>. L'email passe donc par votre messagerie et votre fournisseur d'email, selon leurs propres règles de confidentialité.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Comment vider ces données</h3>
+          <p>Vous pouvez tout effacer à tout moment : dans les réglages de votre navigateur (Confidentialité et sécurité → Données des sites et cookies), cherchez <code>itinerip.loouis.xyz</code> puis supprimez ses données, ou videz le stockage du site. Vous pouvez aussi utiliser une fenêtre de navigation privée : les données disparaissent à la fermeture. Effacer les données du site remet favoris, comparateur, checklist, date de départ, notes, langue et thème à zéro.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Vos droits</h3>
+          <p>Comme aucune donnée n'est conservée sur un serveur, il n'y a rien à consulter ou à supprimer de notre côté. Pour toute question sur vos données ou pour exercer votre droit d'accès et de suppression, écrivez à <a href="mailto:itinerip@loouis.xyz">itinerip@loouis.xyz</a>. Le site et cette politique sont soumis au droit belge.</p>
+          <p class="legal-updated">Dernière mise à jour : 20 décembre 2026.</p>
+        </div>
+      </div>
+
+      <div class="legal-content" lang="en" data-lang-block hidden>
+        <div class="legal-block">
+          <h3>Principle: everything stays in your browser</h3>
+          <p>Itinerip is a static website. There is no account, no database and no server that receives your information. No data is sent to a server: what you tick, write or choose is saved only in your browser's local storage (<code>localStorage</code>), on your device.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Data saved locally</h3>
+          <ul class="legal-list">
+            <li><strong>My wishlist (favorites)</strong>: destinations you mark with a heart (<code>itinerip_favorites</code>).</li>
+            <li><strong>Comparator</strong>: destinations selected to be compared (<code>itinerip_compare</code>).</li>
+            <li><strong>Packing checklist</strong>: ticked items, per destination (<code>itinerip_packing</code>).</li>
+            <li><strong>Departure date and countdown</strong>: the arrival date chosen in the assistant (<code>itinerip_state</code>).</li>
+            <li><strong>Travel notes</strong>: your personal notes, per destination (<code>itinerip_notes</code>).</li>
+            <li><strong>Language and theme</strong>: interface language and light or dark mode (<code>itinerip_lang</code>, <code>theme</code>).</li>
+            <li><strong>Travelers and last choices</strong>: number of travelers and your last hotel, restaurant and activity choices (<code>itinerip_travelers</code>, <code>itinerip_state</code>).</li>
+          </ul>
+          <p>A plan link also contains your choices in its fragment (<code>#plan=...</code>). It stays in the page address you copy or share: the website never sends it to a server.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Why this data</h3>
+          <p>Only for convenience: finding your wishlist after a reload, keeping your checklist and notes, showing the right theme and language. No advertising, no profiling, no resale.</p>
+        </div>
+        <div class="legal-block">
+          <h3>No sharing, no tracking cookies</h3>
+          <p>The website uses no tracking cookie, no audience measurement tool and no external analytics service. Fonts are loaded from Google Fonts and possible photos from Wikipedia, without sending your local data.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Email and contact form</h3>
+          <p>The contact form sends nothing to a server. It opens your own email client with a pre-filled message to <a href="mailto:itinerip@loouis.xyz">itinerip@loouis.xyz</a>. The email therefore goes through your mailbox and your email provider, under their own privacy rules.</p>
+        </div>
+        <div class="legal-block">
+          <h3>How to clear this data</h3>
+          <p>You can erase everything at any time: in your browser settings (Privacy and security → Site data and cookies), find <code>itinerip.loouis.xyz</code> and delete its data, or clear the site storage. You can also use a private browsing window: data disappears when you close it. Clearing site data resets favorites, comparator, checklist, departure date, notes, language and theme.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Your rights</h3>
+          <p>Since no data is kept on a server, there is nothing to consult or delete on our side. For any question about your data or to exercise your right of access and deletion, write to <a href="mailto:itinerip@loouis.xyz">itinerip@loouis.xyz</a>. The website and this policy are governed by Belgian law.</p>
+          <p class="legal-updated">Last updated: December 20, 2026.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo">Itinerip</span>
+      <p data-i18n="footerText">© 2026 Itinerip. Tous droits réservés.</p>
+      <nav class="footer-links" aria-label="Liens légaux">
+        <a href="mentions-legales.html" data-i18n="footerLegal">Mentions légales</a>
+        <a href="confidentialite.html" data-i18n="footerPrivacy">Confidentialité</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

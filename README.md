@@ -21,7 +21,7 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 - **Tirage au sort** : destination choisie au hasard parmi les destinations qui correspondent aux filtres actifs, avec animation CSS.
 - **Notes de voyage** : note personnelle enregistrée par destination dans le navigateur.
 - **Filtres par envie** : chips Plage, Montagne, Ville, Gastro, Culture à côté du budget, chaque destination ayant ses tags.
-- **Mentions légales** : section complète en français et en anglais (éditeur, directeur de la publication, hébergeur Vercel Inc., propriété intellectuelle, données personnelles, cookies, responsabilités, retour/annulation, droit belge) avec lien dans le pied de page. Le site n'utilise ni logo image, ni favicon, ni manifest : seule l'image de partage `og-image.jpg` est référencée.
+- **Pages légales séparées** : `mentions-legales.html` et `confidentialite.html`, en français et en anglais, avec le même en-tête, le même pied de page, le même thème clair/sombre et le même bouton de langue. Elles détaillent l'éditeur, l'hébergeur Vercel Inc., la propriété intellectuelle, le stockage local (favoris, comparateur, bagages, date de départ et compte à rebours, notes, langue, thème, voyageurs, derniers choix), l'absence d'envoi vers un serveur, les cookies, les responsabilités, le retour/annulation et le droit belge. La page d'accueil ne garde que les liens du pied de page.
 - **Nom du site** : le nom « Itinerip » est affiché en texte dans l'en-tête et le pied de page, sans image de logo ni favicon.
 - **Apparence** : thème clair ou sombre mémorisé, palette Vanille, Sable Chaud, Horizon Blue, Terre Cuite Douce et Ebony Ink, polices Fraunces et Epilogue.
 - **Langues** : bascule français/anglais des textes statiques de l'interface (navigation, hero, sections, pied de page). Les cartes, les filtres et l'assistant restent en français.
@@ -44,7 +44,10 @@ Le service worker ne s'active que sur `localhost` ou en HTTPS. Sans serveur HTTP
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Page unique : en-tête, hero, destinations, assistant, sections de contenu, contact, mentions légales et pied de page. Contient aussi le sprite SVG des icônes. |
+| `index.html` | Page d'accueil : en-tête, hero, destinations, assistant, carte, sections de contenu, FAQ, guides, contact et pied de page. Contient aussi le sprite SVG des icônes. |
+| `mentions-legales.html` | Page des mentions légales (FR/EN) : éditeur, hébergeur, propriété intellectuelle, stockage local, cookies, responsabilités, retour/annulation, droit belge. |
+| `confidentialite.html` | Politique de confidentialité (FR/EN) : données enregistrées dans le navigateur, absence de serveur et de cookies de suivi, email via le client mail, comment vider le stockage du site. |
+| `sitemap.xml` | Plan du site : accueil, mentions légales et confidentialité. |
 | `styles.css` | Feuille de style complète : jetons de couleurs, mise en page responsive, thèmes clair/sombre, styles d'impression et de mouvement réduit. |
 | `script.js` | Données des destinations et des itinéraires, recherche, filtres, budget, voyageurs, tri, favoris « Mes envies », assistant, lien de partage `#plan=`, fiches destination, traductions et enregistrement du service worker. |
 | `sw.js` | Service worker hors ligne : précache des fichiers du site et stratégie cache d'abord. |
@@ -81,11 +84,11 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css` et `/script.js` dans le cache `itinerip-v39`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v40`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v40`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v41`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 

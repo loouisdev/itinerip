@@ -1,5 +1,5 @@
-const CACHE = "itinerip-v39";
-const ASSETS = ["/", "/index.html", "/styles.css", "/script.js"];
+const CACHE = "itinerip-v40";
+const ASSETS = ["/", "/index.html", "/styles.css", "/script.js", "/mentions-legales.html", "/confidentialite.html"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   const files = ASSETS.map((url) => new Request(url, { cache: "reload" }));

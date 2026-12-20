@@ -1950,7 +1950,10 @@ const translations = {
     packingTitle: "Checklist bagages",
     departureLabel: "Date de départ",
     notesTitle: "Ma note de voyage",
-    notesPlaceholder: "Vos idées, adresses, souvenirs..."
+    notesPlaceholder: "Vos idées, adresses, souvenirs...",
+    backHome: "← Retour à l'accueil",
+    privacyTitle: "Politique de confidentialité",
+    privacySub: "Ce que le site enregistre dans votre navigateur, pourquoi, et comment tout effacer."
   },
   en: {
     heroTitle: "Travel without planning.<br/>We prepare the itinerary.",
@@ -2037,7 +2040,10 @@ const translations = {
     packingTitle: "Packing checklist",
     departureLabel: "Departure date",
     notesTitle: "My travel note",
-    notesPlaceholder: "Your ideas, addresses, memories..."
+    notesPlaceholder: "Your ideas, addresses, memories...",
+    backHome: "← Back to home",
+    privacyTitle: "Privacy policy",
+    privacySub: "What the website saves in your browser, why, and how to erase everything."
   }
 };
 const applyLang = (lang) => {

@@ -75,7 +75,8 @@ const getTravelers = () => {
 };
 let travelers = getTravelers();
 const budgetTier = (price) => (price < 470 ? "Petit" : price < 620 ? "Moyen" : "Élevé");
-const priceOf = (city) => 390 + ([...city].reduce((a, c) => a + c.charCodeAt(0), 0) % 360);
+const CITY_PRICE = { "Bruxelles": 400 };
+const priceOf = (city) => CITY_PRICE[city] || 390 + ([...city].reduce((a, c) => a + c.charCodeAt(0), 0) % 360);
 
 const b64urlEncode = (obj) => {
   const json = JSON.stringify(obj);
@@ -91,6 +92,7 @@ const b64urlDecode = (str) => {
 /* ===== Destination data ===== */
 const DEST_DATA = {
   "Europe": {
+    "Belgique": ["Bruxelles"],
     "France": ["Paris", "Lyon", "Nice"],
     "Italie": ["Rome", "Venise", "Florence"],
     "Espagne": ["Barcelone", "Madrid", "Séville"]
@@ -350,6 +352,7 @@ const ENVIE_LABELS = {
   en: { plage: "Beach", montagne: "Mountain", ville: "City", gastro: "Food", culture: "Culture" }
 };
 const TAG_DATA = {
+  "Bruxelles": ["ville", "gastro", "culture"],
   "Paris": ["ville", "culture", "gastro"],
   "Lyon": ["ville", "gastro", "culture"],
   "Nice": ["plage", "ville", "gastro"],
@@ -394,6 +397,85 @@ const TAG_DATA = {
   "Queenstown": ["montagne", "plage"]
 };
 const tagsOf = (city) => TAG_DATA[city] || [];
+
+/* ===== Voyage complet de référence : Bruxelles (FR/EN) ===== */
+const PLAN_DATA = {
+  "Bruxelles": {
+    i18n: {
+      fr: {
+        country: "Belgique",
+        badge: "Coup de cœur",
+        intro: "Trois jours au cœur de la capitale belge : Grand-Place, art nouveau, bande dessinée, bière et gastronomie.",
+        guide: { hotels: "Où dormir", restos: "Où manger", acts: "À faire" },
+        hotels: [
+          { name: "Easyhotel Bruxelles Centre-ville", tier: "Économique", price: 70, priceLabel: "70 à 95 € par nuit", desc: "Emplacement imbattable à deux pas de la rue Neuve et des Galeries Royales Saint-Hubert, à moins de 10 minutes à pied de la Grand-Place. Chambres modernes, propres et minimalistes (environ 14 m²), excellents matelas à mémoire de forme, sans petit-déjeuner sur place ni réfrigérateur. Idéal pour un court séjour où l'on passe la majorité du temps dehors et où l'on veut un pied-à-terre sûr et central au meilleur tarif." },
+          { name: "Hôtel nhow Brussels Bloom", tier: "Milieu de gamme · 4 étoiles", price: 100, priceLabel: "100 à 150 € par nuit", desc: "Atmosphère artistique unique : chaque étage et chacune des 305 chambres sont décorés comme une galerie d'art contemporain, avec des fresques peintes à la main. Juste en face du jardin botanique (Le Botanique) et du métro, grandes chambres lumineuses, salle de sport panoramique au 8e étage et buffet petit-déjeuner réputé avec un camion à gaufres belges fraîches. Conseil : demander une chambre en étage élevé ou éloignée des voies de tram de la rue Royale pour un calme absolu." },
+          { name: "Hôtel Amigo", tier: "Luxe · 5 étoiles", price: 450, priceLabel: "450 à 650 € par nuit", desc: "L'adresse la plus prestigieuse du centre historique, à littéralement 50 mètres de la Grand-Place sur une rue pavée piétonne. Service cinq étoiles irréprochable, décoration élégante ponctuée de clins d'œil belges (lithographies de Magritte, illustrations de Tintin), célèbre bar à cocktails Magritte et restaurant italien réputé (Ristorante Bocconi). Parfait pour une escapade romantique ou une occasion spéciale ; pas de spa complet, seulement une salle de fitness." }
+        ],
+        restos: [
+          { name: "Bia Mara", tier: "Petit budget", price: 20, priceLabel: "15 à 25 € par personne", desc: "Fish & chips revisité avec une panure panko ultra-croustillante, frites assaisonnées aux algues et grand choix de sauces maison (truffe-ail, tartare, chipotle). Options végétariennes, halal et sans gluten. La salle est étroite et vite remplie aux heures de pointe : venir un peu avant midi ou en début de soirée pour avoir une place assise sans attendre." },
+          { name: "Fin de Siècle", tier: "Budget moyen", price: 30, priceLabel: "25 à 40 € par personne", desc: "Institution bruxelloise conviviale (cadre Art nouveau de 1890, grandes tables en bois) qui sert de généreux classiques belges inscrits à l'ardoise : carbonnades flamandes à la bière, lapin à la Kriek, stoemp-saucisses ou chicons farcis à la Chimay, avec une belle carte de bières locales. Aucune réservation : se présenter à l'entrée pour s'inscrire sur la liste d'attente." },
+          { name: "Bozar Restaurant", tier: "Gastronomie · 2 étoiles Michelin", price: 150, priceLabel: "150 € et plus par personne", desc: "Au sein du Palais des Beaux-Arts, le chef Karen Torosyan travaille la haute gastronomie franco-belge (tourte en croûte signature, homard bleu au caviar, produits de saison d'exception) dans une atmosphère feutrée et détendue. Réserver plusieurs semaines à l'avance et prévoir une soirée complète (environ 3 à 4 h pour le grand menu dégustation)." }
+        ],
+        acts: [
+          { name: "Grand-Place, Galeries Royales et Manneken-Pis", price: 0, priceLabel: "Gratuit · 24 h/24", desc: "Le cœur historique de Bruxelles : façades dorées de la Grand-Place, verrière monumentale des Galeries Royales Saint-Hubert (parfaite pour goûter des chocolats à l'abri de la pluie), statuette du Manneken-Pis à quelques minutes à pied. Accès gratuit toute l'année, 24 h/24. Passer de jour pour les détails architecturaux, puis à la tombée de la nuit pour les illuminations." },
+          { name: "Atomium", price: 17, priceLabel: "environ 17 € par adulte", desc: "Panorama à 360° sur toute la ville depuis la sphère supérieure à 92 mètres, avec des installations lumineuses et sonores immersives dans les autres sphères. Ouvert tous les jours (10 h à 18 h), environ 17 € par adulte, billet incluant l'entrée au Design Museum Brussels juste à côté. Réserver son créneau en ligne pour éviter l'attente." },
+          { name: "Belgian Beer World Experience (Palais de la Bourse)", price: 18, priceLabel: "environ 17 à 20 €, dégustation incluse", desc: "Dans l'ancien bâtiment néoclassique de la Bourse restauré, un parcours interactif sur le savoir-faire brassicole belge inscrit à l'UNESCO, qui se termine par une dégustation sur le rooftop panoramique avec vue sur les toits du centre. Du mardi au dimanche (10 h à 18 h, jusqu'à 19 h le week-end), environ 17 à 20 €, dégustation incluse." },
+          { name: "Musée de la Bande Dessinée et Parcours BD", price: 14, priceLabel: "environ 14 € par adulte, gratuit avec la Brussels Card", desc: "La Belgique est le berceau de Tintin, des Schtroumpfs, de Spirou et de Lucky Luke. Musée logé dans un édifice Art nouveau signé Victor Horta, et plus de 60 fresques murales BD gratuites à chercher sur les façades du centre-ville. Du mardi au dimanche (10 h à 18 h), environ 14 € par adulte, gratuit avec la Brussels Card." },
+          { name: "Parc du Cinquantenaire et Autoworld", price: 18, priceLabel: "parc en accès libre · Autoworld environ 18 € par adulte", desc: "Grand parc symétrique dominé par son Arc de Triomphe, idéal pour une promenade toute l'année. Sous les halles historiques, Autoworld expose plus de 250 véhicules d'époque, voitures royales et modèles de légende. Parc en accès libre ; Autoworld tous les jours (10 h à 17 h en semaine, 18 h le week-end), environ 18 € par adulte." }
+        ],
+        days: [
+          ["Grand-Place, Galeries et Manneken-Pis", ["Grand-Place, Galeries Royales Saint-Hubert et Manneken-Pis", "Dîner chez Fin de Siècle : carbonnades flamandes ou lapin à la Kriek", "Balade illuminée dans le centre historique"]],
+          ["Atomium et Cinquantenaire", ["Visite de l'Atomium et du Design Museum Brussels", "Déjeuner chez Bia Mara : fish & chips revisité", "Parc du Cinquantenaire et musée Autoworld"]],
+          ["Bière, bande dessinée et gastronomie", ["Belgian Beer World à la Bourse et dégustation sur le rooftop", "Musée de la Bande Dessinée et parcours des fresques murales", "Dîner gastronomique au Bozar Restaurant"]],
+        ]
+      },
+      en: {
+        country: "Belgium",
+        badge: "Featured",
+        intro: "Three days in the heart of the Belgian capital: Grand-Place, Art Nouveau, comic strips, beer and gastronomy.",
+        guide: { hotels: "Where to stay", restos: "Where to eat", acts: "Things to do" },
+        hotels: [
+          { name: "Easyhotel Brussels City Centre", tier: "Budget", price: 70, priceLabel: "€70 to €95 per night", desc: "Unbeatable location a few steps from rue Neuve and the Royal Saint-Hubert Galleries, less than 10 minutes on foot from the Grand-Place. Modern, clean and minimalist rooms (about 14 m²), excellent memory-foam mattresses, with no breakfast on site and no fridge. Ideal for a short stay spent mostly outdoors, with a safe and central base at the best price." },
+          { name: "nhow Brussels Bloom hotel", tier: "Mid-range · 4 stars", price: 100, priceLabel: "€100 to €150 per night", desc: "A unique artistic atmosphere: each floor and each of the 305 rooms is decorated like a contemporary art gallery, with hand-painted murals. Right opposite the botanical garden (Le Botanique) and the metro, large bright rooms, a panoramic gym on the 8th floor and a famous breakfast buffet with a fresh Belgian waffle cart. Tip: ask for a high-floor room or one away from the tram tracks on rue Royale for total quiet." },
+          { name: "Amigo Hotel", tier: "Luxury · 5 stars", price: 450, priceLabel: "€450 to €650 per night", desc: "The most prestigious address in the historic centre, literally 50 metres from the Grand-Place on a pedestrian cobbled street. Impeccable five-star service, elegant decor with Belgian touches (Magritte lithographs, Tintin illustrations), the famous Magritte cocktail bar and a renowned Italian restaurant (Ristorante Bocconi). Perfect for a romantic getaway or a special occasion; no full spa, only a fitness room." }
+        ],
+        restos: [
+          { name: "Bia Mara", tier: "Budget", price: 20, priceLabel: "€15 to €25 per person", desc: "Revisited fish & chips with an ultra-crispy panko crust, seaweed-seasoned fries and a wide choice of homemade sauces (truffle-garlic, tartare, chipotle). Vegetarian, halal and gluten-free options. The room is narrow and fills up fast at peak times: come slightly before noon or early in the evening to get a seat without waiting." },
+          { name: "Fin de Siècle", tier: "Mid-range", price: 30, priceLabel: "€25 to €40 per person", desc: "A friendly Brussels institution (1890 Art Nouveau setting, large wooden tables) serving generous Belgian classics written on the chalkboard: Flemish beef stew cooked in beer, rabbit with Kriek, stoemp and sausages or chicory wrapped in Chimay, with a fine list of local beers. No reservations: go to the entrance to join the waiting list." },
+          { name: "Bozar Restaurant", tier: "Fine dining · 2 Michelin stars", price: 150, priceLabel: "€150 and more per person", desc: "Inside the Centre for Fine Arts, chef Karen Torosyan crafts haute Franco-Belgian cuisine (signature pithiviers, blue lobster with caviar, exceptional seasonal produce) in a hushed and relaxed atmosphere. Book several weeks ahead and plan a full evening (about 3 to 4 hours for the grand tasting menu)." }
+        ],
+        acts: [
+          { name: "Grand-Place, Royal Galleries and Manneken-Pis", price: 0, priceLabel: "Free · 24/7", desc: "The historic heart of Brussels: the golden façades of the Grand-Place, the monumental glass roof of the Royal Saint-Hubert Galleries (perfect for tasting chocolates away from the rain) and the Manneken-Pis statue a few minutes on foot. Free access all year, 24/7. Go by day for the architectural details, then at dusk for the illuminations." },
+          { name: "Atomium", price: 17, priceLabel: "about €17 per adult", desc: "A 360° panorama over the whole city from the upper sphere 92 metres high, with immersive light and sound installations in the other spheres. Open every day (10 am to 6 pm), about €17 per adult, ticket including entry to the Design Museum Brussels next door. Book your slot online to avoid the queue." },
+          { name: "Belgian Beer World Experience (Stock Exchange)", price: 18, priceLabel: "about €17 to €20, tasting included", desc: "In the restored neoclassical Stock Exchange building, an interactive journey through Belgian brewing know-how listed by UNESCO, ending with a tasting on the panoramic rooftop overlooking the city centre roofs. Tuesday to Sunday (10 am to 6 pm, until 7 pm at weekends), about €17 to €20, tasting included." },
+          { name: "Comic Strip Museum and Comic Book Route", price: 14, priceLabel: "about €14 per adult, free with the Brussels Card", desc: "Belgium is the birthplace of Tintin, the Smurfs, Spirou and Lucky Luke. A museum housed in an Art Nouveau building designed by Victor Horta, plus more than 60 free comic-strip murals to find on walls across the city centre. Tuesday to Sunday (10 am to 6 pm), about €14 per adult, free with the Brussels Card." },
+          { name: "Cinquantenaire Park and Autoworld", price: 18, priceLabel: "park free · Autoworld about €18 per adult", desc: "A large symmetrical park dominated by its Triumphal Arch, ideal for a walk all year round. Under the historic halls, Autoworld displays more than 250 vintage vehicles, royal cars and legendary models. Park with free access; Autoworld every day (10 am to 5 pm on weekdays, 6 pm at weekends), about €18 per adult." }
+        ],
+        days: [
+          ["Grand-Place, galleries and Manneken-Pis", ["Grand-Place, Royal Saint-Hubert Galleries and Manneken-Pis", "Dinner at Fin de Siècle: Flemish beef stew or rabbit with Kriek", "Illuminated walk through the historic centre"]],
+          ["Atomium and Cinquantenaire", ["Visit the Atomium and the Design Museum Brussels", "Lunch at Bia Mara: revisited fish & chips", "Cinquantenaire Park and Autoworld museum"]],
+          ["Beer, comics and gastronomy", ["Belgian Beer World at the Stock Exchange and rooftop tasting", "Comic Strip Museum and the comic-book mural trail", "Fine-dining dinner at Bozar Restaurant"]],
+        ]
+      }
+    }
+  }
+};
+
+const planLangOf = (city) => {
+  const p = PLAN_DATA[city];
+  if (!p) return null;
+  const lang = document.documentElement.lang === "en" ? "en" : "fr";
+  return p.i18n[lang] || p.i18n.fr;
+};
+const itineraryFor = (city) => {
+  const p = planLangOf(city);
+  return (p && p.days) || ITINERAIRES[city] || [];
+};
+const countryLabel = (d) => {
+  const p = planLangOf(d.city);
+  return (p && p.country) || d.country;
+};
 const SEASON_CONTINENTS = {
   hiver: ["Afrique", "Océanie", "Amérique du Sud", "Asie"],
   printemps: ["Europe", "Asie"],
@@ -522,17 +604,33 @@ const openDetail = (city, trigger) => {
   const title = detailModal.querySelector("#detailTitle");
   const intro = detailModal.querySelector("#detailIntro");
   const box = detailModal.querySelector("#detailItinerary");
-  if (meta) meta.textContent = d.country + " · " + d.continent + " · dès " + price + " € / personne (3 nuits, hors vol)";
-  if (title) title.textContent = "Que faire à " + city + " ?";
-  if (intro) intro.textContent = "Exemple d'itinéraire jour par jour pour un long week-end à " + city + ". Adaptez-le à votre rythme.";
-  const plan = ITINERAIRES[city] || [];
+  const info = planLangOf(city);
+  const isEn = !!info && document.documentElement.lang === "en";
+  if (meta) meta.textContent = (info ? info.country : d.country) + " · " + d.continent + " · " + (isEn ? "from " + price + " € / person (3 nights, flights excluded)" : "dès " + price + " € / personne (3 nuits, hors vol)");
+  if (title) title.textContent = isEn ? "What to do in " + city + "?" : "Que faire à " + city + " ?";
+  if (intro) intro.textContent = info ? info.intro : "Exemple d'itinéraire jour par jour pour un long week-end à " + city + ". Adaptez-le à votre rythme.";
+  const plan = itineraryFor(city);
   if (box) {
     box.innerHTML = plan.map((day, i) =>
       '<div class="itinerary-day">' +
-      '<h3><span class="day-tag">Jour ' + (i + 1) + '</span>' + day[0] + '</h3>' +
+      '<h3><span class="day-tag">' + (isEn ? "Day " : "Jour ") + (i + 1) + '</span>' + day[0] + '</h3>' +
       '<ul>' + day[1].map((item) => "<li>" + item + "</li>").join("") + '</ul>' +
       '</div>'
     ).join("");
+  }
+  const guideEl = detailModal.querySelector("#detailGuide");
+  if (guideEl) {
+    if (!info) {
+      guideEl.hidden = true;
+      guideEl.innerHTML = "";
+    } else {
+      const guideItem = (x) => '<article class="guide-item"><h4>' + x.name + '</h4><p class="guide-meta">' + [x.tier, x.priceLabel].filter(Boolean).join(" · ") + '</p><p>' + x.desc + '</p></article>';
+      guideEl.innerHTML =
+        '<section class="guide-group"><h3>' + info.guide.hotels + '</h3><div class="guide-list">' + info.hotels.map(guideItem).join("") + '</div></section>' +
+        '<section class="guide-group"><h3>' + info.guide.restos + '</h3><div class="guide-list">' + info.restos.map(guideItem).join("") + '</div></section>' +
+        '<section class="guide-group"><h3>' + info.guide.acts + '</h3><div class="guide-list">' + info.acts.map(guideItem).join("") + '</div></section>';
+      guideEl.hidden = false;
+    }
   }
   updateDetailFav();
   const dateEl = document.getElementById("detailDate");
@@ -608,6 +706,21 @@ if (modal) {
   let currentDest = "Paris";
   const panels = [...modal.querySelectorAll(".step-panel")];
   const tabs = [...modal.querySelectorAll(".step-tab")];
+  const optLists = [0, 1, 2].map((i) => modal.querySelector('.opt-list[data-opt-list="' + i + '"]'));
+  const defaultOptHTML = optLists.map((l) => (l ? l.innerHTML : ""));
+  const renderPlanOptions = (city) => {
+    const p = PLAN_DATA[city];
+    if (!p) {
+      optLists.forEach((l, i) => { if (l) l.innerHTML = defaultOptHTML[i]; });
+      return;
+    }
+    const info = planLangOf(city) || p.i18n.fr;
+    const option = (type, name, extra, price, checked) =>
+      '<label class="opt"><input type="' + (type === 0 ? "radio" : "checkbox") + '"' + (type === 0 ? ' name="hotel"' : "") + ' data-price="' + price + '"' + (checked ? " checked" : "") + ' /><span><strong>' + name + '</strong> — ' + extra + '</span></label>';
+    if (optLists[0]) optLists[0].innerHTML = info.hotels.map((h, i) => option(0, h.name, h.tier + " · " + h.priceLabel, h.price, i === 0)).join("");
+    if (optLists[1]) optLists[1].innerHTML = info.restos.map((r, i) => option(1, r.name, r.tier + " · " + r.priceLabel, r.price, i === 0)).join("");
+    if (optLists[2]) optLists[2].innerHTML = info.acts.map((a, i) => option(1, a.name, a.priceLabel, a.price, i < 2)).join("");
+  };
   const prevBtn = modal.querySelector("#prevBtn");
   const nextBtn = modal.querySelector("#nextBtn");
   const recap = modal.querySelector("#recap");
@@ -658,11 +771,16 @@ if (modal) {
 
   const getEstimate = () => {
     const sel = getSelection();
+    const dataPrice = (el) => {
+      const p = parseFloat(el?.dataset?.price);
+      return Number.isFinite(p) ? p : null;
+    };
     const m = sel.hotel?.parentElement?.textContent?.match(/(\d+)\s*€/);
-    const hotelNight = m ? parseInt(m[1], 10) : 0;
+    const hotelPrice = dataPrice(sel.hotel);
+    const hotelNight = hotelPrice !== null ? hotelPrice : (m ? parseInt(m[1], 10) : 0);
     const nights = getNights();
-    const restoDay = sel.restos.length * 20;
-    const actDay = sel.acts.length * 35;
+    const restoDay = sel.restos.reduce((a, c) => a + (dataPrice(c) ?? 20), 0);
+    const actDay = sel.acts.reduce((a, c) => a + (dataPrice(c) ?? 35), 0);
     const hotelTotal = hotelNight * nights;
     const restoTotal = restoDay * nights;
     const actTotal = actDay * nights;
@@ -759,7 +877,7 @@ if (modal) {
     section("Hôtel", [sel.hotel ? sel.hotel.parentElement.textContent.trim() : "—"]);
     section("Restaurants", [sel.restos.length ? sel.restos.map((c) => c.parentElement.textContent.trim()).join(", ") : "—"]);
     section("Activités", [sel.acts.length ? sel.acts.map((c) => c.parentElement.textContent.trim()).join(", ") : "—"]);
-    const plan = ITINERAIRES[currentDest] || [];
+    const plan = itineraryFor(currentDest);
     if (plan.length && y < 860) {
       const itin = [];
       plan.forEach((day, i) => itin.push("Jour " + (i + 1) + " — " + day[0] + " : " + day[1].join(", ")));
@@ -787,7 +905,8 @@ if (modal) {
     const di = modal.querySelector("#dateIn")?.value;
     const start = di ? new Date(di + "T00:00:00") : new Date();
     if (isNaN(start)) start.setTime(Date.now());
-    const plan = ITINERAIRES[currentDest] || [["Découverte de " + currentDest, ["Journée libre pour explorer " + currentDest]]];
+    const plan = itineraryFor(currentDest);
+    if (!plan.length) plan.push(["Découverte de " + currentDest, ["Journée libre pour explorer " + currentDest]]);
     const est = getEstimate();
     const now = new Date();
     const stamp = now.getUTCFullYear() + String(now.getUTCMonth() + 1).padStart(2, "0") + String(now.getUTCDate()).padStart(2, "0") + "T" + String(now.getUTCHours()).padStart(2, "0") + String(now.getUTCMinutes()).padStart(2, "0") + String(now.getUTCSeconds()).padStart(2, "0") + "Z";
@@ -977,6 +1096,7 @@ if (modal) {
   window.openModalFn = (e, dest) => {
     if (e && e.currentTarget) lastTrigger = e.currentTarget;
     currentDest = dest || "Paris";
+    renderPlanOptions(currentDest);
     const title = modal.querySelector("#modalTitle");
     if (title) title.textContent = "Préparer votre voyage à " + currentDest;
     step = 0;
@@ -1036,12 +1156,13 @@ if (modal) {
     const n = Number(t.dataset.step);
     if (n <= maxUnlocked) showStep(n);
   }));
-  modal.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => {
+  modal.addEventListener("change", (e) => {
+    if (!e.target.closest || !e.target.closest(".opt-list")) return;
     saveState();
     updateBudgetEstimate();
     const cv = modal.querySelector("#confirmView");
     if (cv && !cv.hidden) buildConfirm();
-  }));
+  });
   modal.querySelector("#dateIn")?.addEventListener("change", updateBudgetEstimate);
   modal.querySelector("#dateOut")?.addEventListener("change", updateBudgetEstimate);
 
@@ -1392,9 +1513,12 @@ if (db) {
       if (activeType !== "Tous" && typeFor(d.continent) !== activeType) return false;
       if (activeTags.size && ![...activeTags].every((t) => tagsOf(d.city).includes(t))) return false;
       if (!q) return true;
-      return (d.city + " " + d.country + " " + d.continent).toLowerCase().includes(q);
+      const pInfo = PLAN_DATA[d.city] ? PLAN_DATA[d.city].i18n : null;
+      const aliases = pInfo ? " " + pInfo.en.country + " " + pInfo.fr.country : "";
+      return (d.city + " " + d.country + " " + d.continent + aliases).toLowerCase().includes(q);
     });
     window.__filteredDests = filtered.slice();
+    const featuredSet = new Set(["Bruxelles"]);
     const popularSet = new Set(["Paris", "Tokyo", "Rio de Janeiro", "Marrakech"]);
     const nouveauSet = new Set(["Hoi An", "Queenstown", "Oaxaca", "Assouan"]);
     const mode = sortEl ? sortEl.value : "default";
@@ -1418,20 +1542,22 @@ if (db) {
     }
     filtered.forEach((d) => {
       const card = document.createElement("article");
-      card.className = "dest-card";
+      const featured = featuredSet.has(d.city);
+      card.className = "dest-card" + (featured ? " featured" : "");
       const price = priceOf(d.city);
       const popular = popularSet.has(d.city);
       const nouveau = nouveauSet.has(d.city);
       let badge = "";
-      if (popular) badge = "Populaire";
+      if (featured) badge = document.documentElement.lang === "en" ? "Featured" : "Coup de cœur";
+      else if (popular) badge = "Populaire";
       else if (nouveau) badge = "Nouveau";
       const isFav = favorites.has(d.city);
       card.innerHTML =
-        (badge ? '<span class="dest-badge">' + badge + '</span>' : '') +
+        (badge ? '<span class="dest-badge' + (featured ? " featured" : "") + '">' + badge + '</span>' : '') +
         '<img class="dest-img" alt="' + d.city + '" loading="lazy" decoding="async" src="' + (cityImages[d.city] || placeholderSrc(d.city)) + '">' +
         '<div class="dest-body">' +
         '<h3>' + d.city + '</h3>' +
-        '<p>' + d.country + ' · ' + d.continent + '</p>' +
+        '<p>' + countryLabel(d) + ' · ' + d.continent + '</p>' +
         '<span class="price">dès ' + price + ' €</span>' +
         '<p class="price-detail">par personne · 3 nuits · vol non inclus</p>' +
         '<button type="button" class="fav-btn" data-city="' + d.city + '" aria-label="' + (isFav ? 'Retirer ' + d.city + ' des favoris' : 'Ajouter ' + d.city + ' aux favoris') + '" aria-pressed="' + (isFav ? 'true' : 'false') + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>' +
@@ -1632,7 +1758,7 @@ if (db) {
     const best = ranked[0].d;
     recommended = best.city;
     const price = priceOf(best.city);
-    const day1 = (ITINERAIRES[best.city] || [])[0];
+    const day1 = itineraryFor(best.city)[0];
     const labels = ENVIE_LABELS[en ? "en" : "fr"];
     stepEl.textContent = en ? "Result" : "Résultat";
     if (introEl) introEl.hidden = true;
@@ -1641,7 +1767,7 @@ if (db) {
     resultEl.innerHTML =
       '<p class="quiz-kicker">' + (en ? "We recommend" : "On te recommande") + '</p>' +
       '<p class="quiz-city">' + best.city + '</p>' +
-      '<p class="quiz-meta">' + best.country + ' · ' + best.continent + ' · dès ' + price + ' € / ' + (en ? "person" : "personne") + '</p>' +
+      '<p class="quiz-meta">' + countryLabel(best) + ' · ' + best.continent + ' · dès ' + price + ' € / ' + (en ? "person" : "personne") + '</p>' +
       '<div class="quiz-tags">' + tagsOf(best.city).map((t) => '<span class="tag-badge">' + labels[t] + '</span>').join("") + '</div>' +
       (day1 ? '<p class="quiz-day"><strong>' + (en ? "Day 1" : "Jour 1") + ' — ' + day1[0] + '</strong><br/>' + day1[1].join(" · ") + '</p>' : '');
     actions.hidden = false;
@@ -1698,12 +1824,12 @@ if (db) {
       cities.map((city) => {
         const d = findDest(city);
         const price = priceOf(city);
-        const plan = ITINERAIRES[city] || [];
+        const plan = itineraryFor(city);
         const acts = plan.reduce((a, day) => a + day[1].length, 0);
         return '<article class="compare-card">' +
           '<button type="button" class="compare-remove" data-city="' + city + '" aria-label="Retirer ' + city + '">×</button>' +
           '<h3>' + city + '</h3>' +
-          '<p class="compare-country">' + (d ? d.country + ' · ' + d.continent : '') + '</p>' +
+          '<p class="compare-country">' + (d ? countryLabel(d) + ' · ' + d.continent : '') + '</p>' +
           '<dl>' +
           '<dt>' + (en ? "Price" : "Prix") + '</dt><dd><strong>' + price + ' €</strong> / ' + (en ? "person, 3 nights" : "pers., 3 nuits") + '</dd>' +
           '<dt>' + (en ? "Duration" : "Durée") + '</dt><dd>' + (en ? "3 days / 3 nights" : "3 jours / 3 nuits") + '</dd>' +

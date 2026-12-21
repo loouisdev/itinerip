@@ -207,23 +207,29 @@
         </div>
         <p class="budget-estimate" id="budgetEstimate"></p>
         <h3>Choisissez un hôtel</h3>
-        <label class="opt"><input type="radio" name="hotel" checked /><span>Hôtel Lumière — Centre · dès 180 €/nuit</span></label>
-        <label class="opt"><input type="radio" name="hotel" /><span>Maison Rivoli — Marais · dès 120 €/nuit</span></label>
-        <label class="opt"><input type="radio" name="hotel" /><span>Grand Palais — Opéra · dès 320 €/nuit</span></label>
+        <div class="opt-list" data-opt-list="0">
+          <label class="opt"><input type="radio" name="hotel" checked /><span>Hôtel Lumière — Centre · dès 180 €/nuit</span></label>
+          <label class="opt"><input type="radio" name="hotel" /><span>Maison Rivoli — Marais · dès 120 €/nuit</span></label>
+          <label class="opt"><input type="radio" name="hotel" /><span>Grand Palais — Opéra · dès 320 €/nuit</span></label>
+        </div>
       </div>
 
       <div class="step-panel" data-step="1" hidden>
         <h3>Choisissez des restaurants</h3>
-        <label class="opt"><input type="checkbox" checked /><span>Le Petit Bistrot — cuisine française</span></label>
-        <label class="opt"><input type="checkbox" /><span>Marché des Enfants — food court</span></label>
-        <label class="opt"><input type="checkbox" /><span>Café de Flore — brunch</span></label>
+        <div class="opt-list" data-opt-list="1">
+          <label class="opt"><input type="checkbox" checked /><span>Le Petit Bistrot — cuisine française</span></label>
+          <label class="opt"><input type="checkbox" /><span>Marché des Enfants — food court</span></label>
+          <label class="opt"><input type="checkbox" /><span>Café de Flore — brunch</span></label>
+        </div>
       </div>
 
       <div class="step-panel" data-step="2" hidden>
         <h3>Choisissez des activités</h3>
-        <label class="opt"><input type="checkbox" checked /><span>Tour Eiffel &amp; Seine</span></label>
-        <label class="opt"><input type="checkbox" checked /><span>Louvre &amp; Tuileries</span></label>
-        <label class="opt"><input type="checkbox" /><span>Montmartre &amp; Sacré-Cœur</span></label>
+        <div class="opt-list" data-opt-list="2">
+          <label class="opt"><input type="checkbox" checked /><span>Tour Eiffel &amp; Seine</span></label>
+          <label class="opt"><input type="checkbox" checked /><span>Louvre &amp; Tuileries</span></label>
+          <label class="opt"><input type="checkbox" /><span>Montmartre &amp; Sacré-Cœur</span></label>
+        </div>
       </div>
 
       <div class="step-panel" data-step="3" hidden>
@@ -267,6 +273,7 @@
       <h2 id="detailTitle"></h2>
       <p class="detail-intro" id="detailIntro"></p>
       <div class="itinerary" id="detailItinerary"></div>
+      <div class="plan-guide" id="detailGuide" hidden></div>
       <div class="detail-extras">
         <div class="detail-block">
           <h3 data-i18n="packingTitle">Checklist bagages</h3>

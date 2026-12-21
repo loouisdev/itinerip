@@ -1,36 +1,48 @@
 /* =========================================================
    Itinerip — Design system
-   Palette : Vanille, Sable chaud, Bleu horizon, Terre cuite, Encre
+   Palette : Mauve, Rose, Corail, Pêche, Violet
    Typo : Fraunces (titres) + Epilogue (texte)
    ========================================================= */
 
 :root {
-  --bg: #F8F4E6;
-  --bg-alt: #E5D3B3;
-  --text: #2C2A29;
-  --muted: #3a3530;
-  --line: #d9c9a8;
-  --accent: #C87D55;
-  --accent-2: #7A9EB1;
-  --accent-ink: #8F4E2D;
-  --accent-border: rgba(200, 125, 85, 0.42);
+  --mauve: #B78CBA;
+  --rose: #EF97A7;
+  --corail: #F9A299;
+  --peche: #FFBA79;
+  --violet: #8669AC;
 
-  --surface: #FFFDF7;
-  --on-accent: #241f1c;
-  --border: rgba(44, 42, 41, 0.10);
-  --border-strong: rgba(44, 42, 41, 0.22);
-  --ring: rgba(200, 125, 85, 0.22);
+  --bg: #FDF7F3;
+  --bg-alt: #F4E7EE;
+  --text: #33243F;
+  --muted: #5C4A6B;
+  --line: #E2D0DD;
+  --accent: #F9A299;
+  --accent-2: #B78CBA;
+  --accent-ink: #6E5097;
+  --violet-text: #7A5BA3;
+  --accent-border: rgba(134, 105, 172, 0.42);
+
+  --surface: #FFFBF8;
+  --on-accent: #33243F;
+  --on-accent-2: #2B1C38;
+  --border: rgba(51, 36, 63, 0.10);
+  --border-strong: rgba(51, 36, 63, 0.22);
+  --ring: rgba(134, 105, 172, 0.28);
   --focus: var(--text);
-  --nav-bg: rgba(248, 244, 230, 0.86);
-  --cta-bg: #2C2A29;
-  --cta-text: #F8F4E6;
-  --opt-active-bg: #f7ede5;
+  --nav-bg: rgba(253, 247, 243, 0.86);
+  --cta-bg: #33243F;
+  --cta-text: #FDF7F3;
+  --opt-active-bg: #FBE7E2;
 
-  --shadow-sm: 0 2px 10px rgba(44, 42, 41, 0.06);
-  --shadow-md: 0 16px 44px rgba(44, 42, 41, 0.10);
-  --shadow-lg: 0 30px 80px rgba(44, 42, 41, 0.22);
-  --shadow-accent: 0 8px 22px rgba(200, 125, 85, 0.26);
-  --shadow-accent-lg: 0 12px 28px rgba(200, 125, 85, 0.34);
+  --bar-hotel: #F9A299;
+  --bar-resto: #8669AC;
+  --bar-act: #FFBA79;
+
+  --shadow-sm: 0 2px 10px rgba(51, 36, 63, 0.06);
+  --shadow-md: 0 16px 44px rgba(51, 36, 63, 0.10);
+  --shadow-lg: 0 30px 80px rgba(51, 36, 63, 0.22);
+  --shadow-accent: 0 8px 22px rgba(249, 162, 153, 0.34);
+  --shadow-accent-lg: 0 12px 28px rgba(134, 105, 172, 0.34);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --radius: 22px;
@@ -39,25 +51,31 @@
 }
 
 [data-theme="dark"] {
-  --bg: #1e1b18;
-  --bg-alt: #2b2622;
-  --text: #f3eee4;
-  --muted: #c9c2b8;
-  --line: #3a342e;
-  --accent: #d48a62;
-  --accent-2: #8faec2;
-  --accent-ink: #EBAD88;
-  --accent-border: rgba(212, 138, 98, 0.5);
+  --bg: #1E1726;
+  --bg-alt: #2A2035;
+  --text: #F7EFF5;
+  --muted: #C9B8D4;
+  --line: #3D304B;
+  --accent: #F9A299;
+  --accent-2: #B78CBA;
+  --accent-ink: #FFBA79;
+  --violet-text: #B78CBA;
+  --accent-border: rgba(249, 162, 153, 0.5);
 
-  --surface: #25211d;
-  --on-accent: #1b1714;
-  --border: rgba(243, 238, 228, 0.10);
-  --border-strong: rgba(243, 238, 228, 0.22);
-  --ring: rgba(212, 138, 98, 0.26);
-  --nav-bg: rgba(30, 27, 24, 0.88);
-  --cta-bg: #13110f;
-  --cta-text: #f3eee4;
-  --opt-active-bg: #3b2c23;
+  --surface: #261D31;
+  --on-accent: #2A1B33;
+  --on-accent-2: #2B1C38;
+  --border: rgba(247, 239, 245, 0.10);
+  --border-strong: rgba(247, 239, 245, 0.22);
+  --ring: rgba(249, 162, 153, 0.32);
+  --nav-bg: rgba(30, 23, 38, 0.88);
+  --cta-bg: #150F1C;
+  --cta-text: #F7EFF5;
+  --opt-active-bg: #3D2C40;
+
+  --bar-hotel: #F9A299;
+  --bar-resto: #8669AC;
+  --bar-act: #FFBA79;
 
   --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.22);
   --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.36);
@@ -392,7 +410,7 @@ button, input, select {
   letter-spacing: -0.02em;
 }
 
-.hero-stats div:first-child strong { color: var(--accent); }
+.hero-stats div:first-child strong { color: var(--accent-ink); }
 
 .hero-stats span {
   font-size: 12px;
@@ -620,7 +638,7 @@ button, input, select {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .dest-body .price-detail {
@@ -673,13 +691,13 @@ button, input, select {
   height: 38px;
   display: grid;
   place-items: center;
-  background: rgba(248, 244, 230, 0.94);
-  border: 1px solid rgba(44, 42, 41, 0.08);
+  background: rgba(255, 251, 248, 0.94);
+  border: 1px solid rgba(51, 36, 63, 0.10);
   border-radius: 50%;
-  /* Encre terre cuite fixe : le bouton garde un fond crème dans les deux thèmes. */
-  color: #8F4E2D;
+  /* Violet foncé fixe : le bouton garde un fond clair dans les deux thèmes. */
+  color: #6E5097;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(44, 42, 41, 0.14);
+  box-shadow: 0 4px 12px rgba(51, 36, 63, 0.16);
   transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -687,9 +705,9 @@ button, input, select {
 .fav-btn:hover { transform: scale(1.08); }
 
 .fav-btn:focus-visible {
-  outline: 2px solid #1c1a18;
+  outline: 2px solid #33243F;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(248, 244, 230, 0.9);
+  box-shadow: 0 0 0 4px rgba(255, 251, 248, 0.9);
 }
 
 .fav-btn[aria-pressed="true"] {
@@ -737,10 +755,10 @@ button, input, select {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.05em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
-.step:nth-child(2) .step-num { color: var(--accent-2); }
+.step:nth-child(2) .step-num { color: var(--violet-text); }
 .step:nth-child(3) .step-num { color: var(--muted); }
 
 .step h3 {
@@ -856,7 +874,7 @@ button, input, select {
 .cta p {
   max-width: 500px;
   margin: 0 auto 32px;
-  color: rgba(248, 244, 230, 0.76);
+  color: rgba(247, 239, 245, 0.78);
   font-size: 17px;
   text-wrap: pretty;
 }
@@ -875,20 +893,20 @@ button, input, select {
   min-width: 0;
   min-height: 50px;
   padding: 13px 20px;
-  background: rgba(248, 244, 230, 0.08);
-  border: 1px solid rgba(248, 244, 230, 0.22);
+  background: rgba(247, 239, 245, 0.08);
+  border: 1px solid rgba(247, 239, 245, 0.22);
   border-radius: 999px;
   color: var(--cta-text);
   font-size: 14.5px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.cta-form input::placeholder { color: rgba(248, 244, 230, 0.55); }
+.cta-form input::placeholder { color: rgba(247, 239, 245, 0.55); }
 
 .cta-form input:focus {
-  background: rgba(248, 244, 230, 0.12);
+  background: rgba(247, 239, 245, 0.12);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(200, 125, 85, 0.22);
+  box-shadow: 0 0 0 4px rgba(249, 162, 153, 0.28);
 }
 
 .cta-form .btn-primary {
@@ -907,7 +925,7 @@ button, input, select {
   padding: 28px 0;
   background: var(--cta-bg);
   color: var(--cta-text);
-  border-top: 1px solid rgba(248, 244, 230, 0.07);
+  border-top: 1px solid rgba(247, 239, 245, 0.08);
 }
 
 .footer-inner {
@@ -926,7 +944,7 @@ button, input, select {
 
 .footer p {
   margin: 0;
-  color: rgba(248, 244, 230, 0.6);
+  color: rgba(247, 239, 245, 0.62);
 }
 
 /* ---------- Modal wizard ---------- */
@@ -948,7 +966,7 @@ button, input, select {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(20, 18, 16, 0.56);
+  background: rgba(30, 18, 38, 0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -1051,7 +1069,7 @@ button, input, select {
 .step-tab.active {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 4px 12px rgba(200, 125, 85, 0.26);
+  box-shadow: 0 4px 12px rgba(249, 162, 153, 0.32);
 }
 
 .step-panel h3 {
@@ -1204,11 +1222,11 @@ button, input, select {
 .step-error {
   min-height: 18px;
   margin: 10px 0 0;
-  color: #b3261e;
+  color: #A13557;
   font-size: 13px;
 }
 
-[data-theme="dark"] .step-error { color: #ff9b8f; }
+[data-theme="dark"] .step-error { color: #EF97A7; }
 
 .modal-actions {
   display: flex;
@@ -1625,7 +1643,7 @@ button, input, select {
 }
 
 .footer-links a {
-  color: rgba(248, 244, 230, 0.72);
+  color: rgba(247, 239, 245, 0.76);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
@@ -1662,7 +1680,7 @@ button, input, select {
 .tag-chip[aria-pressed="true"] {
   background: var(--accent-2);
   border-color: var(--accent-2);
-  color: #10181d;
+  color: var(--on-accent-2);
   font-weight: 600;
 }
 
@@ -1742,7 +1760,7 @@ button, input, select {
 }
 
 .countdown.today { background: var(--accent); color: var(--on-accent); }
-.countdown.soon { background: var(--accent-2); color: #10181d; }
+.countdown.soon { background: var(--accent-2); color: var(--on-accent-2); }
 .countdown.past { background: var(--bg-alt); color: var(--muted); }
 
 .packing-list {
@@ -1852,9 +1870,9 @@ button, input, select {
   transition: width 0.35s var(--ease);
 }
 
-.bar-hotel { background: var(--accent); }
-.bar-resto { background: var(--accent-2); }
-.bar-act { background: #b08a3e; }
+.bar-hotel { background: var(--bar-hotel); }
+.bar-resto { background: var(--bar-resto); }
+.bar-act { background: var(--bar-act); }
 
 .bar-value { font-weight: 600; white-space: nowrap; }
 .bar-value small { color: var(--muted); font-weight: 400; }
@@ -1912,7 +1930,7 @@ button, input, select {
   font-size: clamp(34px, 6vw, 48px);
   font-weight: 600;
   line-height: 1.05;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .quiz-meta {
@@ -2048,7 +2066,7 @@ button, input, select {
 }
 
 .roulette-name.result {
-  color: var(--accent);
+  color: var(--accent-ink);
   animation: roulettePop 0.45s var(--ease);
 }
 
@@ -2083,19 +2101,19 @@ button, input, select {
   border-radius: 18px;
 }
 
-.map-sea { fill: #dce8ec; }
-[data-theme="dark"] .map-sea { fill: #1d2a30; }
+.map-sea { fill: #EDE3F0; }
+[data-theme="dark"] .map-sea { fill: #241B30; }
 
 .map-land {
-  fill: #e5d3b3;
-  stroke: #c9b28b;
+  fill: #F1DFD8;
+  stroke: #D9BFC9;
   stroke-width: 1.2;
   stroke-linejoin: round;
 }
 
 [data-theme="dark"] .map-land {
-  fill: #3a342e;
-  stroke: #4d443b;
+  fill: #382B45;
+  stroke: #4D3C5E;
 }
 
 .map-pin { cursor: pointer; outline: none; }
@@ -2103,13 +2121,13 @@ button, input, select {
 .map-hit { fill: transparent; }
 
 .map-dot {
-  fill: #C87D55;
-  stroke: #FFFDF7;
+  fill: #8669AC;
+  stroke: #FFFBF8;
   stroke-width: 1.6;
   transition: r 0.18s ease, fill 0.18s ease;
 }
 
-[data-theme="dark"] .map-dot { stroke: #25211d; }
+[data-theme="dark"] .map-dot { fill: #FFBA79; stroke: #261D31; }
 
 .map-label {
   fill: var(--text);
@@ -2127,7 +2145,7 @@ button, input, select {
 .map-pin:hover .map-dot,
 .map-pin:focus-visible .map-dot {
   r: 7;
-  fill: #2C2A29;
+  fill: var(--text);
 }
 
 .map-pin:hover .map-label,

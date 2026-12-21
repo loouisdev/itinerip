@@ -17,6 +17,8 @@ window.toggleMenu = function (btn) {
 const themeToggle = document.querySelector(".theme-toggle");
 const applyTheme = (t) => {
   document.documentElement.setAttribute("data-theme", t);
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute("content", t === "dark" ? "#1E1726" : "#FDF7F3");
   if (themeToggle) {
     const label = t === "dark" ? "Mode clair" : "Mode sombre";
     themeToggle.setAttribute("aria-label", label);
@@ -715,32 +717,32 @@ if (modal) {
     const cv = document.createElement("canvas");
     cv.width = 900; cv.height = 1200;
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = "#F8F4E6";
+    ctx.fillStyle = "#FDF7F3";
     ctx.fillRect(0, 0, 900, 1200);
-    ctx.fillStyle = "#2C2A29";
+    ctx.fillStyle = "#33243F";
     ctx.fillRect(0, 0, 900, 150);
-    ctx.fillStyle = "#F8F4E6";
+    ctx.fillStyle = "#FDF7F3";
     ctx.font = "700 46px Georgia, serif";
     ctx.fillText("Itinerip", 50, 74);
     ctx.font = "400 24px Arial, sans-serif";
-    ctx.fillStyle = "rgba(248,244,230,0.8)";
+    ctx.fillStyle = "rgba(247,239,245,0.82)";
     ctx.fillText("Plan de voyage", 50, 112);
-    ctx.fillStyle = "#C87D55";
+    ctx.fillStyle = "#F9A299";
     ctx.fillRect(50, 168, 800, 4);
-    ctx.fillStyle = "#2C2A29";
+    ctx.fillStyle = "#33243F";
     ctx.font = "700 54px Georgia, serif";
     ctx.fillText(currentDest, 50, 248);
     ctx.font = "400 24px Arial, sans-serif";
-    ctx.fillStyle = "#5a524a";
+    ctx.fillStyle = "#5C4A6B";
     const dates = di || do_ ? (di || "?") + " au " + (do_ || "?") : "Dates non précisées";
     ctx.fillText(dates + "  ·  " + travelers + (travelers > 1 ? " voyageurs" : " voyageur"), 50, 292);
     let y = 360;
     const section = (title, lines) => {
-      ctx.fillStyle = "#8F4E2D";
+      ctx.fillStyle = "#6E5097";
       ctx.font = "700 20px Arial, sans-serif";
       ctx.fillText(title.toUpperCase(), 50, y);
       y += 34;
-      ctx.fillStyle = "#2C2A29";
+      ctx.fillStyle = "#33243F";
       ctx.font = "400 22px Arial, sans-serif";
       lines.forEach((line) => {
         const words = line.split(" ");
@@ -764,14 +766,14 @@ if (modal) {
       plan.forEach((day, i) => itin.push("Jour " + (i + 1) + " — " + day[0] + " : " + day[1].join(", ")));
       section("Itinéraire conseillé", itin);
     }
-    ctx.fillStyle = "#2C2A29";
+    ctx.fillStyle = "#33243F";
     ctx.fillRect(50, 1020, 800, 2);
     ctx.font = "700 30px Georgia, serif";
     ctx.fillText("Budget estimé : ~" + est.total + " €", 50, 1074);
     ctx.font = "400 20px Arial, sans-serif";
-    ctx.fillStyle = "#5a524a";
+    ctx.fillStyle = "#5C4A6B";
     ctx.fillText(est.nights + " nuits · " + travelers + (travelers > 1 ? " voyageurs" : " voyageur") + " · ~" + est.perPerson + " €/personne · hors vol", 50, 1112);
-    ctx.fillStyle = "#C87D55";
+    ctx.fillStyle = "#6E5097";
     ctx.font = "600 16px Arial, sans-serif";
     ctx.fillText("itinerip.loouis.xyz", 50, 1160);
     cv.toBlob((blob) => {
@@ -1347,7 +1349,7 @@ if (db) {
   const placeholderSrc = (city) =>
     "data:image/svg+xml;utf8," +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160"><rect width="100%" height="100%" fill="#E5D3B3"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Epilogue, sans-serif" font-size="56" font-weight="600" fill="#2C2A29">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160"><rect width="100%" height="100%" fill="#F4E7EE"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Epilogue, sans-serif" font-size="56" font-weight="600" fill="#33243F">' +
         city.charAt(0).toUpperCase() +
         '</text></svg>'
     );

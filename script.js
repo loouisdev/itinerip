@@ -459,6 +459,64 @@ const PLAN_DATA = {
         ]
       }
     }
+  },
+  "Paris": {
+    i18n: {
+      fr: {
+        country: "France",
+        intro: "Trois jours dans la capitale française : l'île de la Cité, les grands musées, les jardins et le charme de Montmartre.",
+        guide: { hotels: "Où dormir", restos: "Où manger", acts: "À faire" },
+        hotels: [
+          { name: "easyHotel Paris Nord Aubervilliers", tier: "Économique", price: 65, priceLabel: "65 à 100 € par nuit", desc: "Tarif imbattable pour la capitale, juste en face de la station de métro Front Populaire (ligne 12) qui rejoint le centre de Paris en 15 à 20 minutes. Chambres modernes, propres et très compactes (sans réfrigérateur ni bouilloire en chambre, mais avec climatisation et Wi-Fi gratuit), buffet petit-déjeuner disponible en supplément. Idéal pour un budget serré quand on passe ses journées à visiter et qu'on cherche un pied-à-terre fonctionnel relié directement au centre par le métro." },
+          { name: "Hôtel Malte - Astotel", tier: "Milieu de gamme · 4 étoiles", price: 220, priceLabel: "220 à 320 € par nuit", desc: "Emplacement exceptionnel dans le 2e arrondissement, à moins de 10 minutes à pied du musée du Louvre, du Palais-Royal et de l'Opéra Garnier. Demeure du 17e siècle pleine de charme avec une cour intérieure paisible, minibar sans alcool réapprovisionné gratuitement chaque jour et goûter offert l'après-midi (valable aussi dans tous les établissements du groupe Astotel à Paris). Conseil : demander une chambre donnant sur la cour intérieure pour un calme absolu en plein cœur de la ville." },
+          { name: "Le Meurice", tier: "Luxe · 5 étoiles Palace", price: 1800, priceLabel: "1 800 à 2 800 € par nuit", desc: "L'un des palaces historiques les plus prestigieux de Paris, rue de Rivoli juste en face du jardin des Tuileries, à quelques pas de la place Vendôme et du Louvre. Faste inspiré du 18e siècle twisté par le design surréaliste de Philippe Starck, spa Valmont, pâtisserie de Cédric Grolet et restaurant gastronomique deux étoiles d'Alain Ducasse. Parfait pour une célébration d'exception avec vue sur les monuments depuis les étages supérieurs." }
+        ],
+        restos: [
+          { name: "L'As du Fallafel", tier: "Petit budget", price: 15, priceLabel: "10 à 20 € par personne", desc: "Institution de la rue des Rosiers, au cœur du Marais : la pita « Fallafel Spécial » avec boulettes de pois chiches croustillantes, aubergines frites fondantes, houmous, chou rouge mariné et sauce tahini est généreuse et savoureuse. Conseil : prendre le sandwich au comptoir à emporter (environ 10 €) plutôt qu'en salle, et le déguster sur un banc de la place des Vosges toute proche." },
+          { name: "Bouillon Pigalle", tier: "Budget moyen", price: 25, priceLabel: "20 à 30 € par personne", desc: "L'ambiance électrique des bouillons parisiens traditionnels avec de grands classiques français faits maison à prix doux : œufs mayonnaise, soupe à l'oignon gratinée, bœuf bourguignon, confit de canard et profiteroles. Très prisé, file d'attente fréquente : se présenter dès 12 h 15 le midi ou vers 18 h 30 le soir pour réduire l'attente." },
+          { name: "Le Cinq", tier: "Gastronomie · 3 étoiles Michelin", price: 300, priceLabel: "300 à 650 € et plus par personne", desc: "Au sein du Four Seasons Hotel George V, le chef Christian Le Squer propose une haute gastronomie française (bar de ligne au caviar, gratinée d'oignons à la parisienne, langoustines bretonnes) dans une salle majestueuse. Réserver plusieurs semaines à l'avance, prévoir une tenue élégante (veste recommandée) et environ 3 heures pour le menu dégustation." }
+        ],
+        acts: [
+          { name: "Du musée du Louvre au jardin des Tuileries et à la place de la Concorde", price: 22, priceLabel: "Louvre environ 22 € par adulte · jardin en accès libre", desc: "L'axe historique royal de Paris : pyramide de verre et chefs-d'œuvre du Louvre (La Joconde, la Vénus de Milo), puis promenade dans les allées des Tuileries jusqu'à l'obélisque de la Concorde. Jardin en accès libre toute l'année ; Louvre environ 22 € par adulte, fermé le mardi, réservation d'un créneau en ligne indispensable." },
+          { name: "Sommet de la Tour Eiffel", price: 14, priceLabel: "environ 14 à 35 € selon l'étage", desc: "Panorama spectaculaire sur tout Paris depuis 276 mètres, avec un plancher de verre vertigineux au premier étage. Ouverte tous les jours, environ 14 à 35 € selon l'étage et l'accès par escalier ou ascenseur. Réserver deux mois à l'avance sur le site officiel, et la voir scintiller depuis le Trocadéro à chaque début d'heure après la tombée de la nuit." },
+          { name: "Butte Montmartre et Sacré-Cœur", price: 0, priceLabel: "Gratuit · tous les jours de 6 h 30 à 22 h 30", desc: "Le charme d'un village parisien avec ses ruelles pavées, les peintres de la place du Tertre et une vue panoramique gratuite sur les toits depuis le parvis de la basilique. Accès libre et gratuit tous les jours (6 h 30 à 22 h 30) ; funiculaire de Montmartre avec un ticket de métro standard pour éviter les 222 marches." },
+          { name: "Musée d'Orsay", price: 16, priceLabel: "environ 16 € par adulte", desc: "Ancienne gare monumentale Beaux-Arts au bord de la Seine, avec la plus riche collection de peintures impressionnistes et post-impressionnistes au monde (Monet, Van Gogh, Renoir, Degas). Du mardi au dimanche (9 h 30 à 18 h, nocturne le jeudi jusqu'à 21 h 45), environ 16 € par adulte, sans manquer la vue à travers l'horloge géante du 5e étage." },
+          { name: "Jardin du Luxembourg et Quartier Latin", price: 0, priceLabel: "Gratuit · tous les jours du lever au coucher du soleil", desc: "Jardin emblématique de la Rive Gauche autour du Sénat : chaises vertes, bassin octogonal avec ses petits voiliers en bois et fontaine Médicis, à quelques pas du Panthéon et des librairies du Quartier Latin. Accès gratuit tous les jours du lever au coucher du soleil." }
+        ],
+        days: [
+          ["Paris historique", ["Balade sur l'île de la Cité et visite de Notre-Dame", "Déjeuner dans une brasserie du Quartier latin", "Coucher de soleil sur les quais de Seine"]],
+          ["Musées et jardins", ["Matinée au musée du Louvre", "Pause au jardin des Tuileries", "Dîner dans le Marais"]],
+          ["Montmartre et panorama", ["Ascension de la butte Montmartre", "Visite du Sacré-Cœur", "Vue sur Paris depuis le parvis"]],
+        ]
+      },
+      en: {
+        country: "France",
+        intro: "Three days in the French capital: Île de la Cité, the great museums, the gardens and the charm of Montmartre.",
+        guide: { hotels: "Where to stay", restos: "Where to eat", acts: "Things to do" },
+        hotels: [
+          { name: "easyHotel Paris Nord Aubervilliers", tier: "Budget", price: 65, priceLabel: "€65 to €100 per night", desc: "An unbeatable price for the capital, right opposite the Front Populaire metro station (line 12), which reaches central Paris in 15 to 20 minutes. Modern, clean and very compact rooms (no fridge or kettle in the room, but air conditioning and free Wi-Fi), with a breakfast buffet available at an extra charge. Ideal for a tight budget when you spend your days sightseeing and want a practical base connected directly to the centre by metro." },
+          { name: "Hôtel Malte - Astotel", tier: "Mid-range · 4 stars", price: 220, priceLabel: "€220 to €320 per night", desc: "An exceptional location in the 2nd arrondissement, less than 10 minutes on foot from the Louvre museum, the Palais-Royal and the Opéra Garnier. A charming 17th-century residence with a peaceful inner courtyard, a free non-alcoholic minibar refilled daily and a complimentary afternoon snack (also valid in all Astotel group hotels in Paris). Tip: ask for a room overlooking the inner courtyard for total quiet in the heart of the city." },
+          { name: "Le Meurice", tier: "Luxury · 5-star Palace", price: 1800, priceLabel: "€1,800 to €2,800 per night", desc: "One of the most prestigious historic palaces in Paris, on rue de Rivoli directly opposite the Tuileries Garden, a few steps from Place Vendôme and the Louvre. 18th-century splendour twisted by Philippe Starck's surrealist design, Valmont spa, Cédric Grolet pastry shop and Alain Ducasse's two-star gourmet restaurant. Perfect for an exceptional celebration with views over the monuments from the upper floors." }
+        ],
+        restos: [
+          { name: "L'As du Fallafel", tier: "Budget", price: 15, priceLabel: "€10 to €20 per person", desc: "A rue des Rosiers institution in the heart of the Marais: the generous and tasty “Fallafel Spécial” pita with crispy chickpea balls, melting fried aubergines, hummus, marinated red cabbage and tahini sauce. Tip: take the sandwich to go from the counter (about €10) rather than eating in, and enjoy it on a bench in nearby Place des Vosges." },
+          { name: "Bouillon Pigalle", tier: "Mid-range", price: 25, priceLabel: "€20 to €30 per person", desc: "The electric atmosphere of traditional Parisian bouillons with great homemade French classics at gentle prices: eggs mayonnaise, gratinated onion soup, beef bourguignon, duck confit and profiteroles. Very popular with frequent queues: arrive from 12:15 pm at lunch or around 6:30 pm in the evening to reduce the wait." },
+          { name: "Le Cinq", tier: "Fine dining · 3 Michelin stars", price: 300, priceLabel: "€300 to €650 and more per person", desc: "Inside the Four Seasons Hotel George V, chef Christian Le Squer offers haute French cuisine (line-caught sea bass with caviar, Parisian-style onion gratinée, Breton langoustines) in a majestic dining room. Book several weeks ahead, plan elegant attire (jacket recommended) and about 3 hours for the tasting menu." }
+        ],
+        acts: [
+          { name: "From the Louvre to the Tuileries Garden and Place de la Concorde", price: 22, priceLabel: "Louvre about €22 per adult · garden free", desc: "The historic royal axis of Paris: the glass pyramid and the Louvre masterpieces (the Mona Lisa, the Venus de Milo), then a walk along the Tuileries paths to the Concorde obelisk. Garden with free access all year; Louvre about €22 per adult, closed on Tuesdays, online time-slot booking essential." },
+          { name: "Top of the Eiffel Tower", price: 14, priceLabel: "about €14 to €35 depending on the floor", desc: "A spectacular panorama over all Paris from 276 metres, with a dizzying glass floor on the first floor. Open every day, about €14 to €35 depending on the floor and whether you take the stairs or lift. Book two months ahead on the official website, and watch it sparkle from the Trocadéro at the start of every hour after nightfall." },
+          { name: "Montmartre Hill and Sacré-Cœur", price: 0, priceLabel: "Free · every day from 6:30 am to 10:30 pm", desc: "The charm of a Parisian village with its cobbled lanes, the painters of Place du Tertre and a free panoramic view over the rooftops from the basilica forecourt. Free access every day (6:30 am to 10:30 pm); Montmartre funicular with a standard metro ticket to avoid the 222 steps." },
+          { name: "Musée d'Orsay", price: 16, priceLabel: "about €16 per adult", desc: "A monumental Beaux-Arts former railway station on the banks of the Seine, with the world's richest collection of Impressionist and Post-Impressionist paintings (Monet, Van Gogh, Renoir, Degas). Tuesday to Sunday (9:30 am to 6 pm, late opening on Thursdays until 9:45 pm), about €16 per adult, and do not miss the view through the giant clock on the 5th floor." },
+          { name: "Luxembourg Garden and Latin Quarter", price: 0, priceLabel: "Free · every day from sunrise to sunset", desc: "The emblematic Left Bank garden around the Senate: green chairs, an octagonal basin with small wooden sailboats and the Medici fountain, a few steps from the Panthéon and the Latin Quarter bookshops. Free access every day from sunrise to sunset." }
+        ],
+        days: [
+          ["Historic Paris", ["Walk on the Île de la Cité and visit Notre-Dame", "Lunch in a Latin Quarter brasserie", "Sunset on the banks of the Seine"]],
+          ["Museums and gardens", ["Morning at the Louvre museum", "Break in the Tuileries Garden", "Dinner in the Marais"]],
+          ["Montmartre and panorama", ["Climb the Montmartre hill", "Visit the Sacré-Cœur basilica", "View over Paris from the forecourt"]],
+        ]
+      }
+    }
   }
 };
 
@@ -1754,7 +1812,7 @@ if (db) {
 
   const renderResult = () => {
     const en = document.documentElement.lang === "en";
-    const ranked = ALL_DESTS.map((d) => ({ d, s: scoreDest(d) })).sort((a, b) => b.s - a.s || priceOf(a.d.city) - priceOf(b.d.city));
+    const ranked = ALL_DESTS.map((d) => ({ d, s: scoreDest(d) })).sort((a, b) => b.s - a.s || (PLAN_DATA[b.d.city] ? 1 : 0) - (PLAN_DATA[a.d.city] ? 1 : 0) || priceOf(a.d.city) - priceOf(b.d.city));
     const best = ranked[0].d;
     recommended = best.city;
     const price = priceOf(best.city);

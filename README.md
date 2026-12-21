@@ -7,7 +7,7 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 ## Fonctionnalités
 
 - **Destinations** : 43 villes réparties sur plusieurs continents, avec pays, continent et prix indicatif par personne pour trois nuits (vol non inclus). Chaque carte ouvre une fiche avec un exemple d'itinéraire jour par jour (3 jours, 3 activités par jour).
-- **Voyage complet de référence — Bruxelles** : première carte de la liste (badge « Coup de cœur »), avec pays Belgique, tags Ville, Gastro et Culture, prix indicatif de 400 € par personne pour 3 nuits. La fiche complète, en français et en anglais, présente 3 hôtels (économique, milieu de gamme, luxe), 3 restaurants (petit budget, budget moyen, gastronomie), 5 activités détaillées et un itinéraire Jour 1 à Jour 3. La préparation de voyage propose ces hôtels, restaurants et activités avec leurs prix pour estimer le budget.
+- **Voyages complets de référence — Bruxelles et Paris** : Bruxelles est la première carte de la liste (badge « Coup de cœur », Belgique, 400 €, tags Ville, Gastro et Culture) et Paris la deuxième (France, 541 €, tags Ville, Gastro et Culture). Leur fiche complète, en français et en anglais, présente 3 hôtels (économique, milieu de gamme, luxe), 3 restaurants (petit budget, budget moyen, gastronomie), 5 activités détaillées et un itinéraire Jour 1 à Jour 3. La préparation de voyage propose ces hôtels, restaurants et activités avec leurs vrais prix pour estimer le budget.
 - **Recherche, filtres et tri** : recherche par ville, pays ou continent ; filtres par continent, durée et type de voyage ; curseur de budget maximum par personne ; nombre de voyageurs de 1 à 6 avec boutons + et − ; tri par prix ou popularité. Seules les destinations dans le budget sont affichées.
 - **URL partageable** : les filtres, la recherche, le budget et la vue « Mes envies » sont synchronisés avec les paramètres de l'URL (`q`, `continent`, `duree`, `type`, `max`, `envies`).
 - **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
@@ -49,7 +49,7 @@ Le service worker ne s'active que sur `localhost` ou en HTTPS. Sans serveur HTTP
 | `confidentialite.html` | Politique de confidentialité (FR/EN) : données enregistrées dans le navigateur, absence de serveur et de cookies de suivi, email via le client mail, comment vider le stockage du site. |
 | `sitemap.xml` | Plan du site : accueil, mentions légales et confidentialité. |
 | `styles.css` | Feuille de style complète : jetons de couleurs, mise en page responsive, thèmes clair/sombre, styles d'impression et de mouvement réduit. |
-| `script.js` | Données des destinations, itinéraires et fiche complète de Bruxelles (FR/EN), recherche, filtres, budget, voyageurs, tri, favoris « Mes envies », assistant, lien de partage `#plan=`, fiches destination, traductions et enregistrement du service worker. |
+| `script.js` | Données des destinations, itinéraires et fiches complètes de Bruxelles et Paris (FR/EN), recherche, filtres, budget, voyageurs, tri, favoris « Mes envies », assistant, lien de partage `#plan=`, fiches destination, traductions et enregistrement du service worker. |
 | `sw.js` | Service worker hors ligne : précache des fichiers du site et stratégie cache d'abord. |
 | `og-image.jpg` | Image de partage social référencée dans les balises Open Graph et Twitter. |
 | `README.md` | Présentation, fonctionnement et consignes de développement. |
@@ -84,11 +84,11 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v46`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v48`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v47`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v49`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 
@@ -96,7 +96,7 @@ Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` 
 - Le quiz et le tirage au sort utilisent une formule de score simple sur les tags, le prix, la durée et la saison.
 - Le fichier `.ics` crée des événements d'une journée à partir de la date d'arrivée choisie ; si aucune date n'est saisie, il part de la date du jour.
 - Le bouton de réservation du hero fait défiler la page jusqu'aux destinations.
-- La traduction anglaise ne couvre pas encore les cartes de destination, les filtres ni l'assistant, sauf la fiche complète de Bruxelles (hôtels, restaurants, activités et itinéraire) et ses options de réservation.
+- La traduction anglaise ne couvre pas encore les cartes de destination, les filtres ni l'assistant, sauf les fiches complètes de Bruxelles et Paris (hôtels, restaurants, activités et itinéraire) et leurs options de réservation.
 - Aucun paiement, compte utilisateur ou suivi de commande n'est géré.
 
 ## Licence et crédits

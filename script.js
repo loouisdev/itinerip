@@ -25,7 +25,16 @@ const applyTheme = (t) => {
     themeToggle.title = label;
   }
 };
-applyTheme(localStorage.getItem("theme") || "light");
+const prefersDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+const savedTheme = localStorage.getItem("theme");
+applyTheme(savedTheme || (prefersDark && prefersDark.matches ? "dark" : "light"));
+if (prefersDark) {
+  const onSystemTheme = (e) => {
+    if (!localStorage.getItem("theme")) applyTheme(e.matches ? "dark" : "light");
+  };
+  if (prefersDark.addEventListener) prefersDark.addEventListener("change", onSystemTheme);
+  else if (prefersDark.addListener) prefersDark.addListener(onSystemTheme);
+}
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

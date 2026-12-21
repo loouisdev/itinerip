@@ -4,6 +4,22 @@
    Typo : Fraunces (titres) + Epilogue (texte)
    ========================================================= */
 
+@property --title-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5B1E8C;
+}
+@property --title-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #B8135F;
+}
+@property --title-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #B8430E;
+}
+
 :root {
   --nuit: #1A0B2E;
   --indigo: #2B1055;
@@ -34,8 +50,12 @@
   --cta-bg: linear-gradient(135deg, #2B1055 0%, #1A0B2E 60%, #3B1050 100%);
   --cta-text: #FFF5FA;
   --opt-active-bg: #FFE1EC;
-  --hero-bg: radial-gradient(circle at 85% 15%, rgba(255, 46, 147, 0.18), transparent 45%), radial-gradient(circle at 70% 85%, rgba(255, 122, 61, 0.16), transparent 50%), linear-gradient(160deg, #FFF1E8 0%, #FFF7F2 55%, #FFE4EE 100%);
-  --title-grad: linear-gradient(92deg, #5B1E8C 0%, #B8135F 55%, #B8430E 100%);
+  --hero-light: radial-gradient(circle at 85% 15%, rgba(255, 46, 147, 0.18), transparent 45%), radial-gradient(circle at 70% 85%, rgba(255, 122, 61, 0.16), transparent 50%), linear-gradient(160deg, #FFF1E8 0%, #FFF7F2 55%, #FFE4EE 100%);
+  --hero-dark: radial-gradient(circle at 85% 10%, rgba(255, 46, 147, 0.30), transparent 45%), radial-gradient(circle at 75% 85%, rgba(255, 122, 61, 0.22), transparent 50%), linear-gradient(160deg, #2B1055 0%, #1A0B2E 70%);
+  --title-a: #5B1E8C;
+  --title-b: #B8135F;
+  --title-c: #B8430E;
+  --title-grad: linear-gradient(92deg, var(--title-a) 0%, var(--title-b) 55%, var(--title-c) 100%);
 
   --bar-hotel: #FF2E93;
   --bar-resto: #22D3C5;
@@ -75,8 +95,10 @@
   --cta-bg: linear-gradient(135deg, #2B1055 0%, #1A0B2E 60%, #3B1050 100%);
   --cta-text: #FFF5FA;
   --opt-active-bg: #3D1A5E;
-  --hero-bg: radial-gradient(circle at 85% 10%, rgba(255, 46, 147, 0.30), transparent 45%), radial-gradient(circle at 75% 85%, rgba(255, 122, 61, 0.22), transparent 50%), linear-gradient(160deg, #2B1055 0%, #1A0B2E 70%);
-  --title-grad: linear-gradient(92deg, #FF5CB0 0%, #FF8A5C 55%, #FFD166 100%);
+  --title-a: #FF5CB0;
+  --title-b: #FF8A5C;
+  --title-c: #FFD166;
+  --title-grad: linear-gradient(92deg, var(--title-a) 0%, var(--title-b) 55%, var(--title-c) 100%);
 
   --bar-hotel: #FF2E93;
   --bar-resto: #22D3C5;
@@ -115,7 +137,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 img { max-width: 100%; display: block; }
@@ -358,10 +380,26 @@ button, input, select {
 /* ---------- Hero ---------- */
 
 .hero {
+  position: relative;
+  isolation: isolate;
   padding: clamp(76px, 10vw, 120px) 0 clamp(64px, 8vw, 96px);
-  background: var(--hero-bg);
+  background: var(--hero-light);
   border-bottom: 1px solid var(--border);
 }
+
+/* Calque sombre du hero : il apparaît en fondu quand le thème sombre s'active. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-dark);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .hero::before { opacity: 1; }
 
 .hero h1 {
   max-width: 900px;
@@ -2279,11 +2317,35 @@ button, input, select {
   .modal-actions, .modal-close { display: none !important; }
 }
 
+/* ---------- Transitions douces ---------- */
+
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    width 0.35s ease,
+    --title-a 0.35s ease,
+    --title-b 0.35s ease,
+    --title-c 0.35s ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  html, body, body *, body *::before, body *::after,
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

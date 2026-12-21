@@ -1,30 +1,29 @@
 /* =========================================================
    Itinerip — Design system
-   Palette : Vice City — nuit indigo, rose néon, cyan, orange coucher de soleil, jaune chaud
+   Palette : Vice City — nuit indigo, orange coucher de soleil et jaune chaud dominants, rose en petit détail
    Typo : Fraunces (titres) + Epilogue (texte)
    ========================================================= */
 
 @property --title-a {
   syntax: "<color>";
   inherits: true;
-  initial-value: #5B1E8C;
+  initial-value: #A8430A;
 }
 @property --title-b {
   syntax: "<color>";
   inherits: true;
-  initial-value: #B8135F;
+  initial-value: #B8430E;
 }
 @property --title-c {
   syntax: "<color>";
   inherits: true;
-  initial-value: #B8430E;
+  initial-value: #7A5A00;
 }
 
 :root {
   --nuit: #1A0B2E;
   --indigo: #2B1055;
   --rose-neon: #FF2E93;
-  --cyan: #22D3C5;
   --orange-soleil: #FF7A3D;
   --jaune-chaud: #FFD166;
 
@@ -32,40 +31,40 @@
   --bg-alt: #FFE9E0;
   --text: #2B1055;
   --muted: #5A3B7A;
-  --line: #F3C9D8;
-  --accent: #FF2E93;
-  --accent-2: #22D3C5;
-  --accent-ink: #6B1FA8;
-  --violet-text: #0B7F7A;
-  --accent-border: rgba(255, 46, 147, 0.42);
+  --line: #F3D5C0;
+  --accent: #FF7A3D;
+  --accent-2: #FFD166;
+  --accent-ink: #A8430A;
+  --violet-text: #7A5A00;
+  --accent-border: rgba(255, 122, 61, 0.45);
 
   --surface: #FFFBF7;
   --on-accent: #1A0B2E;
   --on-accent-2: #1A0B2E;
   --border: rgba(43, 16, 85, 0.10);
   --border-strong: rgba(43, 16, 85, 0.22);
-  --ring: rgba(255, 46, 147, 0.30);
+  --ring: rgba(255, 122, 61, 0.32);
   --focus: var(--text);
   --nav-bg: rgba(255, 247, 242, 0.86);
   --cta-bg: linear-gradient(135deg, #2B1055 0%, #1A0B2E 60%, #3B1050 100%);
   --cta-text: #FFF5FA;
-  --opt-active-bg: #FFE1EC;
-  --hero-light: radial-gradient(circle at 85% 15%, rgba(255, 46, 147, 0.18), transparent 45%), radial-gradient(circle at 70% 85%, rgba(255, 122, 61, 0.16), transparent 50%), linear-gradient(160deg, #FFF1E8 0%, #FFF7F2 55%, #FFE4EE 100%);
-  --hero-dark: radial-gradient(circle at 85% 10%, rgba(255, 46, 147, 0.30), transparent 45%), radial-gradient(circle at 75% 85%, rgba(255, 122, 61, 0.22), transparent 50%), linear-gradient(160deg, #2B1055 0%, #1A0B2E 70%);
-  --title-a: #5B1E8C;
-  --title-b: #B8135F;
-  --title-c: #B8430E;
+  --opt-active-bg: #FFE8D6;
+  --hero-light: radial-gradient(circle at 85% 15%, rgba(255, 209, 102, 0.34), transparent 45%), radial-gradient(circle at 70% 85%, rgba(255, 122, 61, 0.20), transparent 50%), linear-gradient(160deg, #FFF1E2 0%, #FFF7F2 55%, #FFEBD0 100%);
+  --hero-dark: radial-gradient(circle at 85% 10%, rgba(255, 122, 61, 0.30), transparent 45%), radial-gradient(circle at 75% 85%, rgba(255, 209, 102, 0.18), transparent 50%), linear-gradient(160deg, #2B1055 0%, #1A0B2E 70%);
+  --title-a: #A8430A;
+  --title-b: #B8430E;
+  --title-c: #7A5A00;
   --title-grad: linear-gradient(92deg, var(--title-a) 0%, var(--title-b) 55%, var(--title-c) 100%);
 
-  --bar-hotel: #FF2E93;
-  --bar-resto: #22D3C5;
-  --bar-act: #FF7A3D;
+  --bar-hotel: #FF7A3D;
+  --bar-resto: #FFD166;
+  --bar-act: #FF2E93;
 
   --shadow-sm: 0 2px 10px rgba(43, 16, 85, 0.06);
   --shadow-md: 0 16px 44px rgba(43, 16, 85, 0.10);
   --shadow-lg: 0 30px 80px rgba(43, 16, 85, 0.22);
-  --shadow-accent: 0 8px 22px rgba(255, 46, 147, 0.30);
-  --shadow-accent-lg: 0 12px 28px rgba(255, 122, 61, 0.34);
+  --shadow-accent: 0 8px 22px rgba(255, 122, 61, 0.30);
+  --shadow-accent-lg: 0 12px 28px rgba(255, 209, 102, 0.55);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --radius: 22px;
@@ -79,36 +78,36 @@
   --text: #FFF5FA;
   --muted: #D9C2E8;
   --line: #4A2478;
-  --accent: #FF2E93;
-  --accent-2: #22D3C5;
+  --accent: #FF7A3D;
+  --accent-2: #FFD166;
   --accent-ink: #FFD166;
-  --violet-text: #22D3C5;
-  --accent-border: rgba(255, 46, 147, 0.5);
+  --violet-text: #FFB067;
+  --accent-border: rgba(255, 122, 61, 0.5);
 
   --surface: #241040;
   --on-accent: #1A0B2E;
   --on-accent-2: #1A0B2E;
   --border: rgba(255, 245, 250, 0.10);
   --border-strong: rgba(255, 245, 250, 0.22);
-  --ring: rgba(255, 46, 147, 0.32);
+  --ring: rgba(255, 122, 61, 0.32);
   --nav-bg: rgba(26, 11, 46, 0.88);
   --cta-bg: linear-gradient(135deg, #2B1055 0%, #1A0B2E 60%, #3B1050 100%);
   --cta-text: #FFF5FA;
   --opt-active-bg: #3D1A5E;
-  --title-a: #FF5CB0;
-  --title-b: #FF8A5C;
+  --title-a: #FFB067;
+  --title-b: #FF7A3D;
   --title-c: #FFD166;
   --title-grad: linear-gradient(92deg, var(--title-a) 0%, var(--title-b) 55%, var(--title-c) 100%);
 
-  --bar-hotel: #FF2E93;
-  --bar-resto: #22D3C5;
-  --bar-act: #FF7A3D;
+  --bar-hotel: #FF7A3D;
+  --bar-resto: #FFD166;
+  --bar-act: #FF2E93;
 
   --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.22);
   --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.36);
   --shadow-lg: 0 32px 90px rgba(0, 0, 0, 0.5);
-  --shadow-accent: 0 8px 22px rgba(255, 46, 147, 0.30);
-  --shadow-accent-lg: 0 12px 30px rgba(34, 211, 197, 0.30);
+  --shadow-accent: 0 8px 22px rgba(255, 122, 61, 0.32);
+  --shadow-accent-lg: 0 12px 30px rgba(255, 209, 102, 0.35);
   color-scheme: dark;
 }
 
@@ -959,7 +958,7 @@ button, input, select {
 .cta-form input:focus {
   background: rgba(255, 245, 250, 0.12);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(255, 46, 147, 0.28);
+  box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.32);
 }
 
 .cta-form .btn-primary {
@@ -1122,7 +1121,7 @@ button, input, select {
 .step-tab.active {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 4px 12px rgba(255, 46, 147, 0.32);
+  box-shadow: 0 4px 12px rgba(255, 122, 61, 0.32);
 }
 
 .step-panel h3 {

@@ -611,9 +611,9 @@ if (modal) {
     cv.width = 900; cv.height = 1200;
     const ctx = cv.getContext("2d");
     const sunset = ctx.createLinearGradient(0, 0, 900, 0);
-    sunset.addColorStop(0, "#FF2E93");
+    sunset.addColorStop(0, "#FFD166");
     sunset.addColorStop(0.55, "#FF7A3D");
-    sunset.addColorStop(1, "#FFD166");
+    sunset.addColorStop(1, "#B8430E");
     ctx.fillStyle = "#1A0B2E";
     ctx.fillRect(0, 0, 900, 1200);
     ctx.fillStyle = "#2B1055";
@@ -673,7 +673,7 @@ if (modal) {
     ctx.font = "400 20px Arial, sans-serif";
     ctx.fillStyle = "#D9C2E8";
     ctx.fillText(est.nights + " nuits · " + travelers + (travelers > 1 ? " voyageurs" : " voyageur") + " · ~" + est.perPerson + " €/personne · hors vol", 50, 1112);
-    ctx.fillStyle = "#22D3C5";
+    ctx.fillStyle = "#FF7A3D";
     ctx.font = "600 16px Arial, sans-serif";
     ctx.fillText("itinerip.loouis.xyz", 50, 1160);
     cv.toBlob((blob) => {
@@ -1251,7 +1251,7 @@ if (db) {
   const placeholderSrc = (city) =>
     "data:image/svg+xml;utf8," +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160"><rect width="100%" height="100%" fill="#2B1055"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Epilogue, sans-serif" font-size="56" font-weight="600" fill="#FF2E93">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160"><rect width="100%" height="100%" fill="#2B1055"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Epilogue, sans-serif" font-size="56" font-weight="600" fill="#FF7A3D">' +
         city.charAt(0).toUpperCase() +
         '</text></svg>'
     );

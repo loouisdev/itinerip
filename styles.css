@@ -1563,6 +1563,24 @@ button, input, select {
   line-height: 1.6;
 }
 
+/* Fiche complète : section « À prévoir » */
+
+.prep-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.prep-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.prep-list li { margin: 0 0 4px; }
+.prep-list li:last-child { margin-bottom: 0; }
+.prep-list li::marker { color: var(--accent); }
+
 /* ---------- FAQ ---------- */
 
 .faq-list {

@@ -1,4 +1,4 @@
-const CACHE = "itinerip-v50";
+const CACHE = "itinerip-v51";
 const ASSETS = ["/", "/index.html", "/styles.css", "/script.js", "/mentions-legales.html", "/confidentialite.html"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();

@@ -130,7 +130,7 @@ const PLAN_DATA = {
         country: "Belgique",
         badge: "Coup de cœur",
         intro: "Trois jours au cœur de la capitale belge : Grand-Place, art nouveau, bande dessinée, bière et gastronomie.",
-        guide: { hotels: "Où dormir", restos: "Où manger", acts: "À faire" },
+        guide: { hotels: "Où dormir", restos: "Où manger", acts: "À faire", prep: "À prévoir" },
         hotels: [
           { name: "Easyhotel Bruxelles Centre-ville", tier: "Économique", price: 70, priceLabel: "70 à 95 € par nuit", desc: "Emplacement imbattable à deux pas de la rue Neuve et des Galeries Royales Saint-Hubert, à moins de 10 minutes à pied de la Grand-Place. Chambres modernes, propres et minimalistes (environ 14 m²), excellents matelas à mémoire de forme, sans petit-déjeuner sur place ni réfrigérateur. Idéal pour un court séjour où l'on passe la majorité du temps dehors et où l'on veut un pied-à-terre sûr et central au meilleur tarif." },
           { name: "Hôtel nhow Brussels Bloom", tier: "Milieu de gamme · 4 étoiles", price: 100, priceLabel: "100 à 150 € par nuit", desc: "Atmosphère artistique unique : chaque étage et chacune des 305 chambres sont décorés comme une galerie d'art contemporain, avec des fresques peintes à la main. Juste en face du jardin botanique (Le Botanique) et du métro, grandes chambres lumineuses, salle de sport panoramique au 8e étage et buffet petit-déjeuner réputé avec un camion à gaufres belges fraîches. Conseil : demander une chambre en étage élevé ou éloignée des voies de tram de la rue Royale pour un calme absolu." },
@@ -148,6 +148,34 @@ const PLAN_DATA = {
           { name: "Musée de la Bande Dessinée et Parcours BD", price: 14, priceLabel: "environ 14 € par adulte, gratuit avec la Brussels Card", desc: "La Belgique est le berceau de Tintin, des Schtroumpfs, de Spirou et de Lucky Luke. Musée logé dans un édifice Art nouveau signé Victor Horta, et plus de 60 fresques murales BD gratuites à chercher sur les façades du centre-ville. Du mardi au dimanche (10 h à 18 h), environ 14 € par adulte, gratuit avec la Brussels Card." },
           { name: "Parc du Cinquantenaire et Autoworld", price: 18, priceLabel: "parc en accès libre · Autoworld environ 18 € par adulte", desc: "Grand parc symétrique dominé par son Arc de Triomphe, idéal pour une promenade toute l'année. Sous les halles historiques, Autoworld expose plus de 250 véhicules d'époque, voitures royales et modèles de légende. Parc en accès libre ; Autoworld tous les jours (10 h à 17 h en semaine, 18 h le week-end), environ 18 € par adulte." }
         ],
+        prep: [
+          { title: "Santé", items: [
+            "En cas d'urgence, composez le 112 (numéro unique en Belgique et en France).",
+            "Pharmacie de garde : trouvez-la sur pharmacie.be ou au 0903 99 000 (24 h/24) ; en journée, n'importe quelle pharmacie du centre.",
+            "L'eau du robinet est potable partout à Bruxelles (contrôlée par Vivaqua) : inutile d'acheter des bouteilles.",
+            "Carte européenne d'assurance maladie : gratuite, valable 2 ans, à commander auprès de votre mutuelle avant le départ.",
+            "Trousse de base : antidouleur, pansements, solution de réhydratation et vos médicaments habituels avec leur ordonnance."
+          ] },
+          { title: "Transport", items: [
+            "Depuis l'aéroport de Bruxelles-Zaventem : train SNCB direct vers Bruxelles-Central en 18 min environ (prix indicatif 11,60 €, supplément aéroport inclus) ; bus STIB 12/21 vers le quartier européen en 30 à 40 min (environ 7,90 € sans contact).",
+            "Depuis la gare du Midi (Eurostar) : métro 2 ou 6, ou 20 min à pied jusqu'à la Grand-Place.",
+            "Réseau STIB (métro, tram, bus) : ticket 1 voyage à 2,40 € sans contact (plafond 8,50 € par jour), 2,90 € en papier ; pass 1 jour 9,00 € ; Brupass 10 voyages 18,90 € (prix indicatifs 2026).",
+            "Bus de nuit Noctis le vendredi et le samedi soir ; la plupart des sites du centre se visitent à pied."
+          ] },
+          { title: "Sécurité", items: [
+            "Pickpockets dans le métro, à la Grand-Place, au Manneken-Pis et aux gares du Midi, du Nord et Centrale : gardez sac et téléphone devant vous.",
+            "Refusez les bracelets « offerts » et les fausses pétitions autour de la Grand-Place et des Galeries : ne ralentissez pas.",
+            "Carte volée : bloquez-la tout de suite via l'app de votre banque ou Card Stop au 078 170 170 (24 h/24), puis déposez plainte au commissariat ou sur my.police.be.",
+            "La nuit, restez sur les grands axes éclairés ; prudence aux abords des gares du Nord et du Midi et dans les rues peu fréquentées autour d'Anneessens.",
+            "Urgence : 112."
+          ] },
+          { title: "Réservations à faire à l'avance", items: [
+            "Atomium (environ 17 €) et Belgian Beer World (environ 17 à 20 €) : billets datés avec créneau horaire en ligne, à réserver quelques jours avant, plus tôt en vacances scolaires.",
+            "Restaurants très demandés : le Bozar Restaurant se réserve plusieurs semaines à l'avance ; Fin de Siècle et Bia Mara ne prennent pas de réservation, venez tôt.",
+            "Train depuis Paris : Eurostar (ex-Thalys) en 1 h 22, dès 29 € en Standard (prix indicatif) ; billets en vente environ 4 mois à l'avance, réservez 2 à 3 mois avant pour un week-end.",
+            "Si vous enchaînez les musées, achetez la Brussels Card en ligne avant le départ."
+          ] }
+        ],
         days: [
           ["Grand-Place, Galeries et Manneken-Pis", ["Grand-Place, Galeries Royales Saint-Hubert et Manneken-Pis", "Dîner chez Fin de Siècle : carbonnades flamandes ou lapin à la Kriek", "Balade illuminée dans le centre historique"]],
           ["Atomium et Cinquantenaire", ["Visite de l'Atomium et du Design Museum Brussels", "Déjeuner chez Bia Mara : fish & chips revisité", "Parc du Cinquantenaire et musée Autoworld"]],
@@ -158,7 +186,7 @@ const PLAN_DATA = {
         country: "Belgium",
         badge: "Featured",
         intro: "Three days in the heart of the Belgian capital: Grand-Place, Art Nouveau, comic strips, beer and gastronomy.",
-        guide: { hotels: "Where to stay", restos: "Where to eat", acts: "Things to do" },
+        guide: { hotels: "Where to stay", restos: "Where to eat", acts: "Things to do", prep: "Plan ahead" },
         hotels: [
           { name: "Easyhotel Brussels City Centre", tier: "Budget", price: 70, priceLabel: "€70 to €95 per night", desc: "Unbeatable location a few steps from rue Neuve and the Royal Saint-Hubert Galleries, less than 10 minutes on foot from the Grand-Place. Modern, clean and minimalist rooms (about 14 m²), excellent memory-foam mattresses, with no breakfast on site and no fridge. Ideal for a short stay spent mostly outdoors, with a safe and central base at the best price." },
           { name: "nhow Brussels Bloom hotel", tier: "Mid-range · 4 stars", price: 100, priceLabel: "€100 to €150 per night", desc: "A unique artistic atmosphere: each floor and each of the 305 rooms is decorated like a contemporary art gallery, with hand-painted murals. Right opposite the botanical garden (Le Botanique) and the metro, large bright rooms, a panoramic gym on the 8th floor and a famous breakfast buffet with a fresh Belgian waffle cart. Tip: ask for a high-floor room or one away from the tram tracks on rue Royale for total quiet." },
@@ -176,6 +204,34 @@ const PLAN_DATA = {
           { name: "Comic Strip Museum and Comic Book Route", price: 14, priceLabel: "about €14 per adult, free with the Brussels Card", desc: "Belgium is the birthplace of Tintin, the Smurfs, Spirou and Lucky Luke. A museum housed in an Art Nouveau building designed by Victor Horta, plus more than 60 free comic-strip murals to find on walls across the city centre. Tuesday to Sunday (10 am to 6 pm), about €14 per adult, free with the Brussels Card." },
           { name: "Cinquantenaire Park and Autoworld", price: 18, priceLabel: "park free · Autoworld about €18 per adult", desc: "A large symmetrical park dominated by its Triumphal Arch, ideal for a walk all year round. Under the historic halls, Autoworld displays more than 250 vintage vehicles, royal cars and legendary models. Park with free access; Autoworld every day (10 am to 5 pm on weekdays, 6 pm at weekends), about €18 per adult." }
         ],
+        prep: [
+          { title: "Health", items: [
+            "In an emergency, call 112 (the single number in Belgium and France).",
+            "On-duty pharmacy: find it on pharmacie.be or call 0903 99 000 (24/7); during the day, any pharmacy in the centre.",
+            "Tap water is safe to drink everywhere in Brussels (checked by Vivaqua), so skip bottled water.",
+            "European Health Insurance Card: free, valid 2 years, order it from your health insurer before you leave.",
+            "Basic kit: painkillers, plasters, rehydration salts and your usual medicines with their prescription."
+          ] },
+          { title: "Transport", items: [
+            "From Brussels-Zaventem airport: direct SNCB train to Brussels-Central in about 18 min (indicative €11.60, airport supplement included); STIB bus 12/21 to the European Quarter in 30 to 40 min (about €7.90 contactless).",
+            "From Brussels-Midi station (Eurostar): metro lines 2 or 6, or a 20-minute walk to the Grand-Place.",
+            "STIB network (metro, tram, bus): 1 ride €2.40 contactless (capped at €8.50 per day), €2.90 on paper; 1-day pass €9.00; Brupass 10 rides €18.90 (indicative 2026 prices).",
+            "Noctis night buses on Friday and Saturday nights; most central sights are walkable."
+          ] },
+          { title: "Safety", items: [
+            "Pickpockets on the metro, at the Grand-Place, Manneken-Pis and Midi, North and Central stations: keep your bag and phone in front of you.",
+            "Ignore “free” bracelets and fake petitions around the Grand-Place and the Royal Galleries: keep walking.",
+            "Stolen card: block it at once in your bank app or with Card Stop on 078 170 170 (24/7), then report the theft at a police station or on my.police.be.",
+            "At night, stay on well-lit main streets; be careful around North and Midi stations and in quiet streets around Anneessens.",
+            "Emergency: 112."
+          ] },
+          { title: "Book ahead", items: [
+            "Atomium (about €17) and Belgian Beer World (about €17 to €20): dated timed tickets online, book a few days ahead and earlier during school holidays.",
+            "Popular restaurants: book Bozar Restaurant several weeks ahead; Fin de Siècle and Bia Mara take no bookings, come early.",
+            "Train from Paris: Eurostar (formerly Thalys) in 1 h 22, from €29 Standard (indicative); tickets go on sale about 4 months ahead, book 2 to 3 months ahead for a weekend.",
+            "If you plan several museums, buy the Brussels Card online before you leave."
+          ] }
+        ],
         days: [
           ["Grand-Place, galleries and Manneken-Pis", ["Grand-Place, Royal Saint-Hubert Galleries and Manneken-Pis", "Dinner at Fin de Siècle: Flemish beef stew or rabbit with Kriek", "Illuminated walk through the historic centre"]],
           ["Atomium and Cinquantenaire", ["Visit the Atomium and the Design Museum Brussels", "Lunch at Bia Mara: revisited fish & chips", "Cinquantenaire Park and Autoworld museum"]],
@@ -189,7 +245,7 @@ const PLAN_DATA = {
       fr: {
         country: "France",
         intro: "Trois jours dans la capitale française : l'île de la Cité, les grands musées, les jardins et le charme de Montmartre.",
-        guide: { hotels: "Où dormir", restos: "Où manger", acts: "À faire" },
+        guide: { hotels: "Où dormir", restos: "Où manger", acts: "À faire", prep: "À prévoir" },
         hotels: [
           { name: "easyHotel Paris Nord Aubervilliers", tier: "Économique", price: 65, priceLabel: "65 à 100 € par nuit", desc: "Tarif imbattable pour la capitale, juste en face de la station de métro Front Populaire (ligne 12) qui rejoint le centre de Paris en 15 à 20 minutes. Chambres modernes, propres et très compactes (sans réfrigérateur ni bouilloire en chambre, mais avec climatisation et Wi-Fi gratuit), buffet petit-déjeuner disponible en supplément. Idéal pour un budget serré quand on passe ses journées à visiter et qu'on cherche un pied-à-terre fonctionnel relié directement au centre par le métro." },
           { name: "Hôtel Malte - Astotel", tier: "Milieu de gamme · 4 étoiles", price: 220, priceLabel: "220 à 320 € par nuit", desc: "Emplacement exceptionnel dans le 2e arrondissement, à moins de 10 minutes à pied du musée du Louvre, du Palais-Royal et de l'Opéra Garnier. Demeure du 17e siècle pleine de charme avec une cour intérieure paisible, minibar sans alcool réapprovisionné gratuitement chaque jour et goûter offert l'après-midi (valable aussi dans tous les établissements du groupe Astotel à Paris). Conseil : demander une chambre donnant sur la cour intérieure pour un calme absolu en plein cœur de la ville." },
@@ -207,6 +263,35 @@ const PLAN_DATA = {
           { name: "Musée d'Orsay", price: 16, priceLabel: "environ 16 € par adulte", desc: "Ancienne gare monumentale Beaux-Arts au bord de la Seine, avec la plus riche collection de peintures impressionnistes et post-impressionnistes au monde (Monet, Van Gogh, Renoir, Degas). Du mardi au dimanche (9 h 30 à 18 h, nocturne le jeudi jusqu'à 21 h 45), environ 16 € par adulte, sans manquer la vue à travers l'horloge géante du 5e étage." },
           { name: "Jardin du Luxembourg et Quartier Latin", price: 0, priceLabel: "Gratuit · tous les jours du lever au coucher du soleil", desc: "Jardin emblématique de la Rive Gauche autour du Sénat : chaises vertes, bassin octogonal avec ses petits voiliers en bois et fontaine Médicis, à quelques pas du Panthéon et des librairies du Quartier Latin. Accès gratuit tous les jours du lever au coucher du soleil." }
         ],
+        prep: [
+          { title: "Santé", items: [
+            "En cas d'urgence, composez le 112 (numéro unique en France et en Belgique).",
+            "Pharmacie de garde : composez le 3237 ou consultez monpharmacien-idf.fr pour trouver une pharmacie ouverte le soir, la nuit ou le dimanche.",
+            "L'eau du robinet est potable à Paris ; les fontaines publiques permettent aussi de remplir sa gourde gratuitement.",
+            "Carte européenne d'assurance maladie : gratuite, valable 2 ans, à commander sur ameli.fr au moins 2 à 3 semaines avant le départ.",
+            "Trousse de base : antidouleur, pansements, solution de réhydratation et vos médicaments habituels avec leur ordonnance."
+          ] },
+          { title: "Transport", items: [
+            "Depuis Roissy-CDG : RER B jusqu'à Gare du Nord en 25 à 35 min (ticket Paris Région ↔ Aéroports, prix indicatif 14 € en 2026, 14,90 € dès janvier 2027). Depuis Orly : métro 14 jusqu'à Châtelet en 25 min environ, même ticket.",
+            "Depuis la gare du Nord : RER B/D ou métro 4/5 pour rejoindre le centre en une dizaine de minutes (ticket Métro-Train-RER, 2,55 €).",
+            "Réseau RATP (métro, RER, bus) : ticket unitaire 2,55 € en métro/RER et 2,05 € en bus/tram ; le carnet de 10 tickets n'existe plus, chargez plusieurs tickets sur une carte Navigo Easy (2 €).",
+            "Pass journée : forfait Navigo Jour à 12,30 € (toutes zones, hors aéroports), rentable à partir d'environ 5 trajets dans la journée (prix indicatifs 2026).",
+            "Le métro circule jusqu'à environ 1 h du matin ; les bus de nuit Noctilien prennent le relais ensuite."
+          ] },
+          { title: "Sécurité", items: [
+            "Pickpockets dans le métro et autour des grands sites (Louvre, Tour Eiffel, Sacré-Cœur, Champs-Élysées) : gardez sac et téléphone devant vous.",
+            "Refusez les bracelets « offerts » sur les marches du Sacré-Cœur, les fausses pétitions près de Notre-Dame et du Quartier latin, et l'« anneau en or » près de la Tour Eiffel.",
+            "Carte volée : bloquez-la tout de suite via l'app de votre banque ou au 0 892 705 705 (24 h/24, numéro payant), puis déposez plainte au commissariat ou en pré-plainte en ligne.",
+            "La nuit, restez sur les grands axes éclairés ; prudence aux abords des gares du Nord et de l'Est et dans certains secteurs comme Barbès ou Stalingrad.",
+            "Urgence : 112."
+          ] },
+          { title: "Réservations à faire à l'avance", items: [
+            "Louvre : créneau horaire sur ticket.louvre.fr (réservation obligatoire pendant les fêtes, fermé le mardi) ; Musée d'Orsay : créneau horaire exigé, réservez dès que vos dates sont fixées.",
+            "Tour Eiffel : billets datés en ligne, mis en vente environ 60 jours avant ; le sommet part vite en été et pendant les vacances scolaires.",
+            "Restaurants très demandés : Le Cinq et les tables gastronomiques se réservent plusieurs semaines à l'avance ; Bouillon Pigalle ne prend pas de réservation, arrivez avant l'ouverture.",
+            "Train Paris–Bruxelles : Eurostar (ex-Thalys) en 1 h 22, dès 29 € en Standard (prix indicatif) ; réservez 2 à 3 mois à l'avance, les billets sont en vente environ 4 mois avant."
+          ] }
+        ],
         days: [
           ["Paris historique", ["Balade sur l'île de la Cité et visite de Notre-Dame", "Déjeuner dans une brasserie du Quartier latin", "Coucher de soleil sur les quais de Seine"]],
           ["Musées et jardins", ["Matinée au musée du Louvre", "Pause au jardin des Tuileries", "Dîner dans le Marais"]],
@@ -216,7 +301,7 @@ const PLAN_DATA = {
       en: {
         country: "France",
         intro: "Three days in the French capital: Île de la Cité, the great museums, the gardens and the charm of Montmartre.",
-        guide: { hotels: "Where to stay", restos: "Where to eat", acts: "Things to do" },
+        guide: { hotels: "Where to stay", restos: "Where to eat", acts: "Things to do", prep: "Plan ahead" },
         hotels: [
           { name: "easyHotel Paris Nord Aubervilliers", tier: "Budget", price: 65, priceLabel: "€65 to €100 per night", desc: "An unbeatable price for the capital, right opposite the Front Populaire metro station (line 12), which reaches central Paris in 15 to 20 minutes. Modern, clean and very compact rooms (no fridge or kettle in the room, but air conditioning and free Wi-Fi), with a breakfast buffet available at an extra charge. Ideal for a tight budget when you spend your days sightseeing and want a practical base connected directly to the centre by metro." },
           { name: "Hôtel Malte - Astotel", tier: "Mid-range · 4 stars", price: 220, priceLabel: "€220 to €320 per night", desc: "An exceptional location in the 2nd arrondissement, less than 10 minutes on foot from the Louvre museum, the Palais-Royal and the Opéra Garnier. A charming 17th-century residence with a peaceful inner courtyard, a free non-alcoholic minibar refilled daily and a complimentary afternoon snack (also valid in all Astotel group hotels in Paris). Tip: ask for a room overlooking the inner courtyard for total quiet in the heart of the city." },
@@ -233,6 +318,35 @@ const PLAN_DATA = {
           { name: "Montmartre Hill and Sacré-Cœur", price: 0, priceLabel: "Free · every day from 6:30 am to 10:30 pm", desc: "The charm of a Parisian village with its cobbled lanes, the painters of Place du Tertre and a free panoramic view over the rooftops from the basilica forecourt. Free access every day (6:30 am to 10:30 pm); Montmartre funicular with a standard metro ticket to avoid the 222 steps." },
           { name: "Musée d'Orsay", price: 16, priceLabel: "about €16 per adult", desc: "A monumental Beaux-Arts former railway station on the banks of the Seine, with the world's richest collection of Impressionist and Post-Impressionist paintings (Monet, Van Gogh, Renoir, Degas). Tuesday to Sunday (9:30 am to 6 pm, late opening on Thursdays until 9:45 pm), about €16 per adult, and do not miss the view through the giant clock on the 5th floor." },
           { name: "Luxembourg Garden and Latin Quarter", price: 0, priceLabel: "Free · every day from sunrise to sunset", desc: "The emblematic Left Bank garden around the Senate: green chairs, an octagonal basin with small wooden sailboats and the Medici fountain, a few steps from the Panthéon and the Latin Quarter bookshops. Free access every day from sunrise to sunset." }
+        ],
+        prep: [
+          { title: "Health", items: [
+            "In an emergency, call 112 (the single number in France and Belgium).",
+            "On-duty pharmacy: call 3237 or check monpharmacien-idf.fr to find a pharmacy open in the evening, at night or on Sunday.",
+            "Tap water is safe to drink in Paris; public fountains also let you refill your bottle for free.",
+            "European Health Insurance Card: free, valid 2 years, order it on ameli.fr at least 2 to 3 weeks before leaving.",
+            "Basic kit: painkillers, plasters, rehydration salts and your usual medicines with their prescription."
+          ] },
+          { title: "Transport", items: [
+            "From Roissy-CDG: RER B to Gare du Nord in 25 to 35 min (Paris Région ↔ Aéroports ticket, indicative €14 in 2026, €14.90 from January 2027). From Orly: metro line 14 to Châtelet in about 25 min, same ticket.",
+            "From Gare du Nord: RER B/D or metro lines 4/5 reach the centre in about ten minutes (Métro-Train-RER ticket, €2.55).",
+            "RATP network (metro, RER, bus): single ticket €2.55 on metro/RER and €2.05 on bus/tram; the 10-ticket carnet no longer exists, load several tickets onto a Navigo Easy card (€2).",
+            "Day pass: Navigo Jour at €12.30 (all zones, airports excluded), worth it from about 5 rides in a day (indicative 2026 prices).",
+            "The metro runs until about 1 am; Noctilien night buses take over after that."
+          ] },
+          { title: "Safety", items: [
+            "Pickpockets on the metro and around major sights (Louvre, Eiffel Tower, Sacré-Cœur, Champs-Élysées): keep your bag and phone in front of you.",
+            "Ignore “free” bracelets on the Sacré-Cœur steps, fake petitions near Notre-Dame and the Latin Quarter, and the “gold ring” trick near the Eiffel Tower.",
+            "Stolen card: block it at once in your bank app or on 0 892 705 705 (24/7, premium-rate number), then report the theft at a police station or with an online pre-complaint.",
+            "At night, stay on well-lit main streets; be careful around Gare du Nord and Gare de l'Est and in some areas such as Barbès or Stalingrad.",
+            "Emergency: 112."
+          ] },
+          { title: "Book ahead", items: [
+            "Louvre: time slot on ticket.louvre.fr (booking compulsory during the holidays, closed on Tuesdays); Musée d'Orsay: time slot required, book as soon as your dates are set.",
+            "Eiffel Tower: dated tickets online, on sale about 60 days ahead; summit tickets sell out fast in summer and school holidays.",
+            "Popular restaurants: Le Cinq and fine-dining tables book several weeks ahead; Bouillon Pigalle takes no bookings, arrive before opening.",
+            "Paris–Brussels train: Eurostar (formerly Thalys) in 1 h 22, from €29 Standard (indicative); book 2 to 3 months ahead, tickets go on sale about 4 months before."
+          ] }
         ],
         days: [
           ["Historic Paris", ["Walk on the Île de la Cité and visit Notre-Dame", "Lunch in a Latin Quarter brasserie", "Sunset on the banks of the Seine"]],
@@ -407,10 +521,12 @@ const openDetail = (city, trigger) => {
       guideEl.innerHTML = "";
     } else {
       const guideItem = (x) => '<article class="guide-item"><h4>' + x.name + '</h4><p class="guide-meta">' + [x.tier, x.priceLabel].filter(Boolean).join(" · ") + '</p><p>' + x.desc + '</p></article>';
+      const prepItem = (x) => '<article class="guide-item prep-item"><h4>' + x.title + '</h4><ul class="prep-list">' + x.items.map((i) => '<li>' + i + '</li>').join("") + '</ul></article>';
       guideEl.innerHTML =
         '<section class="guide-group"><h3>' + info.guide.hotels + '</h3><div class="guide-list">' + info.hotels.map(guideItem).join("") + '</div></section>' +
         '<section class="guide-group"><h3>' + info.guide.restos + '</h3><div class="guide-list">' + info.restos.map(guideItem).join("") + '</div></section>' +
-        '<section class="guide-group"><h3>' + info.guide.acts + '</h3><div class="guide-list">' + info.acts.map(guideItem).join("") + '</div></section>';
+        '<section class="guide-group"><h3>' + info.guide.acts + '</h3><div class="guide-list">' + info.acts.map(guideItem).join("") + '</div></section>' +
+        (info.prep ? '<section class="guide-group prep-group"><h3>' + info.guide.prep + '</h3><div class="guide-list prep-grid">' + info.prep.map(prepItem).join("") + '</div></section>' : '');
       guideEl.hidden = false;
     }
   }

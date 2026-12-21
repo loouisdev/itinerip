@@ -7,7 +7,7 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 ## Fonctionnalités
 
 - **Destinations** : deux villes en Europe, Bruxelles et Paris, avec pays, continent, tags et prix indicatif par personne pour trois nuits (vol non inclus). Chaque carte ouvre une fiche complète avec un itinéraire jour par jour (3 jours, 3 activités par jour).
-- **Voyages complets de référence — Bruxelles et Paris** : Bruxelles est la première carte de la liste (badge « Coup de cœur », Belgique, 400 €, tags Ville, Gastro et Culture) et Paris la deuxième (France, 541 €, tags Ville, Gastro et Culture). Leur fiche complète, en français et en anglais, présente 3 hôtels (économique, milieu de gamme, luxe), 3 restaurants (petit budget, budget moyen, gastronomie), 5 activités détaillées et un itinéraire Jour 1 à Jour 3. La préparation de voyage propose ces hôtels, restaurants et activités avec leurs vrais prix pour estimer le budget.
+- **Voyages complets de référence — Bruxelles et Paris** : Bruxelles est la première carte de la liste (badge « Coup de cœur », Belgique, 400 €, tags Ville, Gastro et Culture) et Paris la deuxième (France, 541 €, tags Ville, Gastro et Culture). Leur fiche complète, en français et en anglais, présente 3 hôtels (économique, milieu de gamme, luxe), 3 restaurants (petit budget, budget moyen, gastronomie), 5 activités détaillées, un itinéraire Jour 1 à Jour 3 et une section « À prévoir » en quatre cartes (santé, transport, sécurité, réservations à faire à l'avance) avec des repères pratiques et des prix indicatifs. La préparation de voyage propose ces hôtels, restaurants et activités avec leurs vrais prix pour estimer le budget.
 - **Recherche, filtres et tri** : recherche par ville, pays ou continent ; filtres par continent, durée, type de voyage et envie (Ville, Gastro, Culture) ; curseur de budget maximum par personne ; nombre de voyageurs de 1 à 6 avec boutons + et − ; tri par prix ou popularité. Seules les destinations dans le budget sont affichées.
 - **URL partageable** : les filtres, la recherche, le budget et la vue « Mes envies » sont synchronisés avec les paramètres de l'URL (`q`, `continent`, `duree`, `type`, `max`, `envies`).
 - **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
@@ -84,19 +84,20 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v50`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v51`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v51`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v52`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 
 - Les hôtels, restaurants et activités proposés dans l'assistant sont des exemples de démonstration ; aucune disponibilité ni aucun tarif réel n'est vérifié.
+- Les prix, horaires et numéros de la section « À prévoir » sont des repères indicatifs vérifiés fin 2026 ; ils peuvent changer, il faut les confirmer auprès des sites officiels (STIB, RATP, Île-de-France Mobilités, SNCB, Eurostar, musées).
 - Le quiz et le tirage au sort utilisent une formule de score simple sur les tags, le prix, la durée et la saison.
 - Le fichier `.ics` crée des événements d'une journée à partir de la date d'arrivée choisie ; si aucune date n'est saisie, il part de la date du jour.
 - Le bouton de réservation du hero fait défiler la page jusqu'aux destinations.
-- La traduction anglaise ne couvre pas encore les cartes de destination, les filtres ni l'assistant, sauf les fiches complètes de Bruxelles et Paris (hôtels, restaurants, activités et itinéraire) et leurs options de réservation.
+- La traduction anglaise ne couvre pas encore les cartes de destination, les filtres ni l'assistant, sauf les fiches complètes de Bruxelles et Paris (hôtels, restaurants, activités, itinéraire et section « À prévoir ») et leurs options de réservation.
 - Aucun paiement, compte utilisateur ou suivi de commande n'est géré.
 
 ## Licence et crédits

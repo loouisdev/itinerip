@@ -22,7 +22,7 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 - **Filtres par envie** : chips Plage, Montagne, Ville, Gastro, Culture à côté du budget, chaque destination ayant ses tags.
 - **Pages légales séparées** : `mentions-legales.html` et `confidentialite.html`, en français et en anglais, avec le même en-tête, le même pied de page, le même thème clair/sombre et le même bouton de langue. Elles détaillent l'éditeur, l'hébergeur Vercel Inc., la propriété intellectuelle, le stockage local (favoris, comparateur, bagages, date de départ et compte à rebours, notes, langue, thème, voyageurs, derniers choix), l'absence d'envoi vers un serveur, les cookies, les responsabilités, le retour/annulation et le droit belge. La page d'accueil ne garde que les liens du pied de page.
 - **Nom du site** : le nom « Itinerip » est affiché en texte dans l'en-tête et le pied de page, sans image de logo ni favicon.
-- **Apparence** : thème clair ou sombre mémorisé (ou préférence système au premier chargement), palette Vice City (nuit indigo #1A0B2E et #2B1055, rose néon #FF2E93, cyan #22D3C5, orange coucher de soleil #FF7A3D, jaune chaud #FFD166) avec dégradés crépusculaires sur le hero et les titres, polices Fraunces et Epilogue. Les changements de couleur et de thème fondent en douceur (0,35 s), avec un fondu d'opacité pour le dégradé du hero et les titres, et sans transition si `prefers-reduced-motion` est actif.
+- **Apparence** : thème clair ou sombre mémorisé (ou préférence système au premier chargement), palette Vice City (nuit indigo #1A0B2E et #2B1055, rose néon #FF2E93, cyan #22D3C5, orange coucher de soleil #FF7A3D, jaune chaud #FFD166) avec dégradés crépusculaires sur le hero et les titres, polices Fraunces et Epilogue. Les changements de couleur et de thème fondent en douceur (0,35 s), avec un fondu d'opacité pour le dégradé du hero et les titres, et sans transition si `prefers-reduced-motion` est actif. Le dégradé du hero déborde sous la section suivante et finit en transparence sur le fond de base ; les bandeaux, l'appel au contact et le pied de page ont aussi des bords fondus (masques CSS).
 - **Langues** : bascule français/anglais des textes statiques de l'interface (navigation, hero, sections, pied de page). Les cartes, les filtres et l'assistant restent en français.
 - **Accessibilité** : structure sémantique, libellés ARIA, piège de focus dans la fenêtre de préparation, cibles tactiles adaptées et respect des préférences de mouvement réduit.
 - **Hors ligne** : un service worker met en cache le squelette du site pour un affichage hors ligne.
@@ -83,11 +83,11 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v44`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v45`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v45`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v46`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 

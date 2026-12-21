@@ -1,14 +1,14 @@
 # Itinerip
 
-Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.xyz/> : 43 destinations, fiches avec itinéraire jour par jour, recherche avec filtre de budget par personne et nombre de voyageurs, favoris « Mes envies », préparation de voyage en quatre étapes avec lien de partage, FAQ, guides, thème clair/sombre, interface français/anglais et consultation hors ligne.
+Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.xyz/> : deux destinations, Bruxelles et Paris, fiches avec itinéraire jour par jour, recherche avec filtre de budget par personne et nombre de voyageurs, favoris « Mes envies », préparation de voyage en quatre étapes avec lien de partage, FAQ, guides, thème clair/sombre, interface français/anglais et consultation hors ligne.
 
 > Itinerip est une maquette statique. Le site n'a pas de backend, ne traite aucun paiement et n'envoie aucun e-mail. Les plans sont gratuits ; les billets, les hôtels et les transports restent à la charge du voyageur.
 
 ## Fonctionnalités
 
-- **Destinations** : 43 villes réparties sur plusieurs continents, avec pays, continent et prix indicatif par personne pour trois nuits (vol non inclus). Chaque carte ouvre une fiche avec un exemple d'itinéraire jour par jour (3 jours, 3 activités par jour).
+- **Destinations** : deux villes en Europe, Bruxelles et Paris, avec pays, continent, tags et prix indicatif par personne pour trois nuits (vol non inclus). Chaque carte ouvre une fiche complète avec un itinéraire jour par jour (3 jours, 3 activités par jour).
 - **Voyages complets de référence — Bruxelles et Paris** : Bruxelles est la première carte de la liste (badge « Coup de cœur », Belgique, 400 €, tags Ville, Gastro et Culture) et Paris la deuxième (France, 541 €, tags Ville, Gastro et Culture). Leur fiche complète, en français et en anglais, présente 3 hôtels (économique, milieu de gamme, luxe), 3 restaurants (petit budget, budget moyen, gastronomie), 5 activités détaillées et un itinéraire Jour 1 à Jour 3. La préparation de voyage propose ces hôtels, restaurants et activités avec leurs vrais prix pour estimer le budget.
-- **Recherche, filtres et tri** : recherche par ville, pays ou continent ; filtres par continent, durée et type de voyage ; curseur de budget maximum par personne ; nombre de voyageurs de 1 à 6 avec boutons + et − ; tri par prix ou popularité. Seules les destinations dans le budget sont affichées.
+- **Recherche, filtres et tri** : recherche par ville, pays ou continent ; filtres par continent, durée, type de voyage et envie (Ville, Gastro, Culture) ; curseur de budget maximum par personne ; nombre de voyageurs de 1 à 6 avec boutons + et − ; tri par prix ou popularité. Seules les destinations dans le budget sont affichées.
 - **URL partageable** : les filtres, la recherche, le budget et la vue « Mes envies » sont synchronisés avec les paramètres de l'URL (`q`, `continent`, `duree`, `type`, `max`, `envies`).
 - **Favoris « Mes envies »** : le cœur de chaque carte ajoute ou retire la destination, avec conservation dans `localStorage` après rechargement. Le bouton « Mes envies » (filtres et navigation) liste les destinations favorites, avec un message quand la liste est vide.
 - **Préparation de voyage** : assistant en quatre étapes (hôtel, restaurants, activités, récapitulatif) avec étapes débloquées dans l'ordre et nombre de voyageurs. Le budget estimé se recalcule selon les dates, l'hôtel, les restaurants, les activités et les voyageurs. La confirmation permet de télécharger le plan, de copier un lien unique (`#plan=...`), de partager ou d'imprimer. Le lien encode le plan (destination, dates, hôtel, restaurants, activités, voyageurs) dans le fragment de l'URL ; l'ouvrir reconstruit le récapitulatif sans serveur.
@@ -23,7 +23,7 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 - **Filtres par envie** : chips Plage, Montagne, Ville, Gastro, Culture à côté du budget, chaque destination ayant ses tags.
 - **Pages légales séparées** : `mentions-legales.html` et `confidentialite.html`, en français et en anglais, avec le même en-tête, le même pied de page, le même thème clair/sombre et le même bouton de langue. Elles détaillent l'éditeur, l'hébergeur Vercel Inc., la propriété intellectuelle, le stockage local (favoris, comparateur, bagages, date de départ et compte à rebours, notes, langue, thème, voyageurs, derniers choix), l'absence d'envoi vers un serveur, les cookies, les responsabilités, le retour/annulation et le droit belge. La page d'accueil ne garde que les liens du pied de page.
 - **Nom du site** : le nom « Itinerip » est affiché en texte dans l'en-tête et le pied de page, sans image de logo ni favicon.
-- **Apparence** : thème clair ou sombre mémorisé (ou préférence système au premier chargement), palette Vice City (nuit indigo #1A0B2E et #2B1055, rose néon #FF2E93, cyan #22D3C5, orange coucher de soleil #FF7A3D, jaune chaud #FFD166) avec dégradés crépusculaires sur le hero et les titres, polices Fraunces et Epilogue. Les changements de couleur et de thème fondent en douceur (0,35 s), avec un fondu d'opacité pour le dégradé du hero et les titres, et sans transition si `prefers-reduced-motion` est actif. Le dégradé du hero déborde sous la section suivante et finit en transparence sur le fond de base ; les bandeaux, l'appel au contact et le pied de page ont aussi des bords fondus (masques CSS).
+- **Apparence** : thème clair ou sombre mémorisé (ou préférence système au premier chargement), palette Vice City (nuit indigo #1A0B2E et #2B1055, rose néon #FF2E93, cyan #22D3C5, orange coucher de soleil #FF7A3D, jaune chaud #FFD166) avec dégradés crépusculaires sur le hero et les titres, polices Fraunces et Epilogue. Les changements de couleur et de thème fondent en douceur (0,35 s), avec un fondu d'opacité pour le dégradé du hero et les titres, et sans transition si `prefers-reduced-motion` est actif. Le hero, les bandeaux, l'appel au contact et le pied de page gardent des séparations nettes.
 - **Langues** : bascule français/anglais des textes statiques de l'interface (navigation, hero, sections, pied de page). Les cartes, les filtres et l'assistant restent en français.
 - **Accessibilité** : structure sémantique, libellés ARIA, piège de focus dans la fenêtre de préparation, cibles tactiles adaptées et respect des préférences de mouvement réduit.
 - **Hors ligne** : un service worker met en cache le squelette du site pour un affichage hors ligne.
@@ -84,11 +84,11 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v48`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v49`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v49`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v50`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 

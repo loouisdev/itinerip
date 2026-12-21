@@ -93,30 +93,7 @@ const b64urlDecode = (str) => {
 const DEST_DATA = {
   "Europe": {
     "Belgique": ["Bruxelles"],
-    "France": ["Paris", "Lyon", "Nice"],
-    "Italie": ["Rome", "Venise", "Florence"],
-    "Espagne": ["Barcelone", "Madrid", "Séville"]
-  },
-  "Asie": {
-    "Japon": ["Tokyo", "Kyoto", "Osaka"],
-    "Thaïlande": ["Bangkok", "Chiang Mai", "Phuket"],
-    "Vietnam": ["Hanoï", "Ho Chi Minh", "Hoi An"]
-  },
-  "Amérique du Nord": {
-    "Mexique": ["Mexico", "Cancún", "Oaxaca"],
-    "Canada": ["Montréal", "Toronto", "Vancouver"]
-  },
-  "Amérique du Sud": {
-    "Brésil": ["Rio de Janeiro", "São Paulo", "Salvador"]
-  },
-  "Afrique": {
-    "Maroc": ["Marrakech", "Fès", "Casablanca"],
-    "Égypte": ["Le Caire", "Louxor", "Assouan"],
-    "Afrique du Sud": ["Le Cap", "Johannesburg", "Durban"]
-  },
-  "Océanie": {
-    "Australie": ["Sydney", "Melbourne", "Brisbane"],
-    "Nouvelle-Zélande": ["Auckland", "Wellington", "Queenstown"]
+    "France": ["Paris"]
   }
 };
 
@@ -131,270 +108,17 @@ Object.keys(DEST_DATA).forEach((continent) => {
 
 const findDest = (city) => ALL_DESTS.find((d) => d.city === city) || null;
 
-/* Day-by-day example itineraries, one for each destination */
-const ITINERAIRES = {
-  "Paris": [
-    ["Paris historique", ["Balade sur l'île de la Cité et visite de Notre-Dame", "Déjeuner dans une brasserie du Quartier latin", "Coucher de soleil sur les quais de Seine"]],
-    ["Musées et jardins", ["Matinée au musée du Louvre", "Pause au jardin des Tuileries", "Dîner dans le Marais"]],
-    ["Montmartre et panorama", ["Ascension de la butte Montmartre", "Visite du Sacré-Cœur", "Vue sur Paris depuis le parvis"]]
-  ],
-  "Lyon": [
-    ["Vieux Lyon", ["Traversée des traboules du Vieux Lyon", "Déjeuner dans un bouchon lyonnais", "Montée à la basilique de Fourvière"]],
-    ["Presqu'île", ["Balade sur la place Bellecour", "Visite du musée des Confluences", "Dîner sur les quais du Rhône"]],
-    ["Parc et gastronomie", ["Matinée au parc de la Tête d'Or", "Découverte des Halles Paul Bocuse", "Soirée dans la Croix-Rousse"]]
-  ],
-  "Nice": [
-    ["Vieux Nice", ["Marché aux fleurs du cours Saleya", "Balade dans les ruelles du Vieux Nice", "Dîner sur la promenade des Anglais"]],
-    ["Colline et mer", ["Montée au parc du château", "Baignade à la plage du Castel", "Coucher de soleil sur la baie des Anges"]],
-    ["Côte et culture", ["Visite du musée Matisse", "Balade sur la colline de Cimiez", "Excursion à Villefranche-sur-Mer"]]
-  ],
-  "Rome": [
-    ["Rome antique", ["Visite du Colisée", "Balade au Forum romain", "Dîner dans le quartier Monti"]],
-    ["Vatican", ["Matinée aux musées du Vatican", "Visite de la basilique Saint-Pierre", "Promenade sur la place Navone"]],
-    ["Trastevere", ["Fontaine de Trevi et Panthéon", "Déjeuner dans une trattoria du Trastevere", "Balade nocturne sur le Janicule"]]
-  ],
-  "Venise": [
-    ["Grand Canal", ["Traversée en vaporetto sur le Grand Canal", "Visite de la place Saint-Marc", "Dîner près du pont du Rialto"]],
-    ["Dorsoduro", ["Visite de la galerie de l'Accademia", "Balade sur les Zattere", "Apéritif au bord d'un canal calme"]],
-    ["Les îles", ["Excursion à Murano, l'île du verre", "Déjeuner à Burano", "Retour en gondole au coucher du soleil"]]
-  ],
-  "Florence": [
-    ["Le Duomo", ["Montée à la coupole du Duomo", "Visite du Baptistère", "Dîner toscan près de Santa Croce"]],
-    ["Renaissance", ["Matinée à la galerie des Offices", "Balade sur le Ponte Vecchio", "Coucher de soleil au Piazzale Michelangelo"]],
-    ["Oltrarno", ["Marché de San Lorenzo", "Visite du palais Pitti et des jardins de Boboli", "Soirée dans l'Oltrarno"]]
-  ],
-  "Barcelone": [
-    ["Gaudí", ["Visite de la Sagrada Família", "Balade dans le parc Güell", "Dîner dans le quartier de Gràcia"]],
-    ["Quartier gothique", ["Ruelles du quartier gothique", "Visite de la cathédrale", "Tapas sur la Rambla"]],
-    ["Mer et panoramas", ["Matinée à la plage de la Barceloneta", "Déjeuner au marché de la Boqueria", "Soirée aux Bunkers del Carmel"]]
-  ],
-  "Madrid": [
-    ["Centre historique", ["Balade sur la Puerta del Sol", "Visite du musée du Prado", "Tapas dans le quartier de La Latina"]],
-    ["Madrid royal", ["Visite du palais royal", "Promenade dans le parc du Retiro", "Dîner sur la plaza Mayor"]],
-    ["Malasaña", ["Matinée au marché de San Miguel", "Balade dans Malasaña", "Soirée sur la Gran Vía"]]
-  ],
-  "Séville": [
-    ["Alcázar", ["Visite de l'Alcázar", "Balade dans le quartier de Santa Cruz", "Dîner andalou près de la Giralda"]],
-    ["Triana", ["Traversée du pont de Triana", "Découverte de la céramique locale", "Soirée flamenco"]],
-    ["Plaza de España", ["Matinée à la plaza de España", "Balade dans le parc de María Luisa", "Coucher de soleil sur les berges du Guadalquivir"]]
-  ],
-  "Tokyo": [
-    ["Shibuya", ["Traversée de Shibuya", "Balade dans Harajuku", "Vue sur la ville depuis Shibuya Sky"]],
-    ["Asakusa", ["Visite du temple Senso-ji", "Déjeuner de ramen à Asakusa", "Croisière sur la Sumida"]],
-    ["Shinjuku", ["Jardin national de Shinjuku", "Découverte de Golden Gai", "Dîner dans un izakaya"]]
-  ],
-  "Kyoto": [
-    ["Temples de l'est", ["Visite du temple Kiyomizu-dera", "Balade dans Higashiyama", "Dîner dans Gion"]],
-    ["Arashiyama", ["Bambouseraie d'Arashiyama", "Balade au pont Togetsukyo", "Visite du temple Tenryu-ji"]],
-    ["Fushimi", ["Matinée au sanctuaire Fushimi Inari", "Dégustation de thé à Uji", "Promenade sur la rivière Kamo"]]
-  ],
-  "Osaka": [
-    ["Dotonbori", ["Balade sur Dotonbori", "Dégustation de takoyaki", "Vue nocturne sur la rivière"]],
-    ["Le château", ["Visite du château d'Osaka", "Pause dans le parc", "Dîner à Shinsekai"]],
-    ["Kuromon", ["Marché de Kuromon", "Visite du temple Shitenno-ji", "Soirée à Umeda"]]
-  ],
-  "Bangkok": [
-    ["Les temples", ["Visite du Grand Palais", "Découverte du temple Wat Pho", "Coucher de soleil au Wat Arun"]],
-    ["Les marchés", ["Matinée au marché de Chatuchak", "Déjeuner de street food", "Balade sur Khao San Road"]],
-    ["Le fleuve", ["Croisière sur le Chao Phraya", "Visite du quartier chinois", "Dîner en rooftop"]]
-  ],
-  "Chiang Mai": [
-    ["Vieille ville", ["Visite du temple Wat Phra Singh", "Balade dans la vieille ville", "Dîner au marché de nuit"]],
-    ["Montagne", ["Excursion au temple Doi Suthep", "Balade dans la jungle", "Soirée à Nimman"]],
-    ["Éléphants", ["Matinée dans un sanctuaire d'éléphants", "Déjeuner local", "Détente dans un café de la vieille ville"]]
-  ],
-  "Phuket": [
-    ["Vieille ville", ["Balade dans la vieille ville sino-portugaise", "Déjeuner local", "Coucher de soleil à Promthep Cape"]],
-    ["Les plages", ["Matinée à Kata Beach", "Déjeuner en bord de mer", "Snorkeling à Koh Hey"]],
-    ["La baie", ["Excursion en bateau dans la baie de Phang Nga", "Visite de Koh Panyee", "Dîner à Patong"]]
-  ],
-  "Hanoï": [
-    ["Vieille ville", ["Balade autour du lac Hoan Kiem", "Découverte du quartier des 36 corporations", "Dîner de pho"]],
-    ["Culture", ["Visite du mausolée de Ho Chi Minh", "Temple de la Littérature", "Spectacle de marionnettes sur l'eau"]],
-    ["Baie d'Ha Long", ["Excursion à la baie d'Ha Long", "Déjeuner sur un bateau", "Retour en fin de journée"]]
-  ],
-  "Ho Chi Minh": [
-    ["Centre", ["Visite du palais de la Réunification", "Balade sur la rue Dong Khoi", "Dîner dans le quartier 1"]],
-    ["Histoire", ["Musée des vestiges de la guerre", "Marché Ben Thanh", "Soirée sur le toit d'un immeuble"]],
-    ["Delta du Mékong", ["Excursion dans le delta du Mékong", "Balade en barque", "Dégustation de fruits tropicaux"]]
-  ],
-  "Hoi An": [
-    ["Vieille ville", ["Balade dans la vieille ville", "Traversée du pont japonais", "Lampions sur la rivière Thu Bon"]],
-    ["Artisanat", ["Visite d'un atelier de tailleurs", "Découverte des lanternes", "Cours de cuisine vietnamienne"]],
-    ["Plage et rizières", ["Matinée à la plage d'An Bang", "Déjeuner de cao lau", "Vélo dans les rizières"]]
-  ],
-  "Mexico": [
-    ["Centre historique", ["Balade sur le Zócalo", "Visite du Templo Mayor", "Dîner dans le centre historique"]],
-    ["Chapultepec", ["Musée national d'anthropologie", "Balade dans le parc de Chapultepec", "Soirée à Roma Norte"]],
-    ["Xochimilco", ["Balade en trajinera à Xochimilco", "Déjeuner de tacos", "Visite de la maison de Frida Kahlo"]]
-  ],
-  "Cancún": [
-    ["Plage", ["Matinée à la plage de Cancún", "Déjeuner de poisson grillé", "Coucher de soleil sur la lagune"]],
-    ["Monde maya", ["Visite de Chichén Itzá", "Baignade dans un cénote", "Dîner à Valladolid"]],
-    ["Isla Mujeres", ["Ferry pour Isla Mujeres", "Snorkeling dans le récif", "Balade dans le centre-ville"]]
-  ],
-  "Oaxaca": [
-    ["Centre", ["Balade sur le Zócalo", "Visite du marché Benito Juárez", "Dîner de mole oaxaqueño"]],
-    ["Monte Albán", ["Visite de Monte Albán", "Découverte de la vallée", "Soirée dans une mezcalería"]],
-    ["Artisanat", ["Ateliers de céramique de San Bartolo", "Découverte des textiles", "Excursion à Hierve el Agua"]]
-  ],
-  "Montréal": [
-    ["Vieux-Montréal", ["Balade dans le Vieux-Montréal", "Visite de la basilique Notre-Dame", "Dîner sur la place Jacques-Cartier"]],
-    ["Mont-Royal", ["Montée au mont Royal", "Balade dans le Plateau", "Dîner de poutine"]],
-    ["Les quartiers", ["Marché Jean-Talon", "Balade dans le Mile End", "Soirée dans le quartier des spectacles"]]
-  ],
-  "Toronto": [
-    ["Le centre", ["Vue depuis la tour CN", "Visite du musée royal de l'Ontario", "Dîner au quartier des divertissements"]],
-    ["Les quartiers", ["Balade dans Kensington Market", "Découverte de Distillery District", "Soirée à Queen West"]],
-    ["Les îles", ["Ferry pour les îles de Toronto", "Pique-nique face à la skyline", "Balade au bord du lac Ontario"]]
-  ],
-  "Vancouver": [
-    ["La ville", ["Balade dans Stanley Park", "Visite de Granville Island", "Dîner à Gastown"]],
-    ["La nature", ["Excursion au mont Grouse", "Balade dans la forêt", "Vue sur la baie"]],
-    ["L'océan", ["Matinée à Kitsilano Beach", "Déjeuner de saumon", "Balade au pont suspendu de Capilano"]]
-  ],
-  "Rio de Janeiro": [
-    ["Les plages", ["Matinée à Copacabana", "Balade sur la plage d'Ipanema", "Coucher de soleil au Pain de Sucre"]],
-    ["Corcovado", ["Montée au Christ Rédempteur", "Visite de la forêt de Tijuca", "Dîner à Santa Teresa"]],
-    ["Le centre", ["Balade dans le centre historique", "Escalier Selarón", "Soirée à Lapa"]]
-  ],
-  "São Paulo": [
-    ["Le centre", ["Visite du marché municipal", "Balade sur l'avenue Paulista", "Dîner dans le quartier italien"]],
-    ["Culture", ["Musée d'art de São Paulo", "Parc Ibirapuera", "Soirée à Vila Madalena"]],
-    ["Gastronomie", ["Marché de Pinheiros", "Dégustation de café", "Dîner dans un restaurant brésilien"]]
-  ],
-  "Salvador": [
-    ["Pelourinho", ["Balade dans le Pelourinho", "Visite de l'église du Bonfim", "Dîner de moqueca"]],
-    ["La mer", ["Matinée à la plage de Porto da Barra", "Déjeuner de acarajé", "Coucher de soleil au phare de Barra"]],
-    ["Culture afro-brésilienne", ["Découverte de la capoeira", "Atelier de percussions", "Soirée de samba"]]
-  ],
-  "Marrakech": [
-    ["La médina", ["Balade dans la médina", "Visite des souks", "Dîner sur la place Jemaa el-Fna"]],
-    ["Les jardins", ["Visite du jardin Majorelle", "Palais de la Bahia", "Dîner dans la kasbah"]],
-    ["Vallée de l'Ourika", ["Excursion dans la vallée de l'Ourika", "Déjeuner berbère", "Détente dans un riad"]]
-  ],
-  "Fès": [
-    ["La médina", ["Entrée dans la médina de Fès el-Bali", "Visite des tanneries", "Dîner dans un riad"]],
-    ["Artisanat", ["Ateliers de zellige", "Découverte des souks", "Panorama depuis les tombeaux des Mérinides"]],
-    ["Culture", ["Visite de la médersa Bou Inania", "Palais royal", "Dégustation de thé à la menthe"]]
-  ],
-  "Casablanca": [
-    ["La mosquée", ["Visite de la mosquée Hassan II", "Balade sur la corniche", "Dîner de poisson"]],
-    ["La ville", ["Quartier Art déco", "Marché central", "Soirée à la marina"]],
-    ["Rabat", ["Journée à Rabat", "Visite de la tour Hassan", "Retour en fin de journée"]]
-  ],
-  "Le Caire": [
-    ["Les pyramides", ["Visite des pyramides de Gizeh", "Découverte du Sphinx", "Dîner face au Nil"]],
-    ["Le musée", ["Visite du musée égyptien", "Balade dans le vieux Caire", "Marché Khan el-Khalili"]],
-    ["Le Caire islamique", ["Visite de la citadelle de Saladin", "Mosquée Mohammed Ali", "Promenade sur le Nil en felouque"]]
-  ],
-  "Louxor": [
-    ["Rive ouest", ["Visite de la vallée des Rois", "Temple d'Hatchepsout", "Colosses de Memnon"]],
-    ["Rive est", ["Temple de Louxor", "Temple de Karnak", "Balade sur le Nil"]],
-    ["Le fleuve", ["Matinée en felouque", "Découverte des villages nubiens", "Coucher de soleil sur le fleuve"]]
-  ],
-  "Assouan": [
-    ["Le Nil", ["Balade en felouque", "Visite de l'île Éléphantine", "Dîner sur la corniche"]],
-    ["Les temples", ["Visite du temple de Philae", "Haut barrage d'Assouan", "Soirée au marché"]],
-    ["La Nubie", ["Excursion dans un village nubien", "Déjeuner local", "Baignade dans le Nil"]]
-  ],
-  "Le Cap": [
-    ["Table Mountain", ["Montée à Table Mountain", "Balade dans les jardins de Kirstenbosch", "Dîner au Waterfront"]],
-    ["La péninsule", ["Route de Chapman's Peak", "Plage de Boulders et pingouins", "Cap de Bonne-Espérance"]],
-    ["La ville", ["Quartier coloré de Bo-Kaap", "Musée District Six", "Dégustation de vins à Stellenbosch"]]
-  ],
-  "Johannesburg": [
-    ["Histoire", ["Visite de Soweto", "Musée de l'Apartheid", "Dîner à Maboneng"]],
-    ["La ville", ["Quartier de Sandton", "Marché de Neighbourgoods", "Soirée à Braamfontein"]],
-    ["Nature", ["Excursion au Cradle of Humankind", "Balade dans la réserve", "Dîner dans un restaurant local"]]
-  ],
-  "Durban": [
-    ["Front de mer", ["Balade sur la promenade de Golden Mile", "Plage de uShaka", "Dîner de curry bunny"]],
-    ["Culture", ["Marché Victoria", "Quartier indien", "Soirée sur la Florida Road"]],
-    ["Drakensberg", ["Excursion dans les Drakensberg", "Balade dans la vallée", "Retour en fin de journée"]]
-  ],
-  "Sydney": [
-    ["Le port", ["Visite de l'Opéra de Sydney", "Balade sur le Harbour Bridge", "Dîner à The Rocks"]],
-    ["Les plages", ["Matinée à Bondi Beach", "Balade côtière vers Coogee", "Dîner à Surry Hills"]],
-    ["Blue Mountains", ["Excursion dans les Blue Mountains", "Balade aux Trois Sœurs", "Retour en fin de journée"]]
-  ],
-  "Melbourne": [
-    ["Le centre", ["Balade dans les ruelles de Melbourne", "Marché Queen Victoria", "Dîner sur la Yarra"]],
-    ["Culture", ["Visite de la National Gallery of Victoria", "Jardin botanique", "Soirée à Fitzroy"]],
-    ["Great Ocean Road", ["Départ sur la Great Ocean Road", "Arrêt aux Douze Apôtres", "Retour en fin de journée"]]
-  ],
-  "Brisbane": [
-    ["Le centre", ["Balade sur South Bank", "Visite du musée du Queensland", "Dîner au bord du fleuve"]],
-    ["La nature", ["Excursion au Lone Pine Koala Sanctuary", "Balade dans les jardins botaniques", "Soirée à Fortitude Valley"]],
-    ["La baie", ["Ferry pour Moreton Island", "Snorkeling", "Coucher de soleil sur la baie"]]
-  ],
-  "Auckland": [
-    ["La ville", ["Montée à la Sky Tower", "Balade au Viaduc Harbour", "Dîner à Ponsonby"]],
-    ["Waiheke Island", ["Ferry pour Waiheke Island", "Dégustation de vins", "Balade sur les plages"]],
-    ["La nature", ["Excursion au mont Eden", "Plage de Piha", "Balade dans la forêt de Waitakere"]]
-  ],
-  "Wellington": [
-    ["Le centre", ["Visite de Te Papa, musée national", "Balade sur le front de mer", "Dîner à Cuba Street"]],
-    ["La nature", ["Montée au mont Victoria", "Jardin botanique", "Vue sur la baie"]],
-    ["Wairarapa", ["Traversée vers la péninsule de Wairarapa", "Dégustation de vins", "Retour en fin de journée"]]
-  ],
-  "Queenstown": [
-    ["Le lac", ["Balade au bord du lac Wakatipu", "Croisière sur le TSS Earnslaw", "Dîner en ville"]],
-    ["Aventure", ["Jet boat sur la Shotover", "Skyline et luge", "Soirée à Arrowtown"]],
-    ["Milford Sound", ["Excursion à Milford Sound", "Croisière dans le fjord", "Retour en fin de journée"]]
-  ]
-};
+/* Les itinéraires jour par jour sont dans PLAN_DATA (Bruxelles et Paris). */
 
 /* ===== Envies, coordonnées et données des nouvelles fonctions ===== */
-const ENVIES = ["plage", "montagne", "ville", "gastro", "culture"];
+const ENVIES = ["ville", "gastro", "culture"];
 const ENVIE_LABELS = {
-  fr: { plage: "Plage", montagne: "Montagne", ville: "Ville", gastro: "Gastro", culture: "Culture" },
-  en: { plage: "Beach", montagne: "Mountain", ville: "City", gastro: "Food", culture: "Culture" }
+  fr: { ville: "Ville", gastro: "Gastro", culture: "Culture" },
+  en: { ville: "City", gastro: "Food", culture: "Culture" }
 };
 const TAG_DATA = {
   "Bruxelles": ["ville", "gastro", "culture"],
-  "Paris": ["ville", "culture", "gastro"],
-  "Lyon": ["ville", "gastro", "culture"],
-  "Nice": ["plage", "ville", "gastro"],
-  "Rome": ["ville", "culture", "gastro"],
-  "Venise": ["culture", "ville"],
-  "Florence": ["culture", "ville", "gastro"],
-  "Barcelone": ["plage", "ville", "gastro", "culture"],
-  "Madrid": ["ville", "culture", "gastro"],
-  "Séville": ["culture", "ville", "gastro"],
-  "Tokyo": ["ville", "gastro", "culture"],
-  "Kyoto": ["culture", "ville", "gastro"],
-  "Osaka": ["ville", "gastro"],
-  "Bangkok": ["ville", "gastro", "culture"],
-  "Chiang Mai": ["montagne", "culture", "gastro"],
-  "Phuket": ["plage", "gastro"],
-  "Hanoï": ["ville", "culture", "gastro"],
-  "Ho Chi Minh": ["ville", "culture", "gastro"],
-  "Hoi An": ["plage", "culture", "gastro"],
-  "Mexico": ["ville", "culture", "gastro"],
-  "Cancún": ["plage"],
-  "Oaxaca": ["culture", "gastro"],
-  "Montréal": ["ville", "culture", "gastro"],
-  "Toronto": ["ville", "culture"],
-  "Vancouver": ["montagne", "ville", "plage"],
-  "Rio de Janeiro": ["plage", "ville", "culture"],
-  "São Paulo": ["ville", "gastro", "culture"],
-  "Salvador": ["plage", "culture", "gastro"],
-  "Marrakech": ["ville", "culture", "gastro"],
-  "Fès": ["culture", "ville", "gastro"],
-  "Casablanca": ["ville", "plage", "culture"],
-  "Le Caire": ["culture", "ville"],
-  "Louxor": ["culture"],
-  "Assouan": ["culture", "montagne"],
-  "Le Cap": ["montagne", "plage", "gastro"],
-  "Johannesburg": ["ville", "culture"],
-  "Durban": ["plage", "ville"],
-  "Sydney": ["plage", "ville", "culture"],
-  "Melbourne": ["ville", "culture", "gastro"],
-  "Brisbane": ["plage", "ville"],
-  "Auckland": ["ville", "plage", "montagne"],
-  "Wellington": ["ville", "culture", "gastro"],
-  "Queenstown": ["montagne", "plage"]
+  "Paris": ["ville", "culture", "gastro"]
 };
 const tagsOf = (city) => TAG_DATA[city] || [];
 
@@ -528,7 +252,7 @@ const planLangOf = (city) => {
 };
 const itineraryFor = (city) => {
   const p = planLangOf(city);
-  return (p && p.days) || ITINERAIRES[city] || [];
+  return (p && p.days) || [];
 };
 const countryLabel = (d) => {
   const p = planLangOf(d.city);
@@ -636,7 +360,7 @@ const saveNote = (city, text) => {
 };
 
 const destCountEl = document.getElementById("destCount");
-if (destCountEl) destCountEl.textContent = ALL_DESTS.length + "+";
+if (destCountEl) destCountEl.textContent = String(ALL_DESTS.length);
 
 /* ===== Destination detail modal ===== */
 const detailModal = document.getElementById("detailModal");
@@ -1375,7 +1099,7 @@ if (db) {
   const durationOptions = ["Tous", "Court", "Moyen", "Long"];
   let activeDuration = "Tous";
   const durationTier = (price) => (price < 500 ? "Court" : price < 650 ? "Moyen" : "Long");
-  const typeOptions = ["Tous", "Culture", "Plage", "Aventure"];
+  const typeOptions = ["Tous", "Culture"];
   let activeType = "Tous";
   let maxBudget = 750;
   let showFavorites = false;
@@ -1394,14 +1118,13 @@ if (db) {
     if (p.get("envies") === "1") showFavorites = true;
     if (p.get("envie")) p.get("envie").split(",").forEach((t) => { if (ENVIES.includes(t)) activeTags.add(t); });
   } catch (e) {}
+  if (!continents.includes(activeFilter)) activeFilter = "Tous";
+  if (!durationOptions.includes(activeDuration)) activeDuration = "Tous";
+  if (!typeOptions.includes(activeType)) activeType = "Tous";
   const typeFor = (continent) => (continent === "Europe" ? "Culture" : continent === "Amérique du Nord" || continent === "Amérique du Sud" || continent === "Océanie" ? "Plage" : "Aventure");
   const cityImages = {};
   let favorites = favRef.set;
-  const CITY_IMAGE_FALLBACK = {
-    "Phuket": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Phuket_Aerial.jpg/330px-Phuket_Aerial.jpg",
-    "Oaxaca": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Oaxaqa_%2841%29.jpg/330px-Oaxaqa_%2841%29.jpg",
-    "Queenstown": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Queenstown_1_%288168013172%29.jpg/330px-Queenstown_1_%288168013172%29.jpg"
-  };
+  const CITY_IMAGE_FALLBACK = {};
 
   const updateBudgetLabel = () => {
     if (budgetEl) budgetEl.value = String(maxBudget);
@@ -1577,8 +1300,8 @@ if (db) {
     });
     window.__filteredDests = filtered.slice();
     const featuredSet = new Set(["Bruxelles"]);
-    const popularSet = new Set(["Paris", "Tokyo", "Rio de Janeiro", "Marrakech"]);
-    const nouveauSet = new Set(["Hoi An", "Queenstown", "Oaxaca", "Assouan"]);
+    const popularSet = new Set(["Paris"]);
+    const nouveauSet = new Set();
     const mode = sortEl ? sortEl.value : "default";
     if (mode === "price-asc") filtered.sort((a, b) => priceOf(a.city) - priceOf(b.city));
     else if (mode === "price-desc") filtered.sort((a, b) => priceOf(b.city) - priceOf(a.city));
@@ -1765,12 +1488,12 @@ if (db) {
   const quizData = () => {
     const en = document.documentElement.lang === "en";
     return en ? [
-      { key: "envie", question: "What mood are you dreaming of?", options: [["plage", "Beach & relaxation"], ["montagne", "Mountains & fresh air"], ["ville", "City & energy"], ["gastro", "Food & gastronomy"], ["culture", "Culture & history"]] },
+      { key: "envie", question: "What mood are you dreaming of?", options: [["ville", "City & energy"], ["gastro", "Food & gastronomy"], ["culture", "Culture & history"]] },
       { key: "budget", question: "Max budget per person (3 nights, flights excluded)?", options: [["450", "Up to €450"], ["550", "Up to €550"], ["650", "Up to €650"], ["750", "Up to €750"]] },
       { key: "duree", question: "How long do you want to go?", options: [["Court", "A long weekend (3 days)"], ["Moyen", "One week"], ["Long", "Two weeks or more"]] },
       { key: "saison", question: "When do you want to travel?", options: [["printemps", "Spring"], ["ete", "Summer"], ["automne", "Autumn"], ["hiver", "Winter"]] }
     ] : [
-      { key: "envie", question: "Quelle ambiance te fait rêver ?", options: [["plage", "Plage & farniente"], ["montagne", "Montagne & grand air"], ["ville", "Ville & énergie"], ["gastro", "Gastronomie"], ["culture", "Culture & histoire"]] },
+      { key: "envie", question: "Quelle ambiance te fait rêver ?", options: [["ville", "Ville & énergie"], ["gastro", "Gastronomie"], ["culture", "Culture & histoire"]] },
       { key: "budget", question: "Quel budget max par personne (3 nuits, hors vol) ?", options: [["450", "Jusqu'à 450 €"], ["550", "Jusqu'à 550 €"], ["650", "Jusqu'à 650 €"], ["750", "Jusqu'à 750 €"]] },
       { key: "duree", question: "Combien de temps veux-tu partir ?", options: [["Court", "Un long week-end (3 jours)"], ["Moyen", "Une semaine"], ["Long", "Deux semaines et plus"]] },
       { key: "saison", question: "Quand veux-tu partir ?", options: [["printemps", "Printemps"], ["ete", "Été"], ["automne", "Automne"], ["hiver", "Hiver"]] }

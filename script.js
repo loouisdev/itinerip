@@ -385,22 +385,6 @@ const TAG_DATA = {
   "Queenstown": ["montagne", "plage"]
 };
 const tagsOf = (city) => TAG_DATA[city] || [];
-const CITY_COORDS = {
-  "Paris": [48.86, 2.35], "Lyon": [45.76, 4.84], "Nice": [43.70, 7.27],
-  "Rome": [41.90, 12.50], "Venise": [45.44, 12.32], "Florence": [43.77, 11.25],
-  "Barcelone": [41.39, 2.17], "Madrid": [40.42, -3.70], "Séville": [37.39, -5.98],
-  "Tokyo": [35.68, 139.69], "Kyoto": [35.01, 135.77], "Osaka": [34.69, 135.50],
-  "Bangkok": [13.76, 100.50], "Chiang Mai": [18.79, 98.98], "Phuket": [7.88, 98.39],
-  "Hanoï": [21.03, 105.85], "Ho Chi Minh": [10.82, 106.63], "Hoi An": [15.88, 108.34],
-  "Mexico": [19.43, -99.13], "Cancún": [21.16, -86.85], "Oaxaca": [17.07, -96.72],
-  "Montréal": [45.50, -73.57], "Toronto": [43.65, -79.38], "Vancouver": [49.28, -123.12],
-  "Rio de Janeiro": [-22.91, -43.17], "São Paulo": [-23.55, -46.63], "Salvador": [-12.97, -38.50],
-  "Marrakech": [31.63, -8.00], "Fès": [34.03, -5.00], "Casablanca": [33.57, -7.59],
-  "Le Caire": [30.04, 31.24], "Louxor": [25.69, 32.64], "Assouan": [24.09, 32.90],
-  "Le Cap": [-33.92, 18.42], "Johannesburg": [-26.20, 28.05], "Durban": [-29.86, 31.02],
-  "Sydney": [-33.87, 151.21], "Melbourne": [-37.81, 144.96], "Brisbane": [-27.47, 153.03],
-  "Auckland": [-36.85, 174.76], "Wellington": [-41.29, 174.78], "Queenstown": [-45.03, 168.66]
-};
 const SEASON_CONTINENTS = {
   hiver: ["Afrique", "Océanie", "Amérique du Sud", "Asie"],
   printemps: ["Europe", "Asie"],
@@ -1570,65 +1554,6 @@ if (db) {
   window.__syncTravelerOutputs?.();
 }
 
-/* ===== Carte SVG stylisée ===== */
-(function initMap() {
-  const svg = document.getElementById("worldMap");
-  if (!svg) return;
-  const conts = [
-    "M 40,70 C 90,40 190,45 230,70 L 235,120 C 220,150 190,170 170,200 L 120,175 C 90,150 60,120 40,70 Z",
-    "M 210,215 C 240,205 275,225 280,260 C 285,300 260,350 235,375 C 220,340 205,300 205,260 C 205,240 200,225 210,215 Z",
-    "M 390,60 C 420,50 460,55 470,75 C 480,100 460,120 440,130 L 420,145 C 400,140 385,120 380,100 C 378,80 380,68 390,60 Z",
-    "M 400,150 C 440,135 490,150 505,180 C 520,220 510,270 480,320 C 460,350 440,345 425,310 C 405,270 390,220 392,185 Z",
-    "M 480,50 C 560,35 680,45 735,75 C 760,100 740,140 700,150 C 660,165 600,160 560,175 C 530,175 510,155 500,130 C 480,110 465,80 480,50 Z",
-    "M 650,270 C 690,260 730,275 735,305 C 735,335 705,350 675,345 C 650,335 635,305 650,270 Z",
-    "M 738,352 C 746,346 754,352 752,364 C 750,374 740,374 736,364 Z"
-  ];
-  const proj = (lat, lon) => [((lon + 180) / 360) * 800, ((90 - lat) / 180) * 400];
-  // Place the points, then spread close neighbours so that every point stays clickable.
-  const placed = ALL_DESTS.map((d) => {
-    const c = CITY_COORDS[d.city] || [0, 0];
-    const [x, y] = proj(c[0], c[1]);
-    return { d, x, y };
-  });
-  const MIN_DIST = 14;
-  for (let iter = 0; iter < 80; iter++) {
-    for (let i = 0; i < placed.length; i++) {
-      for (let j = i + 1; j < placed.length; j++) {
-        const a = placed[i], b = placed[j];
-        let dx = b.x - a.x, dy = b.y - a.y;
-        let dist = Math.hypot(dx, dy);
-        if (dist >= MIN_DIST) continue;
-        if (dist < 0.01) { dx = 1; dy = 0; dist = 1; }
-        const push = (MIN_DIST - dist) / 2;
-        const ux = dx / dist, uy = dy / dist;
-        a.x -= ux * push; a.y -= uy * push;
-        b.x += ux * push; b.y += uy * push;
-      }
-    }
-  }
-  placed.forEach((p) => { p.x = Math.max(14, Math.min(786, p.x)); p.y = Math.max(14, Math.min(386, p.y)); });
-  let html = '<rect x="0" y="0" width="800" height="400" rx="24" class="map-sea"/>';
-  html += conts.map((d) => '<path d="' + d + '" class="map-land"/>').join("");
-  html += '<g class="map-pins">';
-  placed.forEach((p) => {
-    const d = p.d;
-    const x = p.x, y = p.y;
-    html += '<g class="map-pin" data-city="' + d.city + '" tabindex="0" role="button" aria-label="' + d.city + ' — ' + d.country + '">' +
-      '<circle class="map-hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8"/>' +
-      '<circle class="map-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"/>' +
-      '<text class="map-label" x="' + (x + 8).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '">' + d.city + '</text>' +
-      '</g>';
-  });
-  html += "</g>";
-  svg.innerHTML = html;
-  svg.querySelectorAll(".map-pin").forEach((pin) => {
-    pin.addEventListener("click", () => openDetail(pin.dataset.city, pin));
-    pin.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(pin.dataset.city, pin); }
-    });
-  });
-})();
-
 /* ===== Quiz : quelle destination pour toi ? ===== */
 (function initQuiz() {
   const qm = document.getElementById("quizModal");
@@ -1954,8 +1879,6 @@ const translations = {
     rouletteBtn: "Tirage au sort",
     rouletteTitle: "Tirage au sort",
     rouletteHint: "Une destination au hasard parmi celles qui correspondent à vos filtres.",
-    mapTitle: "Carte des destinations",
-    mapSub: "Un point par destination : cliquez pour ouvrir sa fiche et son itinéraire.",
     packingTitle: "Checklist bagages",
     departureLabel: "Date de départ",
     notesTitle: "Ma note de voyage",
@@ -2044,8 +1967,6 @@ const translations = {
     rouletteBtn: "Random pick",
     rouletteTitle: "Random pick",
     rouletteHint: "A random destination among those that match your filters.",
-    mapTitle: "Destinations map",
-    mapSub: "One dot per destination: click to open its sheet and itinerary.",
     packingTitle: "Packing checklist",
     departureLabel: "Departure date",
     notesTitle: "My travel note",

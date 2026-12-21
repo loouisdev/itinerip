@@ -16,7 +16,6 @@ Site vitrine statique de plans de voyage, en ligne sur <https://itinerip.loouis.
 - **Checklist bagages et compte à rebours** : liste d'objets générée selon les tags de la destination et la durée du séjour, cochable et sauvegardée par destination ; compte à rebours J-X basé sur la date de départ.
 - **Répartition du budget** : barres CSS par poste (hôtel, restaurants, activités) avec montant total et montant par jour, mises à jour avec les choix.
 - **Exports** : image PNG du récapitulatif dessinée sur un canvas, fichier calendrier `.ics` avec une étape par jour (sans librairie externe).
-- **Carte SVG** : carte stylisée dessinée en SVG inline, un point cliquable par destination qui ouvre sa fiche.
 - **Comparateur** : 2 destinations ou plus comparées côte à côte (prix, durée, activités, catégories).
 - **Tirage au sort** : destination choisie au hasard parmi les destinations qui correspondent aux filtres actifs, avec animation CSS.
 - **Notes de voyage** : note personnelle enregistrée par destination dans le navigateur.
@@ -44,7 +43,7 @@ Le service worker ne s'active que sur `localhost` ou en HTTPS. Sans serveur HTTP
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Page d'accueil : en-tête, hero, destinations, assistant, carte, sections de contenu, FAQ, guides, contact et pied de page. Contient aussi le sprite SVG des icônes. |
+| `index.html` | Page d'accueil : en-tête, hero, destinations, assistant, sections de contenu, FAQ, guides, contact et pied de page. Contient aussi le sprite SVG des icônes. |
 | `mentions-legales.html` | Page des mentions légales (FR/EN) : éditeur, hébergeur, propriété intellectuelle, stockage local, cookies, responsabilités, retour/annulation, droit belge. |
 | `confidentialite.html` | Politique de confidentialité (FR/EN) : données enregistrées dans le navigateur, absence de serveur et de cookies de suivi, email via le client mail, comment vider le stockage du site. |
 | `sitemap.xml` | Plan du site : accueil, mentions légales et confidentialité. |
@@ -84,16 +83,16 @@ Effacer les données du site dans le navigateur remet ces préférences à zéro
 
 ## Mode hors ligne et mises à jour
 
-`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v42`, puis sert ces fichiers en priorité depuis le cache.
+`sw.js` précharge `/`, `/index.html`, `/styles.css`, `/script.js`, `/mentions-legales.html` et `/confidentialite.html` dans le cache `itinerip-v43`, puis sert ces fichiers en priorité depuis le cache.
 
 Les polices Google Fonts, les photos distantes et `og-image.jpg` ne sont pas mis en cache : ils restent nécessaires en ligne ou sont remplacés par les visuels de secours.
 
-Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v43`) pour que les visiteurs reçoivent les nouveaux fichiers.
+Après une modification du site, incrémenter la constante `CACHE` dans `sw.js` (par exemple `itinerip-v44`) pour que les visiteurs reçoivent les nouveaux fichiers.
 
 ## Limites connues
 
 - Les hôtels, restaurants et activités proposés dans l'assistant sont des exemples de démonstration ; aucune disponibilité ni aucun tarif réel n'est vérifié.
-- Le quiz et le tirage au sort utilisent une formule de score simple sur les tags, le prix, la durée et la saison ; les coordonnées de la carte sont approximatives et les points sont légèrement espacés pour rester cliquables.
+- Le quiz et le tirage au sort utilisent une formule de score simple sur les tags, le prix, la durée et la saison.
 - Le fichier `.ics` crée des événements d'une journée à partir de la date d'arrivée choisie ; si aucune date n'est saisie, il part de la date du jour.
 - Le bouton de réservation du hero fait défiler la page jusqu'aux destinations.
 - La traduction anglaise ne couvre pas encore les cartes de destination, les filtres ni l'assistant.
